@@ -393,7 +393,8 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
 .details a:hover { color: var(--accent); }
 .profile-tabs {
   display: flex;
-  gap: clamp(18px, 2vw, 35px);
+  justify-content: space-between;
+  gap: 6px;
   border-bottom: 1px solid var(--line);
   margin-top: 8px;
 }
@@ -489,6 +490,50 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
 .reveal[aria-expanded="true"] { color: #d9c2ff; }
 .reveal[aria-expanded="true"] .icon { transform: rotate(-90deg); }
 .revelation { padding: 0 14px 12px; }
+.format-title, .guide-heading, .episode-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.guide-shortcut {
+  width: 100%; margin-top: 12px; border-radius: 9px; padding: 11px 12px;
+  background: #b68fff10; color: #e8d9ff; font-size: 13px; text-align: left;
+}
+.guide-shortcut:hover { background: #b68fff20; }
+.format-title { color: var(--ink); font-weight: 600; }
+.format-title span { display: inline-flex; align-items: center; color: var(--accent); font-weight: 400; }
+.format-summary { display: flex; gap: 5px 7px; flex-wrap: wrap; margin: 8px 0 12px; }
+.guide-shortcut .format-summary { margin-bottom: 0; }
+.format-summary span { font-size: 12px; line-height: 1.6; color: #dcd1f6; padding: 2px 7px; background: #b794ff12; border-radius: 5px; }
+.format-summary span:first-child { color: #eadfff; background: #b794ff25; }
+.supplement { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+.supplement summary { color: var(--accent); font-size: 14px; padding: 13px 0; cursor: pointer; }
+.supplement .guide-list { margin: 0; }
+.guide-list li > div { min-width: 0; overflow-wrap: anywhere; }
+.details .play-link.info-link { background: transparent; color: #c1bcd3; border-color: var(--line); }
+.guide-shortcut .icon { width: 15px; height: 15px; }
+.guide-heading { margin: 20px 0 8px; }
+.guide-heading span, .sequence { color: var(--accent); font-size: 13px; }
+.guide-note { font-size: 13px; line-height: 1.75; }
+.guide-list { padding: 0; list-style: none; margin: 14px 0; }
+.guide-list li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
+.guide-list strong { font-size: 14px; font-weight: 500; }
+.guide-list small, .split-number { display: block; color: #b7b0c9; font-size: 12px; margin-top: 4px; }
+.sequence { font-variant-numeric: tabular-nums; }
+.episode-row { padding-right: 8px; }
+.episode-row .reveal { width: auto; flex: 1; padding-right: 4px; }
+.split-number { margin: -2px 14px 10px; }
+.details .play-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  border-radius: 8px; background: #b794ff14; color: #e1ccff; border: 1px solid #c9adff38;
+  min-height: 32px; padding: 0 9px; white-space: nowrap;
+}
+.play-link span { font-size: 10px; }
+.details .play-link:is(:hover, :focus-visible) { background: #c9adff33; border-color: var(--accent); color: white; }
+@media (max-width: 800px) {
+  .profile-tabs button { font-size: clamp(12px, 3.45vw, 14px); white-space: nowrap; }
+  .guide-list li { gap: 8px; }
+  .episode-row .reveal { gap: 6px; padding-left: 9px; }
+  .details .play-link { min-height: 36px; padding-inline: 7px; }
+}
 .revelation a { display: inline-block; margin-top: 7px; }
 .scene-title { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 7px; }
 .scene-title span { color: #ddc3ff; background: #b184ff29; border-radius: 5px; font-size: 12px; padding: 1px 8px; }

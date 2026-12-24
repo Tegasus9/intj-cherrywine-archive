@@ -183,7 +183,7 @@ function timelineEntry(c) {
       <button data-id="${c.id}">
         <time>${c.year}</time>
         <img src="${artwork(c.id)}" alt="" loading="lazy">
-        <span><strong>${c.work}</strong><span>${c.name}</span></span>
+        <span><strong>${c.work}</strong><span>${c.name} · ${guides[c.id].count}</span></span>
         <small>${c.genres.join(" · ")}</small>
         ${icon("chevron")}
       </button>
@@ -217,6 +217,41 @@ function externalLink(url, text) {
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}${icon("link")}</a>`;
 }
 
+function playLink(id, label, isEpisode = false, platform) {
+  const bili = typeof id === "number";
+  const site = platform || (bili ? "哔哩哔哩" : id.startsWith("https://tv.apple.com/") ? "Apple TV" : "Crunchyroll");
+  const href = bili ? "https://www.bilibili.com/bangumi/play/" + (isEpisode ? "ep" : "ss") + id
+    : id.startsWith("https://") ? id : "https://www.crunchyroll.com/watch/" + id;
+  const text = isEpisode ? "看本集" : site;
+  const hint = `${site} · ${label}（新标签页，站外可能含剧透）`;
+  const info = ["官网", "发行页", "公告", "目录", "资料"].includes(site);
+  return `<a class="play-link${info ? " info-link" : ""}" href="${href}" target="_blank" rel="noopener noreferrer" title="${hint}" aria-label="${hint}"><span aria-hidden="true">${info ? "↗" : "▶"}</span>${text}</a>`;
+}
+
+function formatSummary(guide) {
+  return `<span class="format-summary">${[guide.count, ...guide.formats].map(label => `<span>${label}</span>`).join("")}</span>`;
+}
+
+function showGuide(body, c) {
+  const guide = guides[c.id];
+  const rows = entries => `<ol class="guide-list">${entries.map(([title, info, id, platform], i) => `
+      <li><span class="sequence">${pad(i + 1)}</span>
+        <div><strong>${title}</strong><small>${info}</small></div>
+        ${playLink(id, c.work + " · " + title, false, platform)}
+      </li>`).join("")}</ol>`;
+  const supplement = (label, entries) => entries?.length
+    ? `<details class="supplement"><summary>${label} · ${entries.length} 项</summary>${rows(entries)}</details>` : "";
+  body.innerHTML = `
+    <div class="guide-heading"><strong>推荐观看顺序</strong></div>
+    ${formatSummary(guide)}
+    <p class="guide-note">${guide.note}</p>
+    ${rows(guide.order)}
+    ${supplement("编号剧场版 · 按上映顺序", guide.films)}
+    ${supplement("少年 Sunday OVA · 按发行顺序", guide.ovas)}
+    ${supplement("补充片单与发行信息", guide.extras)}
+    <small class="watch-note">▶ 前往播放平台，地区和会员限制以平台为准。↗ 查看发行或作品资料。站外可能含剧透。</small>`;
+}
+
 function biography(c) {
   const count = stories[c.id].reduce((sum, group) => sum + group.episodes.length, 0);
   return `
@@ -229,6 +264,10 @@ function biography(c) {
     </div>
     ${c.watch?.length ? '<small class="watch-note">播放权限因地区和会员资格而异 · 站外可能含剧透</small>' : ""}
     <div class="facts">${c.year} 年${c.id === "motoko" ? "上映" : "开播"}<i></i>日语配音　${c.voice}</div>
+    <button class="guide-shortcut" data-panel="guide">
+      <span class="format-title">作品构成<span>推荐观看顺序 ${icon("chevron")}</span></span>
+      ${formatSummary(guides[c.id])}
+    </button>
     <h3>角色简介</h3>
     <p>${c.bio}</p>
     <h3>INTJ 解读 ${externalLink(c.typeUrl, "站外讨论 · 可能剧透")}</h3>
@@ -300,7 +339,7 @@ function showEpisodes(body, c) {
   function refresh() {
     list.replaceChildren();
     let index = 0;
-    for (const {season, source, episodes} of seasons) {
+    for (const {season, source, episodes, playback, platformNumbers} of seasons) {
       const group = document.createElement("section");
       group.className = "episode-group";
       group.innerHTML = `<h3>${season}</h3>`;
@@ -315,6 +354,13 @@ function showEpisodes(body, c) {
           </div>
           <p>${description}</p>${externalLink(url || source, "分集资料 · 站外含剧透")}`,
           !byEvent.value && index <= Number(until.value));
+        const number = platformNumbers?.[ep];
+        const header = document.createElement("div");
+        header.className = "episode-row";
+        header.append(entry.querySelector(".reveal"));
+        header.insertAdjacentHTML("beforeend", playLink(playback[ep], `${c.work} · ${season} · ${label}`, true));
+        entry.prepend(header);
+        if (number) header.insertAdjacentHTML("afterend", `<small class="split-number">哔哩哔哩第 ${number} 集</small>`);
         group.append(entry);
       }
       if (group.childElementCount > 1) list.append(group);
@@ -343,6 +389,7 @@ function switchPanel(panel, focus = false) {
     tab.setAttribute("aria-pressed", String(tab === selected));
   }
   if (panel === "episodes") showEpisodes(body, currentProfile);
+  else if (panel === "guide") showGuide(body, currentProfile);
   else if (panel === "endings") showEndings(body, currentProfile);
   else body.innerHTML = biography(currentProfile);
   body.scrollTop = 0;
@@ -371,6 +418,7 @@ function showProfile(c, sequence) {
           <div class="roman" lang="en">${c.roman}</div>
           <div class="profile-tabs" role="group" aria-label="档案栏目">
             <button data-panel="bio">角色档案</button>
+            <button data-panel="guide">观看顺序</button>
             <button data-panel="episodes">剧集时间线</button>
             <button data-panel="endings">故事结局</button>
           </div>

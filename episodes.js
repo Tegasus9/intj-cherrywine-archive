@@ -1,9 +1,208 @@
+// 推荐路线按首次观看顺序排列。数字为哔哩哔哩季号，字符串为 Crunchyroll 视频号或完整网址。
+const guides = {
+  homura: {
+    count: "正篇 1 季", formats: ["剧场版 4 部（含总集篇）", "外传 3 篇"],
+    extras: [
+      ["起始的物语", "剧场版前篇 · TV 总集篇上", 4316],
+      ["永远的物语", "剧场版后篇 · TV 总集篇下", 4317],
+      ["魔法纪录 · 第一季", "外传 · 13 集", 29076],
+      ["魔法纪录 · 觉醒前夜", "外传第二季 · 8 集", 38950],
+      ["魔法纪录 · 浅梦之晓", "外传最终季 · 4 集，平台合并为第二季 9–12", "https://www.bilibili.com/bangumi/play/ep509041", "哔哩哔哩"]
+    ],
+    note: "先看完整 TV 版，再接新篇。前两部剧场版是 TV 总集篇，可以跳过。外传《魔法纪录》单独观看。",
+    order: [
+      ["魔法少女小圆", "TV · 12 集", 2539],
+      ["叛逆的物语", "剧场版 · 新篇", 27063],
+      ["魔女之夜的回天", "续作电影 · 放映信息", "https://www.madoka-magica.com/wr/", "官网"]
+    ]
+  },
+  kurisu: {
+    count: "TV 2 部", formats: ["OVA 2 集", "剧场版 1 部", "特别篇 23β", "网络短篇 4 集"],
+    note: "先看完本篇 24 集，接第 25 集 OVA 和剧场版。再回到第 23 集的另一种展开（23β），从这里进入《0》。两部 OVA 都是未在 TV 首播的番外。",
+    extras: [["聪明睿智的认知计算", "网络短篇 · 全 4 集，可在本篇后看", 3448]],
+    order: [
+      ["命运石之门", "本篇 · 24 集", "GE00003432JAJP"],
+      ["第 25 集 · 横行跋扈のポリオマニア", "OVA · 本篇后日谈 · Egoistic Poriomania", "https://tv.apple.com/es/episode/egoistic-poriomania/umc.cmc.c1hxsgkwrxgrzazawqflvwfm?l=en", "Apple TV"],
+      ["负荷领域的既视感", "剧场版 · 本篇后续", 3467],
+      ["境界面上的迷失之链", "特别篇 · 第 23 话 β", 3449],
+      ["命运石之门 0", "分支故事 · 23 集", "GR0XD3K2Y"],
+      ["结晶多形的情人节", "OVA · 《0》第 24 集 · 情人节番外", "G6EX7X59R"]
+    ]
+  },
+  yukino: {
+    count: "TV 3 季", formats: ["OVA 3 集"], note: "每季各有一集 OVA，适合在对应季末观看。第三季番外随游戏限定版发行。",
+    order: [
+      ["第一季", "13 集", 1539], ["第一季 OVA", "选看 · 番外", 3437],
+      ["第二季 · 续", "13 集", 1540], ["第二季 OVA", "选看 · 番外", 5622],
+      ["第三季 · 完", "12 集", 32998],
+      ["第三季 OVA", "《完》之后 · 游戏限定版附赠", "https://oregairu.mages.co.jp/index.html", "发行页"]
+    ]
+  },
+  kaguya: {
+    count: "TV 3 季", formats: ["OVA 1 集", "剧场版 1 部", "TV 特别篇"], note: "第三季最终回在部分平台合并播出。《永不结束的初吻》的剧场版和电视分集版内容重叠，选一个版本观看即可。",
+    extras: [["完结篇", "制作已公布 · 未计入已播季数", "https://kaguya.love/news/?id=69489", "公告"]],
+    order: [
+      ["第一季", "12 集", 26274], ["第二季", "12 集", 32982],
+      ["第二季 OVA", "选看 · 漫画第 22 卷附赠，一集含三个短篇", "https://kaguya.love/news/?id=56301", "发行页"],
+      ["第三季 · 究极浪漫", "13 集版", 41411],
+      ["永不结束的初吻", "剧场版 · 分集版", "G50UZ1K2P"],
+      ["通往大人的阶梯", "电视特别篇", "GWDU78X9N"]
+    ]
+  },
+  kyoko: {
+    count: "主线 TV 2 部", formats: ["OVA 1 集", "希望篇特别篇"], note: "先看初代，再了解游戏《超级弹丸论破 2》的故事。《3》交替看未来篇和绝望篇，看完未来 12 后接希望篇。《2.5》按发行顺序放在最后补看。",
+    order: [
+      ["弹丸论破", "初代动画 · 13 集", 4400],
+      ["弹丸论破 3 · 未来篇", "从未来 1 开始，奇数顺位 · 12 集", "GN7UDG1K3"],
+      ["弹丸论破 3 · 绝望篇", "未来 1 后看绝望 1，交替至绝望 11", "GRX0D2J86"],
+      ["弹丸论破 3 · 希望篇", "未来 12 之后 · 1 集", "G6WE9KX36"],
+      ["超级弹丸论破 2.5", "OVA · 狛枝凪斗与世界的破坏者", "https://www.nbcuni.co.jp/anime/danganronpa3/bddvd/completebox.html", "发行页"]
+    ]
+  },
+  ai: {
+    formats: ["编号剧场版 29 部", "少年 Sunday OVA 12 集", "特别篇与外传"],
+    films: [
+      ["计时引爆摩天楼","M01 · 1997",33542],
+      ["第14个目标","M02 · 1998",33543],
+      ["世纪末的魔术师","M03 · 1999",33539],
+      ["瞳孔中的暗杀者","M04 · 2000",5365],
+      ["通往天国的倒计时","M05 · 2001",5316],
+      ["贝克街的亡灵","M06 · 2002",5234],
+      ["迷宫的十字路口","M07 · 2003",5156],
+      ["银翼的魔术师","M08 · 2004",5142],
+      ["水平线上的阴谋","M09 · 2005",5085],
+      ["侦探们的镇魂歌","M10 · 2006",4920],
+      ["绀碧之棺","M11 · 2007",4787],
+      ["战栗的乐谱","M12 · 2008",4784],
+      ["漆黑的追踪者","M13 · 2009",4724],
+      ["天空的遇难船","M14 · 2010",4666],
+      ["沉默的15分钟","M15 · 2011",4518],
+      ["第11个前锋","M16 · 2012",4548],
+      ["绝海的侦探","M17 · 2013",4439],
+      ["异次元的狙击手","M18 · 2014",4198],
+      ["业火的向日葵","M19 · 2015",4199],
+      ["纯黑的恶梦","M20 · 2016",6365],
+      ["唐红的恋歌","M21 · 2017",24694],
+      ["零的执行人","M22 · 2018",47265],
+      ["绀青之拳","M23 · 2019","https://tv.apple.com/us/movie/case-closed-the-fist-of-blue-sapphire/umc.cmc.5ezb9z6f9oifx0juhvxm2o52w","Apple TV"],
+      ["绯色的子弹","M24 · 2021","https://tv.apple.com/us/movie/case-closed-the-scarlet-bullet/umc.cmc.2s8rasjyrbw9spqwutgl1bct6","Apple TV"],
+      ["万圣节的新娘","M25 · 2022",44141],
+      ["黑铁的鱼影","M26 · 2023",44698],
+      ["百万美元的五棱星","M27 · 2024",47750],
+      ["独眼的残像","M28 · 2025","https://tv.apple.com/ie/movie/detective-conan-one-eyed-flashback/umc.cmc.1nt6bddm0n4e13dnt1s3k254o","Apple TV"],
+      ["高速公路的堕天使","M29 · 2026","https://www.conan-movie.jp/2026/","官网"]
+    ],
+    ovas: [
+      ["柯南 VS 基德 VS 铁剑 · 宝刀争夺战", "OVA 1 · 2000 年", "https://www.detectiveconanworld.com/wiki/Conan_vs._Kid_vs._Yaiba_-_The_Grand_Battle_for_the_Treasure_Sword%21%21", "资料"],
+      ["16 名嫌疑人", "OVA 2 · 2002 年", "https://www.detectiveconanworld.com/wiki/16_Suspects%21%3F", "资料"],
+      ["柯南、平次与消失的少年", "OVA 3 · 2003 年", "https://www.detectiveconanworld.com/wiki/Conan%2C_Heiji%2C_and_the_Vanished_Boy", "资料"],
+      ["柯南、基德与水晶之母", "OVA 4 · 2004 年", "https://www.detectiveconanworld.com/wiki/Conan%2C_Kid%2C_and_the_Crystal_Mother", "资料"],
+      ["目标是小五郎！少年侦探团的秘密调查", "OVA 5 · 2005 年", "https://www.detectiveconanworld.com/wiki/The_Target_is_Kogoro%21%21_The_Detective_Boys%27_Secret_Report", "资料"],
+      ["追踪消失的钻石！柯南、平次 VS 基德", "OVA 6 · 2006 年", "https://www.detectiveconanworld.com/wiki/Follow_the_Vanished_Diamond%21_Conan_%26_Heiji_vs._Kid%21", "资料"],
+      ["来自阿笠的挑战书", "OVA 7 · 2007 年", "https://www.detectiveconanworld.com/wiki/A_Challenge_from_Agasa%21_Agasa_vs._Conan_and_the_Detective_Boys", "资料"],
+      ["女高中生侦探铃木园子的事件簿", "OVA 8 · 2008 年", "https://www.detectiveconanworld.com/wiki/The_Casebook_of_Female_High-School_Detective_Sonoko_Suzuki", "资料"],
+      ["十年后的陌生人", "OVA 9 · 2009 年", "https://www.detectiveconanworld.com/wiki/The_Stranger_from_Ten_Years_Later", "资料"],
+      ["怪盗基德孤岛决战", "OVA 10 · 2010 年", "https://www.detectiveconanworld.com/wiki/OVAs", "目录"],
+      ["来自伦敦的秘密指令", "OVA 11 · 2011 年 · 灰原哀相关", "https://www.detectiveconanworld.com/wiki/A_Secret_Order_From_London", "资料"],
+      ["传说中的球棒的奇迹", "OVA 12 · 2012 年", "https://www.detectiveconanworld.com/wiki/The_Miracle_of_Excalibur", "资料"]
+    ],
+    extras: [
+      ["Magic File 与 Bonus File", "电影联动短篇 · 随对应电影补看", "https://www.detectiveconanworld.com/wiki/OVAs", "目录"],
+      ["鲁邦三世 VS 名侦探柯南 THE MOVIE", "联动电影 · 不计入编号剧场版", 33380],
+      ["江户川柯南失踪事件", "电视特别篇 · 史上最糟糕的两天", 33381],
+      ["Episode ONE · 变小的名侦探", "电视特别篇 · 重新讲述开端", 33382],
+      ["绯色的不在证明", "总集篇 · 可在 M24 前看", 38171],
+      ["灰原哀物语 · 黑铁的神秘列车", "特别剪辑 · 可在 M26 前看", "https://www.bilibili.com/bangumi/play/ep767621", "哔哩哔哩"],
+      ["零的日常", "外传 · 6 集", 43264], ["犯人犯泽先生", "外传 · 12 集", 44903]
+    ],
+    count: "TV 长篇连载", note: "各平台分季不同，按日本原版集号连续观看。只想看灰原哀的故事，可从原版第 129 集开始。时间线标出哔哩哔哩拆分集号，跨集时从第一段播放。",
+    order: [["名侦探柯南", "TV 正篇 · 从第 1 集开始", 33378], ["灰原哀初登场", "选看 · 原版 129 / 平台 136–139", "https://www.bilibili.com/bangumi/play/ep321943", "哔哩哔哩"]]
+  },
+  victorique: {
+    count: "TV 1 季", formats: ["回顾特番 1 期"], note: "正篇共 24 集。第 10 集后播出的回顾特番含访谈，部分目录标作 10.5，不影响正篇编号。",
+    extras: [["春来たる GOSICK スペシャル", "回顾与访谈 · 第 10 集后选看", "https://mysterytuusinn.seesaa.net/article/186558173.html", "资料"]],
+    order: [["GOSICK", "全 24 集", 856]]
+  },
+  elaina: {
+    count: "TV 1 季", formats: ["剧场版已公布"], note: "第一集交代旅程的起点。初看建议按播出顺序，重看可从时间线挑选单集。",
+    extras: [["魔女之旅 · 新作剧场版", "制作已公布 · 暂无正片链接", "https://kadokawa-animation.jp/pickup/506", "公告"]],
+    order: [["魔女之旅", "全 12 集", 34412]]
+  },
+  reina: {
+    count: "TV 3 季", formats: ["OVA 1 集", "剧场版与总集篇", "特别篇"], note: "第二季后接高二学年的三部作品。《利兹与青鸟》从霙与希美的角度展开，接着看《誓言的终章》和《合奏比赛》，再回到第三季。",
+    extras: [
+      ["欢迎来到北宇治高中吹奏乐部", "剧场版 · 第一季总集篇", 28938],
+      ["想要传达的旋律", "剧场版 · 第二季总集篇", 28950],
+      ["最终乐章 · 前篇与后篇", "剧场版 · 重新编排第三季，含新增画面", "https://anime-eupho.com/", "官网"]
+    ],
+    order: [
+      ["第一季", "高一 · 13 集", 1547],
+      ["奔跑吧，莫娜卡", "OVA · 第一季番外，平台第 14 集", "https://www.bilibili.com/bangumi/play/ep82428", "哔哩哔哩"],
+      ["第二季", "高一 · 13 集", 28937],
+      ["利兹与青鸟", "高二 · 剧场版外传", "https://www.crunchyroll.com/series/G0XHWM5E2/liz-and-the-blue-bird", "Crunchyroll"],
+      ["誓言的终章", "高二 · 剧场版", 28951], ["合奏比赛", "高二 · 特别篇", 46732],
+      ["第三季", "高三 · 13 集", 47561]
+    ]
+  },
+  motoko: {
+    count: "S.A.C. 2 季 · 2045 2 季", formats: ["剧场版", "OVA", "ARISE", "2026 版 TV"], note: "电影、S.A.C.、ARISE 和 2026 版是不同路线。电影从 1995 版接《无罪》，本馆时间线则从 S.A.C. 第一季开始。各路线可独立观看。",
+    extras: [
+      ["攻壳机动队 2.0", "1995 年电影重制版 · 可二选一", "https://www.bilibili.com/bangumi/play/ep4432680", "哔哩哔哩"],
+      ["笑面男", "OVA · S.A.C. 第一季总集篇", 1712],
+      ["个别的十一人", "OVA · S.A.C. 第二季总集篇", 1714],
+      ["Solid State Society 3D", "剧场重制版 · 与原版二选一", 1566],
+      ["SAC_2045 · 可持续战争", "剧场版 · 2045 第一季重编", 44845],
+      ["SAC_2045 · 最后的人类", "剧场版 · 2045 第二季重编", "https://www.ghostintheshell-sac2045.jp/movie/", "官网"],
+      ["ARISE · border 1–4", "独立路线 · OVA 四部曲", 5180],
+      ["ARISE · Alternative Architecture", "TV 10 集 · 重编四部曲，末两集为新篇", 1568],
+      ["攻壳机动队 新剧场版", "2015 年 · 接 ARISE 新篇", "GMKUXKZPV"],
+      ["攻壳机动队 THE GHOST IN THE SHELL", "2026 年 · 独立 TV 版 10 集", "https://www.primevideo.com/detail/0MRWXUDE3L303XFEJRNWB20S3O", "Prime Video"]
+    ],
+    order: [
+      ["攻壳机动队", "独立电影 · 1995", 1702],
+      ["攻壳机动队 2 · 无罪", "电影续篇 · 2004", "https://tv.apple.com/us/movie/ghost-in-the-shell-2-innocence/umc.cmc.6wkfowqtrn824t2fdwryo4u2p", "Apple TV"],
+      ["S.A.C. 第一季", "26 集", 1564], ["S.A.C. 2nd GIG", "第二季 · 26 集", 1565],
+      ["Solid State Society", "S.A.C. 续篇 · 2006 原版", 1705],
+      ["SAC_2045 第一季", "12 集", 32907], ["SAC_2045 第二季", "12 集", 41510]
+    ]
+  },
+  suzune: {
+    count: "TV 4 季", formats: ["一年级篇", "二年级篇"], note: "前三季讲述一年级的故事，第四季进入二年级。各季从第 1 集重新编号。",
+    order: [
+      ["第一季", "一年级 · 12 集", 6339], ["第二季", "一年级 · 13 集", "G14U40J5P"],
+      ["第三季", "一年级 · 13 集", "GWDU8J7W0"], ["第四季", "二年级 · 第一学期", "GE00374293JAJP"]
+    ]
+  },
+  shinobu: {
+    count: "TV 4 季 · 5 篇", formats: ["剧场版", "特别剪辑版", "学园短篇"], note: "第二季分为无限列车篇和游郭篇。无限列车的电影和 TV 版二选一，选电影可先补 TV 第 1 集。柱训练篇后接无限城电影。",
+    extras: [
+      ["兄妹之绊", "立志篇特别剪辑 · 开篇", 39143],
+      ["那田蜘蛛山篇", "立志篇特别剪辑", 39144],
+      ["柱合会议·蝶屋篇", "立志篇特别剪辑", 39145],
+      ["鬼灭剧场 · 特别编辑版", "含浅草、鼓屋敷、游郭、刀匠村等篇目的放映目录", "https://kimetsu.com/anime/kimetsutheater/", "官网"],
+      ["上弦集结，前进刀匠村", "世界巡映 · 游郭篇结尾与刀匠村篇开头", "https://kimetsu.com/anime/worldtour2023/", "官网"],
+      ["羁绊的奇迹，迈向柱训练", "世界巡映 · 刀匠村篇结尾与柱训练篇开头", "https://kimetsu.com/anime/worldtour2024/", "官网"],
+      ["鬼灭学园物语", "平行世界短篇 · 情人节篇", "https://kimetsu.com/anime/kimetsusaionline/valentine/", "官网"]
+    ],
+    order: [
+      ["灶门炭治郎立志篇", "第一季 · 26 集", 26801],
+      ["无限列车篇 · TV 版", "第二季上 · 7 集，含原创第 1 集", 39444],
+      ["无限列车篇 · 剧场版", "替代路线 · 已看 TV 版可跳过", "GEVUZ878P"],
+      ["游郭篇", "第二季下 · 11 集", 39433],
+      ["刀匠村篇", "第三季 · 11 集", 44860], ["柱训练篇", "第四季 · 8 集", 47836],
+      ["无限城篇 第一章", "剧场版", "https://www.crunchyroll.com/series/G8DHV7809/demon-slayer-kimetsu-no-yaiba-infinity-castle", "Crunchyroll"]
+    ]
+  }
+};
+
+// playback 按季内集数映射到哔哩哔哩 ep 数字编号或 Crunchyroll 视频编号。
 // 依 TV 播出顺序选集。条目为 [季内集数, 事件标签, 标题, 内容, 可选的分集来源]。
 // 每段只写截至当集已经揭示的事实。事件类型是编辑标记，并非官方剧集标题。
 const storyTags = ["初登场", "发糖", "告白", "死亡", "生死未卜", "遇险", "守护", "揭秘", "成长", "抉择", "离别", "重逢"];
 const stories = {
   homura: [{
     season: "TV 版 · 2011",
+    playback: { 1: 63470, 3: 63472, 6: 63475, 8: 63477, 10: 63479, 11: 63480, 12: 63481 },
     source: "https://en.wikipedia.org/wiki/List_of_Puella_Magi_Madoka_Magica_episodes",
     episodes: [
       [1, "初登场", "梦里的转学生", "小圆在教室里认出了梦中的少女。去保健室的路上，明明是新来的焰，却比带路的小圆还要熟悉校园。"],
@@ -17,6 +216,7 @@ const stories = {
   }],
   kurisu: [{
     season: "命运石之门 · 2011",
+    playback: { 1: "GE00003432JAJP", 2: "GR75EXG1Y", 3: "G6X0XGW3Y", 12: "G6MG9JWG6", 14: "GR2P3GJER", 21: "GY19MW12R", 22: "G6NQ4NN06", 23: "GRMG9JJGR", 24: "GR3V200W6" },
     source: "https://en.wikipedia.org/wiki/List_of_Steins%3BGate_episodes",
     episodes: [
       [1, "初登场 生死未卜", "广播会馆的走廊", "红莉栖问冈部，刚才究竟想告诉她什么。冈部完全不记得那次谈话。随后传来一声尖叫，他在走廊里看见她倒在血泊中。"],
@@ -30,7 +230,15 @@ const stories = {
       [24, "重逢 发糖", "秋叶原的街角", "第二次营救中，冈部用自己的血重现了过去的自己看见的景象，保住了红莉栖的性命。后来，她在秋叶原找到了那个一直想当面道谢的人。"]
     ]
   }, {
+    season: "本篇 OVA · 2012",
+    playback: { 25: "https://tv.apple.com/es/episode/egoistic-poriomania/umc.cmc.c1hxsgkwrxgrzazawqflvwfm?l=en" },
+    source: "https://en.wikipedia.org/wiki/List_of_Steins%3BGate_episodes",
+    episodes: [
+      [25, "重逢 发糖", "洛杉矶的夜谈", "本篇结束两个月后，红莉栖在洛杉矶与冈部一行重逢。夜里，她向冈部说起那些像梦一样的记忆，试探着问起两人在另一条世界线上的关系。"]
+    ]
+  }, {
     season: "命运石之门 0 · 2018",
+    playback: { 2: "G14U425J0", 8: "GEVUZK01J", 22: "G60XX4N4R" },
     source: "https://en.wikipedia.org/wiki/List_of_Steins%3BGate_0_episodes",
     episodes: [
       [2, "重逢", "屏幕里的红莉栖", "这条故事线从冈部未能救下红莉栖之后展开。真帆向他介绍了 Amadeus，屏幕里的她拥有红莉栖生前保存的记忆。"],
@@ -40,6 +248,7 @@ const stories = {
   }],
   yukino: [{
     season: "第一季",
+    playback: { 1: 32242, 6: 32247, 11: 32252 },
     source: "https://en.wikipedia.org/wiki/My_Teen_Romantic_Comedy_SNAFU_season_1",
     episodes: [
       [1, "初登场", "放学后的侍奉部", "平冢老师带着八幡推开教室门。唯一的部员雪乃放下书，接到一份棘手的委托，委托对象正是眼前这个人。"],
@@ -48,6 +257,7 @@ const stories = {
     ]
   }, {
     season: "第二季 · 续",
+    playback: { 2: 29096, 8: 62344, 9: 62675 },
     source: "https://en.wikipedia.org/wiki/My_Teen_Romantic_Comedy_SNAFU_Too%21",
     episodes: [
       [2, "抉择", "修学旅行后的分歧", "八幡用一场假告白维持了同学之间的关系。雪乃无法认同这种牺牲自己的解决方式，两人带着分歧回到社团。"],
@@ -56,6 +266,7 @@ const stories = {
     ]
   }, {
     season: "第三季 · 完",
+    playback: { 2: 330670, 11: 330679, 12: 330680 },
     source: "https://en.wikipedia.org/wiki/My_Teen_Romantic_Comedy_SNAFU_Climax",
     episodes: [
       [2, "抉择", "以个人身份接下舞会", "一色提出举办毕业舞会。雪乃答应帮忙，特意说明这是她个人做出的决定。她想知道，自己究竟能独立走多远。"],
@@ -65,6 +276,7 @@ const stories = {
   }],
   kaguya: [{
     season: "第一季",
+    playback: { 1: 259770, 9: 259778, 12: 259781 },
     source: "https://en.wikipedia.org/wiki/Kaguya-sama%3A_Love_Is_War_season_1",
     episodes: [
       [1, "初登场", "两张电影票", "藤原千花带来了两张电影票。辉夜和白银都想一起看，却谁也不肯先开口，一次约会邀请就这样变成了头脑战。"],
@@ -73,6 +285,7 @@ const stories = {
     ]
   }, {
     season: "第二季",
+    playback: { 2: 317926, 3: 317927, 12: 317936 },
     source: "https://en.wikipedia.org/wiki/Kaguya-sama%3A_Love_Is_War%3F",
     episodes: [
       [2, "发糖", "生日蛋糕和折扇", "辉夜准备的生日蛋糕大得连自己都开始犹豫。最后，白银收到了她的祝福，也收到了那把后来常带在身边的折扇。"],
@@ -81,6 +294,7 @@ const stories = {
     ]
   }, {
     season: "第三季 · 13 集版",
+    playback: { 11: 562248, 13: 562250 },
     source: "https://en.wikipedia.org/wiki/Kaguya-sama%3A_Love_Is_War_%E2%80%93_Ultra_Romantic",
     episodes: [
       [11, "揭秘", "提前到来的分别", "文化祭的约会临近尾声，白银拿出斯坦福的录取通知。辉夜才知道，他会提前离开学校，留给两人的时间比想象中短。"],
@@ -89,6 +303,7 @@ const stories = {
   }],
   kyoko: [{
     season: "弹丸论破 · 2013",
+    playback: { 1: 95713, 2: 95714, 3: 95715, 11: 95723, 12: 95724, 13: 95725 },
     source: "https://en.wikipedia.org/wiki/List_of_Danganronpa%3A_The_Animation_episodes",
     episodes: [
       [1, "初登场", "才能栏里的问号", "希望之峰学园的新生首次集合。别人介绍起各自的拿手本领，戴着黑手套的雾切却只留下一个名字。她也和其他人一样，被困在这座封闭的学园。"],
@@ -100,6 +315,7 @@ const stories = {
     ]
   }, {
     season: "弹丸论破 3 · 未来篇",
+    playback: { 8: "GR19PG006", 9: "G2XU0JG1J", 11: "G6NQK3186" },
     source: "https://en.wikipedia.org/wiki/List_of_Danganronpa_3%3A_The_End_of_Hope%27s_Peak_High_School_episodes",
     episodes: [
       [8, "遇险", "地板塌陷的瞬间", "雾切脚下的地板突然坍塌。黄樱公一为了拉住她，违反了手环规定的禁行事项，付出了生命的代价。"],
@@ -108,6 +324,7 @@ const stories = {
     ]
   }, {
     season: "弹丸论破 3 · 希望篇",
+    playback: { 1: "G6WE9KX36" },
     source: "https://en.wikipedia.org/wiki/List_of_Danganronpa_3%3A_The_End_of_Hope%27s_Peak_High_School_episodes",
     episodes: [
       [1, "重逢", "在重建的学园", "忌村的药为雾切争取到了救治的时间。她活了下来，并在重建的希望之峰学园再次出现在苗木身边。"]
@@ -115,6 +332,8 @@ const stories = {
   }],
   ai: [{
     season: "TV 版 · 日本原版集数",
+    playback: { 129: 321943, 178: 321999, 231: 322057, 341: 322173, 345: 322178, 704: 322563 },
+    platformNumbers: { 129: "136–139", 178: "192", 231: "250", 341: "366", 345: "371–375", 704: "756" },
     episodes: [
       [129, "初登场 揭秘", "坐到柯南身边的转学生", "帝丹小学来了一名叫灰原哀的转学生。案件解决后，她在回家的路上告诉柯南，自己曾用代号雪莉在黑衣组织里研究那种药。", "https://www.ytv.co.jp/conan/archive/k19990104.html"],
       [178, "遇险", "逃出酒窖", "被困在酒店酒窖里的灰原喝下白干，暂时恢复了宫野志保的身体。她沿烟囱爬上屋顶，迎面等着她的却是琴酒。", "https://www.ytv.co.jp/conan/archive/k20000131.html"],
@@ -126,6 +345,7 @@ const stories = {
   }],
   victorique: [{
     season: "TV 版 · 2011",
+    playback: { 1: 84449, 3: 84451, 8: 84456, 22: 84470, 24: 84472 },
     source: "https://en.wikipedia.org/wiki/List_of_Gosick_episodes",
     episodes: [
       [1, "初登场", "玻璃花园里的少女", "久城一弥在图书馆最上层见到了金发少女。维多利加从他带来的奇闻里找出破绽，给这位新认识的留学生上了第一堂推理课。"],
@@ -137,6 +357,7 @@ const stories = {
   }],
   elaina: [{
     season: "第一季",
+    playback: { 1: 341208, 2: 341209, 5: 341212, 6: 341213, 8: 341215, 9: 341216, 12: 341219 },
     source: "https://en.wikipedia.org/wiki/Wandering_Witch%3A_The_Journey_of_Elaina",
     episodes: [
       [1, "初登场 成长", "灰之魔女启程", "伊蕾娜在芙兰手下第一次尝到惨败的滋味，也第一次说出自己的委屈。通过正式修行后，她终于戴上胸针，向父母告别。"],
@@ -150,6 +371,7 @@ const stories = {
   }],
   reina: [{
     season: "第一季",
+    playback: { 1: 28919, 8: 62436, 11: 63468 },
     source: "https://en.wikipedia.org/wiki/List_of_Sound%21_Euphonium_episodes",
     episodes: [
       [1, "初登场", "同一枚金奖", "初中比赛拿到金奖却没能晋级，丽奈哭了。到了北宇治，她和当时没能理解那份不甘的久美子又在吹奏乐部碰面。"],
@@ -158,6 +380,7 @@ const stories = {
     ]
   }, {
     season: "第二季",
+    playback: { 11: 291929, 12: 291930 },
     source: "https://en.wikipedia.org/wiki/List_of_Sound%21_Euphonium_episodes",
     episodes: [
       [11, "抉择", "再上大吉山", "丽奈得知泷老师亡妻的往事，约久美子再次上山。后来两人一起去扫墓，丽奈决心用演奏帮老师实现全国金奖的愿望。"],
@@ -165,6 +388,7 @@ const stories = {
     ]
   }, {
     season: "第三季",
+    playback: { 9: 823616, 12: 825575, 13: 825576 },
     source: "https://en.wikipedia.org/wiki/List_of_Sound%21_Euphonium_episodes",
     episodes: [
       [9, "抉择", "部长与鼓号队长的分歧", "选拔结果让部内出现质疑。听见久美子说自己无法完全信任泷老师，丽奈脱口而出一句重话，两人的关系陷入僵局。"],
@@ -174,6 +398,7 @@ const stories = {
   }],
   motoko: [{
     season: "TV · S.A.C. 第一季（独立于 1995 年电影）",
+    playback: { 1: 28947, 9: 28955, 15: 28961, 22: 28968, 23: 28969, 25: 28971, 26: 28972 },
     source: "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell%3A_Stand_Alone_Complex_episodes",
     episodes: [
       [1, "初登场", "九课出动", "艺伎机器人劫持人质，素子率公安九课突入现场。人质获救后，一名重要人物的身份却让这次营救有了新的疑点。"],
@@ -187,6 +412,7 @@ const stories = {
   }],
   suzune: [{
     season: "第一季",
+    playback: { 1: 113353, 3: 113355, 11: 113363, 12: 113364 },
     source: "https://en.wikipedia.org/wiki/Classroom_of_the_Elite_season_1",
     episodes: [
       [1, "初登场", "不需要朋友的同桌", "同样进入 D 班的铃音和绫小路成了邻座。面对想和她交朋友的栉田，铃音坦言自己并不需要这种关系。"],
@@ -196,6 +422,7 @@ const stories = {
     ]
   }, {
     season: "第二季",
+    playback: { 4: "G9DUEQGNG", 6: "G4VUQJ50W" },
     source: "https://en.wikipedia.org/wiki/Classroom_of_the_Elite_season_2",
     episodes: [
       [4, "抉择", "体育祭的配对方案", "铃音提出以全班胜率为先的分组方式，却忽略了可能因此失去个人奖励的同学。反对声让她的方案卡在了第一步。"],
@@ -203,6 +430,7 @@ const stories = {
     ]
   }, {
     season: "第三季",
+    playback: { 10: "GJWU20QGG", 12: "G2XU07XG7" },
     source: "https://en.wikipedia.org/wiki/Classroom_of_the_Elite_season_3",
     episodes: [
       [10, "成长", "隔着屏幕的练习赛", "期末特别考试临近，铃音与绫小路在网上练习国际象棋。过去习惯独自备战的她，开始和同伴一起为班级准备。"],
@@ -211,6 +439,7 @@ const stories = {
   }],
   shinobu: [{
     season: "立志篇 · 2019",
+    playback: { 15: 267865, 18: 267868, 19: 267869, 20: 267870, 21: 267871, 23: 267873, 24: 267874, 25: 267875 },
     source: "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
     episodes: [
       [15, "初登场", "赶往那田蜘蛛山", "先行入山的队士伤亡惨重。主公派出两位柱前去支援，忍与富冈义勇一同领命。"],
@@ -224,6 +453,7 @@ const stories = {
     ]
   }, {
     season: "柱训练篇 · 2024",
+    playback: { 1: 826497, 2: 826498 },
     source: "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_4",
     episodes: [
       [1, "揭秘", "一封送给珠世的邀请", "主公的鎹鸦找到珠世，邀请她前往鬼杀队，与精通药学的虫柱一起研究对付无惨的办法。"],

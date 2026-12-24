@@ -42,9 +42,10 @@
 
 <!-- updates:start -->
 
-### 2026-12-24 23:29:46 · 观看顺序新增年份和时长
+### 2026-12-24 23:48:44 · 查看每位角色的 INTJ 解读来源
 
-- 各季标出日本首播年份和单集时长，部分加长首集和最终集另作说明。OVA、特别篇和电影按各自的发行年份和片长展示。
+- 点击角色档案中「INTJ 解读」旁的来源名称，可直接查看相关讨论。站外内容可能含剧透。
+- 从页脚的「人格参考」打开资料来源，按 5 个来源查找 12 位角色的人格讨论。
 
 <!-- updates:end -->
 
@@ -98,7 +99,7 @@
 
 蝴蝶忍的身份和配音参考[《鬼灭之刃》动画官网](https://kimetsu.com/anime/mugenjyohen_movie/character/)。站外资料可能含剧透。
 
-本馆收录动画女主角和群像作品中的主要女性角色。各档案的「站外讨论」链接到人格解读，展开剧情后可从「分集资料」和「剧情资料」查看分集梗概、作品资料或剧评。相似站点有 [Personality Database 的 INTJ 动漫角色目录](https://www.personality-database.com/type/15/intj-anime-characters) 和 [AniBase 中文人物档案](https://anibase.net/zh-hans/character/mw0Yn/%E7%89%A7%E6%BF%91%E7%BA%A2%E8%8E%89%E6%A0%96)。
+本馆收录动画女主角和群像作品中的主要女性角色。页脚可打开按来源分组的角色目录，各档案的「INTJ 解读」旁也可直接点击来源名称查看讨论，展开剧情后可从「分集资料」和「剧情资料」查看分集梗概、作品资料或剧评。相似站点有 [Personality Database 的 INTJ 动漫角色目录](https://www.personality-database.com/type/15/intj-anime-characters) 和 [AniBase 中文人物档案](https://anibase.net/zh-hans/character/mw0Yn/%E7%89%A7%E6%BF%91%E7%BA%A2%E8%8E%89%E6%A0%96)。
 
 角色和配音资料还参考了[《魔法少女小圆》](https://www.madoka-magica.com/tv/youtube-streaming/character/)、[《命运石之门》](https://steinsgate.jp/sgflash.html)、[《春物》](https://www.tbs.co.jp/anime/oregairu/character/chara02.html)、[《辉夜大小姐》](https://kaguya.love/1st/character/)、[《弹丸论破》](https://www.nbcuni.co.jp/rondorobe/anime/danganronpa/contents/hp0011/index00220004.html)、[《名侦探柯南》](https://www.ytv.co.jp/conan/character/haibara/)、[《GOSICK》](https://mhasac.static.jp/voice/prg/0699.htm)、[《魔女之旅》](https://www.youtube.com/watch?v=3zStBd6qVbw)、[《吹响吧！上低音号》](https://movie3.anime-eupho.com/character/)、[《攻壳机动队》](https://www.bnfw.co.jp/eye/works/809/)和[《欢迎来到实力至上主义的教室》](https://you-zitsu.com/1st/character/)的作品页和角色资料。
 

@@ -39,6 +39,8 @@ const filters = ["全部", "科幻", "奇幻", "校园", "悬疑", "恋爱"];
 const profile = $("#profile");
 const about = $("#about");
 const journal = $("#journal");
+const sourceDialog = $("#sources");
+const infoDialogs = [about, journal, sourceDialog];
 const query = $("#query");
 const sort = $("#sort-by");
 const storageKey = "intj-gallery.favorites.v1";
@@ -204,7 +206,7 @@ function navigate() {
     if (a.dataset.page === currentPage) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
-  for (const el of [profile, about, journal]) if (el.open) el.close();
+  for (const el of [profile, ...infoDialogs]) if (el.open) el.close();
   const timeline = currentPage === "years";
   for (const opt of sort.options) opt.hidden = timeline && ["curated", "name"].includes(opt.value);
   sort.value = timeline ? "oldest" : "curated";
@@ -255,6 +257,17 @@ function showGuide(body, c) {
     <small class="watch-note">年份按日本首播或首发时间标注，时长按正片估算，各平台剪辑可能不同。▶ 前往播放平台，地区和会员限制以平台为准。↗ 查看发行或作品资料。站外可能含剧透。</small>`;
 }
 
+function typeSource(url) {
+  const domain = new URL(url).hostname.replace(/^www\./, "");
+  return ({
+    "personality-database.com": "Personality Database",
+    "blonderj.wordpress.com": "Blonde RJ",
+    "typologycentral.com": "Typology Central",
+    "mypersonality.net": "MyPersonality",
+    "comingsoon.net": "ComingSoon"
+  })[domain] || domain;
+}
+
 function biography(c) {
   const count = stories[c.id].reduce((sum, group) => sum + group.episodes.length, 0);
   return `
@@ -273,7 +286,7 @@ function biography(c) {
     </button>
     <h3>角色简介</h3>
     <p>${c.bio}</p>
-    <h3>INTJ 解读 ${externalLink(c.typeUrl, "站外讨论 · 可能剧透")}</h3>
+    <h3 class="reading-title">INTJ 解读 <span>参考 ${externalLink(c.typeUrl, typeSource(c.typeUrl))} · 可能剧透</span></h3>
     <p>${c.reading}</p>
     <button class="story-cta" data-panel="episodes">
       ${icon("path")}<span>沿时间线看她的故事<small>精选 ${count} 集 · 剧情默认隐藏</small></span>${icon("arrow")}
@@ -442,7 +455,7 @@ function showProfile(c, sequence) {
 }
 
 function step(delta) {
-  if (about.open || journal.open) return;
+  if (infoDialogs.some(dialog => dialog.open)) return;
   if (profile.open) {
     if (viewed.length > 1) showProfile(viewed[(viewed.indexOf(currentProfile) + delta + viewed.length) % viewed.length]);
   } else if (!$("#feature").hidden && $("#feature").getBoundingClientRect().bottom > 110) {
@@ -452,7 +465,22 @@ function step(delta) {
 
 $("#genres").innerHTML = filters.map(g => `<button data-genre="${g}">${g}</button>`).join("");
 $("#feature-open").onclick = () => showProfile(featured[slide], featured);
-$("#about-open").onclick = () => about.showModal();
+const sources = new Map();
+for (const c of characters) {
+  const name = typeSource(c.typeUrl);
+  if (!sources.has(name)) sources.set(name, []);
+  sources.get(name).push(externalLink(c.typeUrl, c.name));
+}
+$("#type-sources").innerHTML = [...sources].map(([name, links]) =>
+  `<dt>${name}</dt><dd>${links.join("")}</dd>`).join("");
+$("#about-open").onclick = () => {
+  about.showModal();
+  about.scrollTop = 0;
+};
+$("#sources-open").onclick = () => {
+  sourceDialog.showModal();
+  sourceDialog.querySelector("section").scrollTop = 0;
+};
 const journalLists = [$("#visitor-log"), $("#developer-log")];
 const journalSwitch = $("#journal-switch");
 function showJournal(developer) {
@@ -505,7 +533,7 @@ document.addEventListener("click", event => {
   if (btn.classList.contains("dismiss")) btn.closest("dialog").close();
 });
 
-for (const modal of [about, profile, journal]) {
+for (const modal of [...infoDialogs, profile]) {
   modal.addEventListener("click", e => {
     if (e.target !== modal) return;
     const rect = modal.getBoundingClientRect();
@@ -526,7 +554,7 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (e.target.matches("select")) return;
-  if (e.key === "/" && !profile.open && !about.open && !journal.open) {
+  if (e.key === "/" && !profile.open && !infoDialogs.some(dialog => dialog.open)) {
     e.preventDefault();
     query.focus();
     query.select();

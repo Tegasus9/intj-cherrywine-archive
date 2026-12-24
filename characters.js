@@ -136,7 +136,7 @@ const characters = [
     aliases: "京吹 吹响吧上低音号 吹响悠风号 Hibike Euphonium Sound Euphonium Kousaka Reina gaobanlinai",
     bio: "北宇治高中吹奏乐部的小号手。初中最后一场比赛结束，别人都在庆祝拿到金奖，她却为没能晋级而落泪。她想成为特别的人，也想让人一听就认出她的声音。",
     reading: "丽奈很早就想好了自己要吹出怎样的小号声。排练、选拔，甚至和朋友意见相左的时候，她都坚持用同一把尺衡量自己和别人，哪怕那个决定会让自己难过。",
-    typeUrl: "https://yurutto-mbti.com/intj-character/",
+    typeUrl: "https://www.typologycentral.com/threads/hibike-euphonium-mbti.76851/",
     endings: [
       ["TV 第三季 · 第 13 话", "北宇治终于在全国大赛拿下金奖。高中毕业后，丽奈前往美国继续学习小号。久美子走上了另一条路，多年后以老师的身份回到北宇治，带领新一届吹奏乐部。", "https://rabujoi.wordpress.com/2024/06/30/hibike-euphonium-3-13-fin-a-new-breath/"]
     ]

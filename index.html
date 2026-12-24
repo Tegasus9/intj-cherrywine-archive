@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <script id="site-build" type="application/json">{"version":"29290abdf077","images":{"ai":"26010050718a","elaina":"09500ac655d5","hero-homura":"96506f844ba2","hero-kaguya":"6dd01d730dcb","hero-kurisu":"fd72068f1f65","homura":"4e528c328b6e","kaguya":"47ea809af4c4","kurisu":"54c6ea868463","kyoko":"c6c7743571cb","motoko":"c4c2238cd54b","reina":"99c913ee9e94","shinobu":"17a9d1a5decb","suzune":"10e52c803bd4","victorique":"591d74e07a57","yukino":"ee7ca9688a6e"}}</script>
+  <script id="site-build" type="application/json">{"version":"b9ec718ec338","images":{"ai":"26010050718a","elaina":"09500ac655d5","hero-homura":"96506f844ba2","hero-kaguya":"6dd01d730dcb","hero-kurisu":"fd72068f1f65","homura":"4e528c328b6e","kaguya":"47ea809af4c4","kurisu":"54c6ea868463","kyoko":"c6c7743571cb","motoko":"c4c2238cd54b","reina":"99c913ee9e94","shinobu":"17a9d1a5decb","suzune":"10e52c803bd4","victorique":"591d74e07a57","yukino":"ee7ca9688a6e"}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0b13">
   <title>樱桃酒档案馆 · INTJ 女主博览馆</title>
@@ -17,10 +17,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/hero-homura.webp?v=96506f844ba2">
-  <link rel="stylesheet" href="gallery.css?v=6094f979ceb3">
-  <script defer src="characters.js?v=c7379a4a8380"></script>
+  <link rel="stylesheet" href="gallery.css?v=064472402aad">
+  <script defer src="characters.js?v=2d0570270f7b"></script>
   <script defer src="episodes.js?v=eaacd0a83646"></script>
-  <script defer src="gallery.js?v=1c6990cfb038"></script>
+  <script defer src="gallery.js?v=289f309c3f83"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -109,7 +109,9 @@
 
   <footer class="wrap">
     <div><img width="24" height="24" src="assets/mark.svg" alt="">樱桃酒档案馆 · INTJ 女主博览馆</div>
-    <p>非官方同人展馆 · INTJ 为观众解读</p>
+    <p>非官方同人展馆 · INTJ 为观众解读<br>
+      <button id="sources-open" aria-haspopup="dialog">人格参考 · Personality Database 等 <svg class="icon"><use href="#chevron"/></svg></button>
+    </p>
     <div class="footer-links">
       <a href="https://github.com/Tegasus9/intj-cherrywine-archive" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="dist/INTJ.html" download="INTJ.html">下载离线版</a>
@@ -124,7 +126,14 @@
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
-        <summary><time datetime="2026-12-24">2026.12.24</time><span>6 条更新</span></summary>
+        <summary><time datetime="2026-12-24">2026.12.24</time><span>7 条更新</span></summary>
+        <article>
+          <h3>查看每位角色的 INTJ 解读来源<time datetime="2026-12-24T23:48:44+08:00">23:48:44</time></h3>
+          <ul>
+            <li>点击角色档案中「INTJ 解读」旁的来源名称，可直接查看相关讨论。站外内容可能含剧透。</li>
+            <li>从页脚的「人格参考」打开资料来源，按 5 个来源查找 12 位角色的人格讨论。</li>
+          </ul>
+        </article>
         <article>
           <h3>观看顺序新增年份和时长<time datetime="2026-12-24T23:29:46+08:00">23:29:46</time></h3>
           <ul>
@@ -235,13 +244,23 @@
     <h2 id="about-title">樱桃酒档案馆</h2>
     <p>「樱桃酒」是本馆对 INTJ 的昵称。魔法少女、脑科学研究者、想吹好小号的高中生……她们各自看见了怎样的未来，又愿意为它走多远？这是我们想收藏的故事。</p>
     <h3>为什么是 INTJ？</h3>
-    <p>这里收录了被观众解读为 INTJ 的动画女主角和群像作品中的主要女性角色。每份档案都给出一种读法，点「站外讨论」可以查看出处。不同观众可能有不同判断，作品官方并未统一给出这些类型。</p>
+    <p>本馆收录被观众解读为 INTJ 的动画女主角和群像作品中的主要女性角色。人格分类参考社区投票与评论文章，解读文字由本馆撰写。不同观众的判断可能有分歧，投票结果也会变化。</p>
     <h3>怎么查到某一集？</h3>
     <p>在角色档案中切到「剧集时间线」，按播放顺序查看精选集数。点一集只展开那一集，也能按观看进度展开。按事件找集会透露匹配的集数。发糖是对亲密互动的观众解读，不代表官方确认恋爱关系。</p>
     <h3>关于剧情和插画</h3>
     <p>年份指所列动画的首映或首播年。结局按版本收起。插画使用 AI 绘制，为非官方同人作品，角色及原作权利归各自权利人所有。</p>
     <h3>观展提示</h3>
     <p>按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。离线版无需联网即可浏览，外部资料链接需联网，可能含有剧透。</p>
+  </dialog>
+  <dialog id="sources" aria-labelledby="sources-title">
+    <button class="round dismiss" aria-label="关闭资料来源"><svg class="icon"><use href="#close"/></svg></button>
+    <section>
+      <h2 id="sources-title">资料来源</h2>
+      <p>INTJ 分类参考社区投票与评论文章，解读文字由本馆撰写。投票结果可能变化。</p>
+      <p>点击角色名查看对应的人格讨论。站外内容可能含剧透。</p>
+      <dl id="type-sources"></dl>
+      <p>角色与配音资料参考作品官网。年份和时长参考发行资料与播放平台。分集与结局的出处可在展开对应剧情后查看。</p>
+    </section>
   </dialog>
   <div id="toast" role="status"></div>
 </body>

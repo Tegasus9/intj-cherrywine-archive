@@ -455,6 +455,23 @@ footer { display: flex; align-items: center; justify-content: space-between; col
 footer div { display: flex; align-items: center; gap: 10px; color: #c9c5d7; }
 .footer-links { gap: 18px; }
 .footer-links a { color: var(--accent); }
+#sources-open { color: #c3b4dc; font-size: 12px; padding-top: 4px; }
+#sources-open:hover { color: white; }
+#sources-open .icon { width: 13px; height: 13px; }
+#sources[open] { width: min(92%, 550px); display: flex; overflow: hidden; }
+#sources section { overflow-y: auto; padding: 28px clamp(22px, 4vw, 40px); scrollbar-width: thin; }
+#sources-title { font-size: 24px; margin-bottom: 14px; }
+#sources dl { border-block: 1px solid var(--line); padding: 2px 0 14px; }
+#type-sources dt { font-size: 14px; margin-top: 12px; color: #e2d9f3; }
+#type-sources dd { margin: 2px 0; display: flex; flex-wrap: wrap; gap: 0 14px; }
+#type-sources a { font-size: 13px; padding: 4px 0; }
+#type-sources a, .details .reading-title a { color: var(--accent); }
+#type-sources a:hover, .details .reading-title a:hover { text-decoration: underline; }
+.reading-title { flex-wrap: wrap; gap: 4px 12px; }
+.reading-title span { font-size: 12px; letter-spacing: 0; font-weight: 400; color: #aaa5bd; }
+.reading-title a { white-space: nowrap; }
+#type-sources .icon, .reading-title .icon { width: 12px; height: 12px; margin-left: 2px; }
+@media (min-width: 801px) { footer p { text-align: center; } }
 
 /* 档案阅读 */
 dialog {
@@ -1663,7 +1680,9 @@ Public License instead of this License.  But first, please read
 
   <footer class="wrap">
     <div><img width="24" height="24" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSI+CiAgPGcgc3Ryb2tlPSIjYmQ5YmZmIj4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjYiIHI9IjE5IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPHBhdGggZD0iTTEyIDEyIDI2IDIwIDQwIDEyIDMyIDI2IDQwIDQwIDI2IDMyIDEyIDQwIDIwIDI2WiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2JkOWJmZiIgZmlsbC1vcGFjaXR5PSIuMzIiLz4KICAgIDxwYXRoIGQ9Ik0yNiAxQzI5IDIwIDMyIDIzIDUxIDI2IDMyIDI5IDI5IDMyIDI2IDUxIDIzIDMyIDIwIDI5IDEgMjYgMjAgMjMgMjMgMjAgMjYgMVoiIGZpbGw9IiNjYmIxZmYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0iIzNhMjM1ZSIgZD0ibTI2IDE2IDQgMTAtNCAxMC00LTEwWiIvPgogIDxwYXRoIGZpbGw9IiNmN2VmZmYiIGQ9Im0yNiAyMSAyIDUtMiA1LTItNVoiLz4KPC9zdmc+Cg==" alt="">樱桃酒档案馆 · INTJ 女主博览馆</div>
-    <p>非官方同人展馆 · INTJ 为观众解读</p>
+    <p>非官方同人展馆 · INTJ 为观众解读<br>
+      <button id="sources-open" aria-haspopup="dialog">人格参考 · Personality Database 等 <svg class="icon"><use href="#chevron"/></svg></button>
+    </p>
     <div class="footer-links">
       <a href="https://github.com/Tegasus9/intj-cherrywine-archive" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="https://tegasus9.github.io/intj-cherrywine-archive/" target="_blank" rel="noopener">在线展馆 ↗</a>
@@ -1678,7 +1697,14 @@ Public License instead of this License.  But first, please read
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
-        <summary><time datetime="2026-12-24">2026.12.24</time><span>6 条更新</span></summary>
+        <summary><time datetime="2026-12-24">2026.12.24</time><span>7 条更新</span></summary>
+        <article>
+          <h3>查看每位角色的 INTJ 解读来源<time datetime="2026-12-24T23:48:44+08:00">23:48:44</time></h3>
+          <ul>
+            <li>点击角色档案中「INTJ 解读」旁的来源名称，可直接查看相关讨论。站外内容可能含剧透。</li>
+            <li>从页脚的「人格参考」打开资料来源，按 5 个来源查找 12 位角色的人格讨论。</li>
+          </ul>
+        </article>
         <article>
           <h3>观看顺序新增年份和时长<time datetime="2026-12-24T23:29:46+08:00">23:29:46</time></h3>
           <ul>
@@ -1789,13 +1815,23 @@ Public License instead of this License.  But first, please read
     <h2 id="about-title">樱桃酒档案馆</h2>
     <p>「樱桃酒」是本馆对 INTJ 的昵称。魔法少女、脑科学研究者、想吹好小号的高中生……她们各自看见了怎样的未来，又愿意为它走多远？这是我们想收藏的故事。</p>
     <h3>为什么是 INTJ？</h3>
-    <p>这里收录了被观众解读为 INTJ 的动画女主角和群像作品中的主要女性角色。每份档案都给出一种读法，点「站外讨论」可以查看出处。不同观众可能有不同判断，作品官方并未统一给出这些类型。</p>
+    <p>本馆收录被观众解读为 INTJ 的动画女主角和群像作品中的主要女性角色。人格分类参考社区投票与评论文章，解读文字由本馆撰写。不同观众的判断可能有分歧，投票结果也会变化。</p>
     <h3>怎么查到某一集？</h3>
     <p>在角色档案中切到「剧集时间线」，按播放顺序查看精选集数。点一集只展开那一集，也能按观看进度展开。按事件找集会透露匹配的集数。发糖是对亲密互动的观众解读，不代表官方确认恋爱关系。</p>
     <h3>关于剧情和插画</h3>
     <p>年份指所列动画的首映或首播年。结局按版本收起。插画使用 AI 绘制，为非官方同人作品，角色及原作权利归各自权利人所有。</p>
     <h3>观展提示</h3>
     <p>按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。离线版无需联网即可浏览，外部资料链接需联网，可能含有剧透。</p>
+  </dialog>
+  <dialog id="sources" aria-labelledby="sources-title">
+    <button class="round dismiss" aria-label="关闭资料来源"><svg class="icon"><use href="#close"/></svg></button>
+    <section>
+      <h2 id="sources-title">资料来源</h2>
+      <p>INTJ 分类参考社区投票与评论文章，解读文字由本馆撰写。投票结果可能变化。</p>
+      <p>点击角色名查看对应的人格讨论。站外内容可能含剧透。</p>
+      <dl id="type-sources"></dl>
+      <p>角色与配音资料参考作品官网。年份和时长参考发行资料与播放平台。分集与结局的出处可在展开对应剧情后查看。</p>
+    </section>
   </dialog>
   <div id="toast" role="status"></div>
 <script>
@@ -1938,7 +1974,7 @@ const characters = [
     aliases: "京吹 吹响吧上低音号 吹响悠风号 Hibike Euphonium Sound Euphonium Kousaka Reina gaobanlinai",
     bio: "北宇治高中吹奏乐部的小号手。初中最后一场比赛结束，别人都在庆祝拿到金奖，她却为没能晋级而落泪。她想成为特别的人，也想让人一听就认出她的声音。",
     reading: "丽奈很早就想好了自己要吹出怎样的小号声。排练、选拔，甚至和朋友意见相左的时候，她都坚持用同一把尺衡量自己和别人，哪怕那个决定会让自己难过。",
-    typeUrl: "https://yurutto-mbti.com/intj-character/",
+    typeUrl: "https://www.typologycentral.com/threads/hibike-euphonium-mbti.76851/",
     endings: [
       ["TV 第三季 · 第 13 话", "北宇治终于在全国大赛拿下金奖。高中毕业后，丽奈前往美国继续学习小号。久美子走上了另一条路，多年后以老师的身份回到北宇治，带领新一届吹奏乐部。", "https://rabujoi.wordpress.com/2024/06/30/hibike-euphonium-3-13-fin-a-new-breath/"]
     ]
@@ -2498,6 +2534,8 @@ const filters = ["全部", "科幻", "奇幻", "校园", "悬疑", "恋爱"];
 const profile = $("#profile");
 const about = $("#about");
 const journal = $("#journal");
+const sourceDialog = $("#sources");
+const infoDialogs = [about, journal, sourceDialog];
 const query = $("#query");
 const sort = $("#sort-by");
 const storageKey = "intj-gallery.favorites.v1";
@@ -2663,7 +2701,7 @@ function navigate() {
     if (a.dataset.page === currentPage) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
-  for (const el of [profile, about, journal]) if (el.open) el.close();
+  for (const el of [profile, ...infoDialogs]) if (el.open) el.close();
   const timeline = currentPage === "years";
   for (const opt of sort.options) opt.hidden = timeline && ["curated", "name"].includes(opt.value);
   sort.value = timeline ? "oldest" : "curated";
@@ -2714,6 +2752,17 @@ function showGuide(body, c) {
     <small class="watch-note">年份按日本首播或首发时间标注，时长按正片估算，各平台剪辑可能不同。▶ 前往播放平台，地区和会员限制以平台为准。↗ 查看发行或作品资料。站外可能含剧透。</small>`;
 }
 
+function typeSource(url) {
+  const domain = new URL(url).hostname.replace(/^www\./, "");
+  return ({
+    "personality-database.com": "Personality Database",
+    "blonderj.wordpress.com": "Blonde RJ",
+    "typologycentral.com": "Typology Central",
+    "mypersonality.net": "MyPersonality",
+    "comingsoon.net": "ComingSoon"
+  })[domain] || domain;
+}
+
 function biography(c) {
   const count = stories[c.id].reduce((sum, group) => sum + group.episodes.length, 0);
   return `
@@ -2732,7 +2781,7 @@ function biography(c) {
     </button>
     <h3>角色简介</h3>
     <p>${c.bio}</p>
-    <h3>INTJ 解读 ${externalLink(c.typeUrl, "站外讨论 · 可能剧透")}</h3>
+    <h3 class="reading-title">INTJ 解读 <span>参考 ${externalLink(c.typeUrl, typeSource(c.typeUrl))} · 可能剧透</span></h3>
     <p>${c.reading}</p>
     <button class="story-cta" data-panel="episodes">
       ${icon("path")}<span>沿时间线看她的故事<small>精选 ${count} 集 · 剧情默认隐藏</small></span>${icon("arrow")}
@@ -2901,7 +2950,7 @@ function showProfile(c, sequence) {
 }
 
 function step(delta) {
-  if (about.open || journal.open) return;
+  if (infoDialogs.some(dialog => dialog.open)) return;
   if (profile.open) {
     if (viewed.length > 1) showProfile(viewed[(viewed.indexOf(currentProfile) + delta + viewed.length) % viewed.length]);
   } else if (!$("#feature").hidden && $("#feature").getBoundingClientRect().bottom > 110) {
@@ -2911,7 +2960,22 @@ function step(delta) {
 
 $("#genres").innerHTML = filters.map(g => `<button data-genre="${g}">${g}</button>`).join("");
 $("#feature-open").onclick = () => showProfile(featured[slide], featured);
-$("#about-open").onclick = () => about.showModal();
+const sources = new Map();
+for (const c of characters) {
+  const name = typeSource(c.typeUrl);
+  if (!sources.has(name)) sources.set(name, []);
+  sources.get(name).push(externalLink(c.typeUrl, c.name));
+}
+$("#type-sources").innerHTML = [...sources].map(([name, links]) =>
+  `<dt>${name}</dt><dd>${links.join("")}</dd>`).join("");
+$("#about-open").onclick = () => {
+  about.showModal();
+  about.scrollTop = 0;
+};
+$("#sources-open").onclick = () => {
+  sourceDialog.showModal();
+  sourceDialog.querySelector("section").scrollTop = 0;
+};
 const journalLists = [$("#visitor-log"), $("#developer-log")];
 const journalSwitch = $("#journal-switch");
 function showJournal(developer) {
@@ -2964,7 +3028,7 @@ document.addEventListener("click", event => {
   if (btn.classList.contains("dismiss")) btn.closest("dialog").close();
 });
 
-for (const modal of [about, profile, journal]) {
+for (const modal of [...infoDialogs, profile]) {
   modal.addEventListener("click", e => {
     if (e.target !== modal) return;
     const rect = modal.getBoundingClientRect();
@@ -2985,7 +3049,7 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (e.target.matches("select")) return;
-  if (e.key === "/" && !profile.open && !about.open && !journal.open) {
+  if (e.key === "/" && !profile.open && !infoDialogs.some(dialog => dialog.open)) {
     e.preventDefault();
     query.focus();
     query.select();

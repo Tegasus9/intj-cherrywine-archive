@@ -71,4 +71,8 @@
 
 角色和配音资料还参考了[《魔法少女小圆》](https://www.madoka-magica.com/tv/youtube-streaming/character/)、[《命运石之门》](https://steinsgate.jp/sgflash.html)、[《春物》](https://www.tbs.co.jp/anime/oregairu/character/chara02.html)、[《辉夜大小姐》](https://kaguya.love/1st/character/)、[《弹丸论破》](https://www.nbcuni.co.jp/rondorobe/anime/danganronpa/contents/hp0011/index00220004.html)、[《名侦探柯南》](https://www.ytv.co.jp/conan/character/haibara/)、[《GOSICK》](https://mhasac.static.jp/voice/prg/0699.htm)、[《魔女之旅》](https://www.youtube.com/watch?v=3zStBd6qVbw)、[《吹响吧！上低音号》](https://movie3.anime-eupho.com/character/)、[《攻壳机动队》](https://www.bnfw.co.jp/eye/works/809/)和[《欢迎来到实力至上主义的教室》](https://you-zitsu.com/1st/character/)的作品页和角色资料。
 
-项目代码采用 [MIT 许可证](LICENSE)。网页插画是 AI 生成的同人作品，详见[生成提示词与文件清单](artwork.md)。角色和原作权利归各自权利人所有。标题字体使用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) 子集，授权文件见 [OFL.txt](assets/OFL.txt)。
+## 许可证
+
+Copyright © 2026 Tegasus9。项目代码采用 [GNU 通用公共许可证第 3 版](LICENSE)（`GPL-3.0-only`）。离线版内嵌完整许可证和项目源代码。
+
+网页插画是 AI 生成的同人作品，详见[生成提示词与文件清单](artwork.md)。角色和原作权利归各自权利人所有。标题字体使用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) 子集，授权文件见 [OFL.txt](assets/OFL.txt)。

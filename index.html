@@ -46,6 +46,7 @@
         <a href="#home" data-page="home" aria-current="page">展览大厅</a>
         <a href="#years" data-page="years">作品年表</a>
         <a href="#favorites" data-page="favorites">我的收藏</a>
+        <button id="journal-open" aria-haspopup="dialog">馆藏日志</button>
         <button id="about-open">关于本馆</button>
       </nav>
       <div class="searchbox" role="search">
@@ -116,6 +117,30 @@
   </footer>
 
   <dialog id="profile" aria-labelledby="profile-title"></dialog>
+  <dialog id="journal" aria-labelledby="journal-title">
+    <button class="round dismiss" aria-label="关闭日志"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="journal-title">馆藏日志</h2>
+    <!-- updates:start -->
+    <article>
+      <time datetime="2026-12-24">2026.12.24</time>
+      <h3>馆藏日志上线</h3>
+      <ul>
+        <li>在主导航打开「馆藏日志」，可以回看历次角色收录和功能更新。离线版也能阅读下载时的全部记录。</li>
+        <li>仓库首页展示最近一次更新，完整记录收录在 CHANGELOG.md。</li>
+      </ul>
+    </article>
+    <article>
+      <time datetime="2026-12-24">2026.12.24</time>
+      <h3>初次开馆</h3>
+      <ul>
+        <li>首批收录晓美焰、牧濑红莉栖等 11 位角色，整理了 87 集名场面和 14 条分版本结局。</li>
+        <li>剧集时间线支持按观看进度展开和按事件找集，剧情与结局默认隐藏。</li>
+        <li>开放作品年表、搜索和收藏，展馆页脚可下载单文件离线版。</li>
+        <li>项目代码由 MIT 许可证改为 GPL-3.0-only。</li>
+      </ul>
+    </article>
+    <!-- updates:end -->
+  </dialog>
   <dialog id="about" aria-labelledby="about-title">
     <button class="round dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
     <img width="54" height="54" src="assets/mark.svg" alt="">

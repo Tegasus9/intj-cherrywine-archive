@@ -593,7 +593,16 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
 .profile-nav { display: flex; justify-content: space-between; align-items: center; color: var(--faint); margin-top: 14px; font-size: 13px; }
 .profile-nav button { display: flex; align-items: center; gap: 5px; color: #dcd7e9; padding: 3px 0; }
 .profile-nav button:hover { color: var(--accent); }
-#about { width: min(92%, 550px); padding: clamp(22px, 3.6vw, 45px); }
+#about, #journal { width: min(92%, 550px); padding: clamp(22px, 3.6vw, 45px); }
+#journal h2 { font: 600 28px var(--serif); margin-bottom: 24px; }
+#journal article { position: relative; margin-left: 5px; padding: 0 0 24px 20px; border-left: 1px solid #c9adff44; }
+#journal article:last-child { padding-bottom: 0; border-color: transparent; }
+#journal article::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg); }
+#journal time { color: var(--accent); font: 13px monospace; letter-spacing: .06em; }
+#journal h3 { margin: 6px 0; }
+#journal ul { margin: 0; padding-left: 1.2em; color: #ccc7da; font-size: 14px; line-height: 1.8; }
+#journal li + li { margin-top: 5px; }
+#journal li::marker { color: var(--accent); }
 #about > img { display: block; margin: auto; }
 #about h2 { text-align: center; font-size: 28px; margin: 12px 0 18px; }
 #toast {
@@ -786,6 +795,7 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
   .identity, .profile-nav, .profile-body { padding-inline: 18px; }
 }
 @media (max-width: 370px) {
+  nav > * { letter-spacing: 0; font-size: 12px; }
   .brand span { font-size: 17px; letter-spacing: .025em; }
   .brand img { width: 31px; margin-right: 5px; }
   nav { font-size: 13px; }
@@ -1507,6 +1517,7 @@ Public License instead of this License.  But first, please read
         <a href="#home" data-page="home" aria-current="page">展览大厅</a>
         <a href="#years" data-page="years">作品年表</a>
         <a href="#favorites" data-page="favorites">我的收藏</a>
+        <button id="journal-open" aria-haspopup="dialog">馆藏日志</button>
         <button id="about-open">关于本馆</button>
       </nav>
       <div class="searchbox" role="search">
@@ -1577,6 +1588,30 @@ Public License instead of this License.  But first, please read
   </footer>
 
   <dialog id="profile" aria-labelledby="profile-title"></dialog>
+  <dialog id="journal" aria-labelledby="journal-title">
+    <button class="round dismiss" aria-label="关闭日志"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="journal-title">馆藏日志</h2>
+    <!-- updates:start -->
+    <article>
+      <time datetime="2026-12-24">2026.12.24</time>
+      <h3>馆藏日志上线</h3>
+      <ul>
+        <li>在主导航打开「馆藏日志」，可以回看历次角色收录和功能更新。离线版也能阅读下载时的全部记录。</li>
+        <li>仓库首页展示最近一次更新，完整记录收录在 CHANGELOG.md。</li>
+      </ul>
+    </article>
+    <article>
+      <time datetime="2026-12-24">2026.12.24</time>
+      <h3>初次开馆</h3>
+      <ul>
+        <li>首批收录晓美焰、牧濑红莉栖等 11 位角色，整理了 87 集名场面和 14 条分版本结局。</li>
+        <li>剧集时间线支持按观看进度展开和按事件找集，剧情与结局默认隐藏。</li>
+        <li>开放作品年表、搜索和收藏，展馆页脚可下载单文件离线版。</li>
+        <li>项目代码由 MIT 许可证改为 GPL-3.0-only。</li>
+      </ul>
+    </article>
+    <!-- updates:end -->
+  </dialog>
   <dialog id="about" aria-labelledby="about-title">
     <button class="round dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
     <img width="54" height="54" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSI+CiAgPGcgc3Ryb2tlPSIjYmQ5YmZmIj4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjYiIHI9IjE5IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPHBhdGggZD0iTTEyIDEyIDI2IDIwIDQwIDEyIDMyIDI2IDQwIDQwIDI2IDMyIDEyIDQwIDIwIDI2WiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2JkOWJmZiIgZmlsbC1vcGFjaXR5PSIuMzIiLz4KICAgIDxwYXRoIGQ9Ik0yNiAxQzI5IDIwIDMyIDIzIDUxIDI2IDMyIDI5IDI5IDMyIDI2IDUxIDIzIDMyIDIwIDI5IDEgMjYgMjAgMjMgMjMgMjAgMjYgMVoiIGZpbGw9IiNjYmIxZmYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0iIzNhMjM1ZSIgZD0ibTI2IDE2IDQgMTAtNCAxMC00LTEwWiIvPgogIDxwYXRoIGZpbGw9IiNmN2VmZmYiIGQ9Im0yNiAyMSAyIDUtMiA1LTItNVoiLz4KPC9zdmc+Cg==" alt="">
@@ -1948,6 +1983,7 @@ const featured = characters.filter(c => c.feature);
 const filters = ["全部", "科幻", "奇幻", "校园", "悬疑", "恋爱"];
 const profile = $("#profile");
 const about = $("#about");
+const journal = $("#journal");
 const query = $("#query");
 const sort = $("#sort-by");
 const storageKey = "intj-gallery.favorites.v1";
@@ -2113,7 +2149,7 @@ function navigate() {
     if (a.dataset.page === currentPage) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
-  for (const el of [profile, about]) if (el.open) el.close();
+  for (const el of [profile, about, journal]) if (el.open) el.close();
   const timeline = currentPage === "years";
   for (const opt of sort.options) opt.hidden = timeline && ["curated", "name"].includes(opt.value);
   sort.value = timeline ? "oldest" : "curated";
@@ -2293,7 +2329,7 @@ function showProfile(c, sequence) {
 }
 
 function step(delta) {
-  if (about.open) return;
+  if (about.open || journal.open) return;
   if (profile.open) {
     if (viewed.length > 1) showProfile(viewed[(viewed.indexOf(currentProfile) + delta + viewed.length) % viewed.length]);
   } else if (!$("#feature").hidden && $("#feature").getBoundingClientRect().bottom > 110) {
@@ -2304,6 +2340,10 @@ function step(delta) {
 $("#genres").innerHTML = filters.map(g => `<button data-genre="${g}">${g}</button>`).join("");
 $("#feature-open").onclick = () => showProfile(featured[slide], featured);
 $("#about-open").onclick = () => about.showModal();
+$("#journal-open").onclick = () => {
+  journal.showModal();
+  journal.scrollTop = 0;
+};
 $("#back-top").onclick = () => window.scrollTo(0, 0);
 $("#clear-query").onclick = () => {
   query.value = "";
@@ -2336,7 +2376,7 @@ document.addEventListener("click", event => {
   if (btn.classList.contains("dismiss")) btn.closest("dialog").close();
 });
 
-for (const modal of [about, profile]) {
+for (const modal of [about, profile, journal]) {
   modal.addEventListener("click", e => {
     if (e.target !== modal) return;
     const rect = modal.getBoundingClientRect();
@@ -2357,7 +2397,7 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (e.target.matches("select")) return;
-  if (e.key === "/" && !profile.open && !about.open) {
+  if (e.key === "/" && !profile.open && !about.open && !journal.open) {
     e.preventDefault();
     query.focus();
     query.select();

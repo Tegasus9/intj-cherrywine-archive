@@ -37,6 +37,19 @@
 
 </details>
 
+## 最新动态
+
+<!-- updates:start -->
+
+### 2026-12-24 · 馆藏日志上线
+
+- 在主导航打开「馆藏日志」，可以回看历次角色收录和功能更新。离线版也能阅读下载时的全部记录。
+- 仓库首页展示最近一次更新，完整记录收录在 CHANGELOG.md。
+
+<!-- updates:end -->
+
+[查看全部馆藏日志](CHANGELOG.md)
+
 ## 查找剧情
 
 - 进入角色档案，切到「剧集时间线」。初始只显示版本和集数。点一项才会显示这一集的事件标签、标题、正文和资料链接。
@@ -57,6 +70,8 @@
 欢迎[推荐角色](https://github.com/Tegasus9/intj-cherrywine-archive/issues/new?template=character.md)或[补充分集与纠错](https://github.com/Tegasus9/intj-cherrywine-archive/issues/new?template=correction.md)。请在标题里只写角色、作品和版本，把剧情放进模板中的折叠区，附上可核对的资料链接。
 
 ### 本地预览与新增角色
+
+更新馆藏日志时，只需在 [updates.json](updates.json) 顶部添加一条记录，同日的新记录放在前面。运行 `node build.mjs` 可同步生成网站日志、离线版、[CHANGELOG.md](CHANGELOG.md) 和本页最新动态。请将数据和生成结果一起提交。
 
 下载或克隆仓库后，用浏览器打开 [index.html](index.html) 即可预览。打包离线版需要 Node.js，无需安装额外依赖。
 

@@ -8,6 +8,7 @@ const featured = characters.filter(c => c.feature);
 const filters = ["全部", "科幻", "奇幻", "校园", "悬疑", "恋爱"];
 const profile = $("#profile");
 const about = $("#about");
+const journal = $("#journal");
 const query = $("#query");
 const sort = $("#sort-by");
 const storageKey = "intj-gallery.favorites.v1";
@@ -173,7 +174,7 @@ function navigate() {
     if (a.dataset.page === currentPage) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
-  for (const el of [profile, about]) if (el.open) el.close();
+  for (const el of [profile, about, journal]) if (el.open) el.close();
   const timeline = currentPage === "years";
   for (const opt of sort.options) opt.hidden = timeline && ["curated", "name"].includes(opt.value);
   sort.value = timeline ? "oldest" : "curated";
@@ -353,7 +354,7 @@ function showProfile(c, sequence) {
 }
 
 function step(delta) {
-  if (about.open) return;
+  if (about.open || journal.open) return;
   if (profile.open) {
     if (viewed.length > 1) showProfile(viewed[(viewed.indexOf(currentProfile) + delta + viewed.length) % viewed.length]);
   } else if (!$("#feature").hidden && $("#feature").getBoundingClientRect().bottom > 110) {
@@ -364,6 +365,10 @@ function step(delta) {
 $("#genres").innerHTML = filters.map(g => `<button data-genre="${g}">${g}</button>`).join("");
 $("#feature-open").onclick = () => showProfile(featured[slide], featured);
 $("#about-open").onclick = () => about.showModal();
+$("#journal-open").onclick = () => {
+  journal.showModal();
+  journal.scrollTop = 0;
+};
 $("#back-top").onclick = () => window.scrollTo(0, 0);
 $("#clear-query").onclick = () => {
   query.value = "";
@@ -396,7 +401,7 @@ document.addEventListener("click", event => {
   if (btn.classList.contains("dismiss")) btn.closest("dialog").close();
 });
 
-for (const modal of [about, profile]) {
+for (const modal of [about, profile, journal]) {
   modal.addEventListener("click", e => {
     if (e.target !== modal) return;
     const rect = modal.getBoundingClientRect();
@@ -417,7 +422,7 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (e.target.matches("select")) return;
-  if (e.key === "/" && !profile.open && !about.open) {
+  if (e.key === "/" && !profile.open && !about.open && !journal.open) {
     e.preventDefault();
     query.focus();
     query.select();

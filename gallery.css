@@ -373,7 +373,19 @@ dialog::backdrop { background: #05040cbc; backdrop-filter: blur(12px); }
 .profile-body { overflow-y: auto; flex: 1; scrollbar-color: #585167 transparent; scrollbar-width: thin; }
 dialog h2 { font-size: 34px; line-height: 1.4; letter-spacing: .05em; margin-right: 26px; }
 .details .roman { font-size: 13px; margin-top: 4px; letter-spacing: .22em; }
-.details .work { margin-top: 18px; font-size: 15px; }
+.details .work { margin-top: 15px; font-size: 15px; flex-wrap: wrap; gap: 8px 15px; }
+.work-title, .watch-links, .watch-links a { display: inline-flex; align-items: center; gap: 8px; }
+.work-title .icon { flex-shrink: 0; }
+.watch-links { flex-wrap: wrap; }
+.details .watch-links a {
+  gap: 6px; color: #ebdeff; background: #c9adff0e; border: 1px solid #c9adff40;
+  border-radius: 8px; padding: 0 10px; min-height: 30px; font-weight: 500;
+}
+.watch-links a span { color: var(--accent); font-size: 10px; }
+.watch-links a .icon { width: 12px; height: 12px; }
+.details .watch-links a:is(:hover,:focus-visible) { background: #c9adff25; border-color: var(--accent); color: white; }
+.watch-note { display: block; font-size: 11px; margin: 6px 0 2px; color: #aaa5bd; }
+@media (pointer: coarse) { .details .watch-links a { min-height: 38px; } }
 .facts { color: #b0acc0; gap: 10px; font-size: 13px; padding: 5px 0 17px; border-bottom: 1px solid var(--line); }
 dialog h3 { display: flex; align-items: center; justify-content: space-between; color: #e1d2ff; font-size: 16px; letter-spacing: .03em; margin: 18px 0 6px; }
 dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justify; }

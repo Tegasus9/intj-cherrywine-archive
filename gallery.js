@@ -220,7 +220,14 @@ function externalLink(url, text) {
 function biography(c) {
   const count = stories[c.id].reduce((sum, group) => sum + group.episodes.length, 0);
   return `
-    <div class="work">${icon("film")}${c.work}</div>
+    <div class="work">
+      <span class="work-title">${icon("film")}${c.work}</span>
+      ${c.watch?.length ? `<div class="watch-links" role="group" aria-label="正版观看">
+        ${c.watch.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer"
+          aria-label="在${name}观看《${c.work}》（新窗口）"><span aria-hidden="true">▶</span>${name}${icon("link")}</a>`).join("")}
+      </div>` : ""}
+    </div>
+    ${c.watch?.length ? '<small class="watch-note">播放权限因地区和会员资格而异 · 站外可能含剧透</small>' : ""}
     <div class="facts">${c.year} 年${c.id === "motoko" ? "上映" : "开播"}<i></i>日语配音　${c.voice}</div>
     <h3>角色简介</h3>
     <p>${c.bio}</p>

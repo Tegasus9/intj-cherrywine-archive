@@ -50,11 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-25 00:16:16 · Three languages and regional streaming links
+### 2026-12-25 00:33:26 · Each character has a signature color
 
-- Use the globe in the upper right to switch between Simplified Chinese, English and Japanese. A checkmark indicates the current language.
-- Profiles, watch guides, episode timelines and endings are available in all three languages, even offline.
-- Choose mainland China or international platforms independently. Where direct links are missing, select an episode on the series page or search by title.
+- Each profile shows a color swatch and its hex code. Enter the code in the search box to find that character.
 
 <!-- updates:end -->
 

@@ -1,5 +1,9 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "取色来源 · 可能剧透": ["Color source · Spoilers possible","色の出典・ネタバレ注意"],
+  "主题色": ["Theme color","テーマカラー"],
+  "每位角色都有自己的主题色": ["Each character has a signature color","キャラクターごとにテーマカラーを設定しました"],
+  "在角色档案中查看色块和色号。把色号输入搜索框，也能找到对应角色。": ["Each profile shows a color swatch and its hex code. Enter the code in the search box to find that character.","プロフィールで色見本とカラーコードを確認できます。検索欄にコードを入力すると、そのキャラクターを探せます。"],
   "晓美焰": ["Homura Akemi","暁美ほむら"],
   "魔法少女小圆": ["Puella Magi Madoka Magica","魔法少女まどか☆マギカ"],
   "斋藤千和": ["Chiwa Saito","斎藤千和"],

@@ -93,9 +93,26 @@ function toggleFavorite(id) {
   toast(feedback);
 }
 
+// 以固定色号为准。深色底上的小字按需混白，实色色块保留原色。
+function characterTheme({ themeColor }) {
+  const rgb = themeColor.slice(1).match(/../g).map(hex => parseInt(hex, 16));
+  function luminance(channels) {
+    const [r, g, b] = channels.map(n => n / 255)
+      .map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
+    return .2126 * r + .7152 * g + .0722 * b;
+  }
+  const ink = luminance(rgb) > .18 ? "#0c0b13" : "#fff";
+  let text = rgb;
+  for (let step = 1; luminance(text) < .39; step++) {
+    text = rgb.map(n => Math.round(n + (255 - n) * step / 100));
+  }
+  return `--theme:${themeColor};--accent:rgb(${text.join(",")});--theme-ink:${ink}`;
+}
+
 function showSlide(index) {
   slide = (index + featured.length) % featured.length;
   const c = featured[slide];
+  $("#feature").style.cssText = characterTheme(c);
   $("#hero-image").src = artwork("hero-" + c.id);
   $("#feature-info").innerHTML = `
     <h1>${c.name}</h1>
@@ -106,7 +123,7 @@ function showSlide(index) {
   $("#current-slide").textContent = pad(slide + 1);
   $("#total-slides").textContent = pad(featured.length);
   $("#track").innerHTML = featured.map((item, i) =>
-    `<button data-index="${i}" aria-label="${item.name}" aria-pressed="${i === slide}"></button>`
+    `<button data-index="${i}" style="${characterTheme(item)}" aria-label="${item.name}" aria-pressed="${i === slide}"></button>`
   ).join("");
   syncHearts();
 }
@@ -117,7 +134,7 @@ function normalize(text) {
 
 const searchIndex = new Map(characters.map(c => [
   c.id, normalize([c.name, c.roman, c.roman.split(" ").reverse().join(" "), c.jp,
-    c.aliases, c.work, c.year, c.voice, c.id, ...c.genres].join(" "))
+    c.aliases, c.work, c.year, c.voice, c.id, c.themeColor, ...c.genres].join(" "))
 ]));
 
 function renderCollection() {
@@ -166,7 +183,7 @@ function heartButton(c) {
 
 function card(c) {
   return `
-    <article class="card">
+    <article class="card" style="${characterTheme(c)}">
       <button class="portrait" data-id="${c.id}" aria-label="${c.name} · ${c.work}">
         <img src="${artwork(c.id)}" alt="" loading="lazy" width="555" height="693">
         <span class="caption">
@@ -181,11 +198,11 @@ function card(c) {
 
 function timelineEntry(c) {
   return `
-    <article class="year-entry">
+    <article class="year-entry" style="${characterTheme(c)}">
       <button data-id="${c.id}">
         <time>${c.year}</time>
         <img src="${artwork(c.id)}" alt="" loading="lazy">
-        <span><strong>${c.work}</strong><span>${c.name} · ${tr(guides[c.id].count)}</span></span>
+        <span><strong>${c.work}</strong><span><b>${c.name}</b> · ${tr(guides[c.id].count)}</span></span>
         <small>${c.genres.map(tr).join(" · ")}</small>
         ${icon("chevron")}
       </button>
@@ -429,6 +446,7 @@ function switchPanel(panel, focus = false) {
 function showProfile(c, sequence) {
   if (sequence) viewed = [...sequence];
   currentProfile = c;
+  profile.style.cssText = characterTheme(c);
   profile.innerHTML = `
     <button class="round dismiss" aria-label="${tr("关闭档案")}" autofocus>${icon("close")}</button>
     <div class="reader">
@@ -439,7 +457,11 @@ function showProfile(c, sequence) {
       <section class="details">
         <div class="identity">
           <h2 id="profile-title">${c.name}</h2>
-          <div class="roman" lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</div>
+          <div class="identity-meta">
+            <div class="roman" lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</div>
+            <span class="theme-color">${tr("主题色")} <code>${c.themeColor}</code></span>
+            <span class="color-source">${externalLink(c.colorSource, tr("取色来源 · 可能剧透"))}</span>
+          </div>
           <label class="region-control">${choose("观看平台","Streaming","配信地域")}
             <select id="region">
               <option value="cn">${choose("中国大陆","Mainland China","中国本土")}</option>
@@ -503,7 +525,7 @@ const sources = new Map();
 for (const c of characters) {
   const name = typeSource(c.typeUrl);
   if (!sources.has(name)) sources.set(name, []);
-  sources.get(name).push(externalLink(c.typeUrl, c.name));
+  sources.get(name).push(`<span style="${characterTheme(c)}">${externalLink(c.typeUrl, c.name)}</span>`);
 }
 $("#type-sources").innerHTML = [...sources].map(([name, links]) =>
   `<dt>${name}</dt><dd>${links.join("")}</dd>`).join("");

@@ -1,7 +1,8 @@
 // 顺序决定图鉴中的展位。年份和配音以所列动画的日语版为准。
 const characters = [
   {
-    id: "homura", name: "晓美焰", roman: "Akemi Homura", jp: "暁美ほむら",
+    id: "homura", themeColor: "#978FBF", colorSource: "https://madokamagicausa.com/chara/",
+    name: "晓美焰", roman: "Akemi Homura", jp: "暁美ほむら",
     work: "魔法少女小圆", year: 2011, voice: "斋藤千和", genres: ["奇幻", "悬疑"],
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss2539"],
@@ -18,7 +19,8 @@ const characters = [
     ]
   },
   {
-    id: "kurisu", name: "牧濑红莉栖", roman: "Makise Kurisu", jp: "牧瀬紅莉栖",
+    id: "kurisu", themeColor: "#9F1618", colorSource: "https://steinsgate.jp/phenogram/story/makise.html",
+    name: "牧濑红莉栖", roman: "Makise Kurisu", jp: "牧瀬紅莉栖",
     work: "命运石之门", year: 2011, voice: "今井麻美", genres: ["科幻", "悬疑"],
     watch: [
       ["Crunchyroll", "https://www.crunchyroll.com/series/GYWE7W5GY/steinsgate"],
@@ -34,7 +36,8 @@ const characters = [
     ]
   },
   {
-    id: "yukino", name: "雪之下雪乃", roman: "Yukinoshita Yukino", jp: "雪ノ下雪乃",
+    id: "yukino", themeColor: "#9AB7C7", colorSource: "https://www.tbs.co.jp/anime/oregairu/character/chara02.html",
+    name: "雪之下雪乃", roman: "Yukinoshita Yukino", jp: "雪ノ下雪乃",
     work: "我的青春恋爱物语果然有问题", year: 2013, voice: "早见沙织", genres: ["校园", "恋爱"],
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss1539"],
@@ -49,7 +52,8 @@ const characters = [
     ]
   },
   {
-    id: "kaguya", name: "四宫辉夜", roman: "Shinomiya Kaguya", jp: "四宮かぐや",
+    id: "kaguya", themeColor: "#AC0017", colorSource: "https://kaguyasama-anime.com/character/",
+    name: "四宫辉夜", roman: "Shinomiya Kaguya", jp: "四宮かぐや",
     work: "辉夜大小姐想让我告白", year: 2019, voice: "古贺葵", genres: ["恋爱", "校园"],
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss26274"],
@@ -66,7 +70,8 @@ const characters = [
     ]
   },
   {
-    id: "kyoko", name: "雾切响子", roman: "Kirigiri Kyoko", jp: "霧切響子",
+    id: "kyoko", themeColor: "#E3DBE6", colorSource: "https://www.nbcuni.co.jp/rondorobe/anime/danganronpa/contents/hp0007/index00040000.html",
+    name: "雾切响子", roman: "Kirigiri Kyoko", jp: "霧切響子",
     work: "弹丸论破 希望的学园与绝望高中生", year: 2013, voice: "日笠阳子", genres: ["悬疑", "校园"],
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep605596"],
@@ -82,7 +87,8 @@ const characters = [
     ]
   },
   {
-    id: "ai", name: "灰原哀", roman: "Haibara Ai", jp: "灰原哀",
+    id: "ai", themeColor: "#825A49", colorSource: "https://www.ytv.co.jp/conan/character/haibara/",
+    name: "灰原哀", roman: "Haibara Ai", jp: "灰原哀",
     work: "名侦探柯南", year: 1996, voice: "林原惠美", genres: ["悬疑", "科幻"],
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss33378"],
@@ -97,7 +103,8 @@ const characters = [
     ]
   },
   {
-    id: "victorique", name: "维多利加·德·布洛瓦", roman: "Victorique de Blois", jp: "ヴィクトリカ・ド・ブロワ",
+    id: "victorique", themeColor: "#E5D1AC", colorSource: "https://www.tv-tokyo.co.jp/anime/gosick/chara/",
+    name: "维多利加·德·布洛瓦", roman: "Victorique de Blois", jp: "ヴィクトリカ・ド・ブロワ",
     work: "GOSICK", year: 2011, voice: "悠木碧", genres: ["悬疑", "恋爱"],
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss856"],
@@ -112,7 +119,8 @@ const characters = [
     ]
   },
   {
-    id: "elaina", name: "伊蕾娜", roman: "Elaina", jp: "イレイナ",
+    id: "elaina", themeColor: "#EEF0F3", colorSource: "https://majotabi.jp/",
+    name: "伊蕾娜", roman: "Elaina", jp: "イレイナ",
     work: "魔女之旅", year: 2020, voice: "本渡枫", genres: ["奇幻"],
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss34412"],
@@ -127,7 +135,8 @@ const characters = [
     ]
   },
   {
-    id: "reina", name: "高坂丽奈", roman: "Kosaka Reina", jp: "高坂麗奈",
+    id: "reina", themeColor: "#861C3F", colorSource: "https://tv2nd.anime-eupho.com/sp/character/reina/",
+    name: "高坂丽奈", roman: "Kosaka Reina", jp: "高坂麗奈",
     work: "吹响吧！上低音号", year: 2015, voice: "安济知佳", genres: ["校园"],
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep28919"],
@@ -142,7 +151,8 @@ const characters = [
     ]
   },
   {
-    id: "motoko", name: "草薙素子", roman: "Kusanagi Motoko", jp: "草薙素子",
+    id: "motoko", themeColor: "#877CFE", colorSource: "https://www.ghostintheshell-sac2045.jp/characters/season1.html",
+    name: "草薙素子", roman: "Kusanagi Motoko", jp: "草薙素子",
     work: "攻壳机动队", year: 1995, voice: "田中敦子", genres: ["科幻", "悬疑"],
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep81216"],
@@ -157,7 +167,8 @@ const characters = [
     ]
   },
   {
-    id: "suzune", name: "堀北铃音", roman: "Horikita Suzune", jp: "堀北鈴音",
+    id: "suzune", themeColor: "#A14047", colorSource: "https://you-zitsu.com/1st/character/",
+    name: "堀北铃音", roman: "Horikita Suzune", jp: "堀北鈴音",
     work: "欢迎来到实力至上主义的教室", year: 2017, voice: "鬼头明里", genres: ["校园", "悬疑"],
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep113353"],
@@ -172,7 +183,8 @@ const characters = [
     ]
   },
   {
-    id: "shinobu", name: "蝴蝶忍", roman: "Kocho Shinobu", jp: "胡蝶しのぶ",
+    id: "shinobu", themeColor: "#8162B0", colorSource: "https://demonslayer-anime.com/infinitycastle/character/",
+    name: "蝴蝶忍", roman: "Kocho Shinobu", jp: "胡蝶しのぶ",
     work: "鬼灭之刃", year: 2019, voice: "早见沙织", genres: ["奇幻"],
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss26801"],

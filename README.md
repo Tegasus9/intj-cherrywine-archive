@@ -41,9 +41,9 @@
 
 <!-- updates:start -->
 
-### 2026-12-24 · 修复角色卡片底部细线
+### 2026-12-24 · 样式和脚本自动更新版本号
 
-- 调整了肖像裁切和底部渐变，解决了部分缩放比例下卡片底边露出一条亮线的问题。鼠标悬停放大肖像时，底边也能保持平整。
+- 新版首页会为改动过的样式和脚本使用新地址，减少浏览器沿用旧版的情况。未改动的文件仍可从缓存加载。
 
 <!-- updates:end -->
 
@@ -69,6 +69,8 @@
 欢迎[推荐角色](https://github.com/Tegasus9/intj-cherrywine-archive/issues/new?template=character.md)或[补充分集与纠错](https://github.com/Tegasus9/intj-cherrywine-archive/issues/new?template=correction.md)。请在标题里只写角色、作品和版本，把剧情放进模板中的折叠区，附上可核对的资料链接。
 
 ### 本地预览与新增角色
+
+修改 CSS 或 JavaScript 后，运行 `node build.mjs` 并一并提交生成的文件。构建会根据每个文件的 SHA-256 摘要更新首页里的 `?v=` 版本号。浏览器获取新版首页后会按新地址加载资源，首页本身仍受缓存时间影响。
 
 更新馆藏日志时，只需在 [updates.json](updates.json) 顶部添加一条记录，同日的新记录放在前面。运行 `node build.mjs` 可同步生成网站日志、离线版、[CHANGELOG.md](CHANGELOG.md) 和本页最新动态。请将数据和生成结果一起提交。
 

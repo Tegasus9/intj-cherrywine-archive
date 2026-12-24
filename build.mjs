@@ -1,6 +1,7 @@
 // 使用 Node.js 将网页资源打包到一个可离线打开的文件中。
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const read = path => readFileSync(path, "utf8");
@@ -32,7 +33,13 @@ function insertUpdates(file, content) {
   const indent = file === "index.html" ? "    " : "";
   return source.replace(region, () => `<!-- updates:start -->\n${content}\n${indent}<!-- updates:end -->`);
 }
-const index = insertUpdates("index.html", sections);
+// 先去掉上次构建的版本号，离线打包仍用原始文件名。
+const assetRef = /\b(href|src)="([\w.-]+\.(?:css|js))(?:\?v=[\da-f]+)?"/g;
+const template = insertUpdates("index.html", sections).replace(assetRef, '$1="$2"');
+const index = template.replace(assetRef, (_, attr, file) => {
+  const version = createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 12);
+  return `${attr}="${file}?v=${version}"`;
+});
 const readme = insertUpdates("README.md", "\n### " + markdown(updates[0]) + "\n");
 const history = updates.map(entry => "## " + markdown(entry)).join("\n\n");
 const asData = (file, type) => `data:${type};base64,${readFileSync("assets/" + file).toString("base64")}`;
@@ -43,7 +50,7 @@ for (const file of readdirSync("assets")) {
 
 const css = read("gallery.css").replace("assets/serif-sc.ttf", asData("serif-sc.ttf", "font/ttf"));
 const script = [`window.inlineArt = ${JSON.stringify(art)};`, read("characters.js"), read("episodes.js"), read("gallery.js")].join("\n");
-const output = index
+const output = template
   .replace("</head>", () => `<!-- Project code © 2026 Tegasus9 · SPDX-License-Identifier: GPL-3.0-only\n${read("LICENSE")}-->\n</head>`)
   .replace('<a href="dist/INTJ.html" download="INTJ.html">下载离线版</a>',
     '<a href="https://tegasus9.github.io/intj-cherrywine-archive/" target="_blank" rel="noopener">在线展馆 ↗</a>')

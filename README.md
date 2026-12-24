@@ -1,12 +1,41 @@
-# 樱桃酒档案馆 · INTJ 女主博览馆
+<div align="center">
 
-**INTJ Cherry Wine Archive** · GitHub 仓库名 `intj-cherrywine-archive`
+# 樱桃酒档案馆
 
-「樱桃酒」是本馆对 INTJ 的昵称。馆内收录了 11 位动漫女主角和主要女性角色的故事。你可以从一张肖像开始，沿着 87 个精选集数，回看她们在故事里做过的选择。
+**INTJ Cherry Wine Archive** · 动漫女主图鉴
 
-用浏览器直接打开 [dist/INTJ.html](dist/INTJ.html) 即可离线参观。单文件版内嵌肖像、3 张特展横幅、标题字体和文字。开发时可直接打开 [index.html](index.html)。
+**11** 位角色　·　精选 **87** 集　·　**14** 条结局记录
 
-[桌面预览](dist/preview.png) · [手机预览](dist/mobile.png) · [无剧透时间线预览](dist/timeline.png)
+**[在线参观](https://tegasus9.github.io/intj-cherrywine-archive/)**　·　[获取离线版](dist/INTJ.html)　·　[手机预览](dist/mobile.png)　·　[时间线预览](dist/timeline.png)
+
+</div>
+
+[![樱桃酒档案馆首页，晓美焰特展和角色图鉴](dist/preview.png)](https://tegasus9.github.io/intj-cherrywine-archive/)
+
+「樱桃酒」是本馆对 INTJ 的昵称。从晓美焰到牧濑红莉栖，选一张肖像，沿着剧集时间线回看她们做过的选择。人格类型来自观众解读，每份档案都附有讨论出处。
+
+**第一次追番？** 剧情和结局默认收起。建议先设置观看进度，再按事件查找。外部资料、源码和 Issue 可能包含后续剧情。
+
+**想离线看？** 在[在线展馆](https://tegasus9.github.io/intj-cherrywine-archive/)底部点击「下载离线版」，或在 [INTJ.html 文件页](dist/INTJ.html) 点击 **Download raw file**。保存后用浏览器打开即可。肖像、特展横幅、标题字体和文字都已内嵌。
+
+<details>
+<summary>查看全部角色、出场作品与收录集数</summary>
+
+| 角色 | 出场作品 | 精选集数 |
+| --- | --- | ---: |
+| 晓美焰 | 魔法少女小圆 | 7 |
+| 牧濑红莉栖 | 命运石之门 | 12 |
+| 雪之下雪乃 | 我的青春恋爱物语果然有问题 | 9 |
+| 四宫辉夜 | 辉夜大小姐想让我告白 | 8 |
+| 雾切响子 | 弹丸论破 希望的学园与绝望高中生 | 10 |
+| 灰原哀 | 名侦探柯南 | 6 |
+| 维多利加·德·布洛瓦 | GOSICK | 5 |
+| 伊蕾娜 | 魔女之旅 | 7 |
+| 高坂丽奈 | 吹响吧！上低音号 | 8 |
+| 草薙素子 | 攻壳机动队 | 7 |
+| 堀北铃音 | 欢迎来到实力至上主义的教室 | 8 |
+
+</details>
 
 ## 查找剧情
 
@@ -23,17 +52,23 @@
 - 按 `/` 搜索姓名、别名、作品或配音演员。回车打开第一项。左右方向键切换特展或档案，`Esc` 关闭档案。
 - 收藏保存在当前浏览器。更换设备、浏览器、文件路径或清除网站数据后，收藏可能不再可见。外部资料需要联网，可能含剧透。
 
-## 增加角色
+## 参与整理
+
+欢迎[推荐角色](https://github.com/Tegasus9/intj-cherrywine-archive/issues/new?template=character.md)或[补充分集与纠错](https://github.com/Tegasus9/intj-cherrywine-archive/issues/new?template=correction.md)。请在标题里只写角色、作品和版本，把剧情放进模板中的折叠区，附上可核对的资料链接。
+
+### 本地预览与新增角色
+
+下载或克隆仓库后，用浏览器打开 [index.html](index.html) 即可预览。打包离线版需要 Node.js，无需安装额外依赖。
 
 1. 在 [characters.js](characters.js) 中复制一份角色记录，修改唯一的英文 `id`、基本资料、简介、解读及依据。题材从 [gallery.js](gallery.js) 的 `filters` 中选取。每个 `endings` 条目按「版本名、结局简介、资料链接」填写。
 2. 在 [episodes.js](episodes.js) 的 `stories` 中用相同的 `id` 添加时间线。各季按播出顺序排列，`season` 为版本名，`source` 为分集资料地址。每行 `episodes` 依次填入集数、空格分隔的标签、事件标题、截至当集的描述、可选的单集链接。若未填写全季来源则应提供单集链接。
 3. 在 [assets](assets/) 放入 `id.webp`，建议竖版 4∶5。特展角色另加 `hero-id.webp`，建议横版 3∶1、人物居右，并填写两行 `feature`。标题字体使用了字形子集，新增汉字由系统字体补齐。
-4. 刷新 `index.html` 预览。运行 `node build.mjs` 重新生成单文件版。构建仅使用 Node.js 内置模块。
+4. 刷新 `index.html`，确认剧情默认隐藏，切换角色后会重置展开状态。运行 `node build.mjs` 重新生成 [dist/INTJ.html](dist/INTJ.html)，断网打开检查插画和时间线。
 
 ## 资料与署名
 
-INTJ 是观众的解读。选角包括女主角和群像中的主要女性角色。各档案的「站外讨论」链接到人格解读，展开剧情后可从「分集资料」和「剧情资料」查看分集梗概、作品资料或剧评。相似站点有 [Personality Database 的 INTJ 动漫角色目录](https://www.personality-database.com/type/15/intj-anime-characters) 和 [AniBase 中文人物档案](https://anibase.net/zh-hans/character/mw0Yn/%E7%89%A7%E6%BF%91%E7%BA%A2%E8%8E%89%E6%A0%96)。
+本馆收录动画女主角和群像作品中的主要女性角色。各档案的「站外讨论」链接到人格解读，展开剧情后可从「分集资料」和「剧情资料」查看分集梗概、作品资料或剧评。相似站点有 [Personality Database 的 INTJ 动漫角色目录](https://www.personality-database.com/type/15/intj-anime-characters) 和 [AniBase 中文人物档案](https://anibase.net/zh-hans/character/mw0Yn/%E7%89%A7%E6%BF%91%E7%BA%A2%E8%8E%89%E6%A0%96)。
 
 角色和配音资料还参考了[《魔法少女小圆》](https://www.madoka-magica.com/tv/youtube-streaming/character/)、[《命运石之门》](https://steinsgate.jp/sgflash.html)、[《春物》](https://www.tbs.co.jp/anime/oregairu/character/chara02.html)、[《辉夜大小姐》](https://kaguya.love/1st/character/)、[《弹丸论破》](https://www.nbcuni.co.jp/rondorobe/anime/danganronpa/contents/hp0011/index00220004.html)、[《名侦探柯南》](https://www.ytv.co.jp/conan/character/haibara/)、[《GOSICK》](https://mhasac.static.jp/voice/prg/0699.htm)、[《魔女之旅》](https://www.youtube.com/watch?v=3zStBd6qVbw)、[《吹响吧！上低音号》](https://movie3.anime-eupho.com/character/)、[《攻壳机动队》](https://www.bnfw.co.jp/eye/works/809/)和[《欢迎来到实力至上主义的教室》](https://you-zitsu.com/1st/character/)的作品页和角色资料。
 
-网页插画是 AI 生成的同人作品。详见[生成提示词与文件清单](artwork.md)。标题字体使用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) 子集，授权文件见 [OFL.txt](assets/OFL.txt)。
+项目代码采用 [MIT 许可证](LICENSE)。网页插画是 AI 生成的同人作品，详见[生成提示词与文件清单](artwork.md)。角色和原作权利归各自权利人所有。标题字体使用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) 子集，授权文件见 [OFL.txt](assets/OFL.txt)。

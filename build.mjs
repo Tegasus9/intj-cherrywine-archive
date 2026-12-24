@@ -13,6 +13,8 @@ for (const file of readdirSync("assets")) {
 const css = read("gallery.css").replace("assets/serif-sc.ttf", asData("serif-sc.ttf", "font/ttf"));
 const script = [`window.inlineArt = ${JSON.stringify(art)};`, read("characters.js"), read("episodes.js"), read("gallery.js")].join("\n");
 const output = read("index.html")
+  .replace('<a href="dist/INTJ.html" download="INTJ.html">下载离线版</a>',
+    '<a href="https://tegasus9.github.io/intj-cherrywine-archive/" target="_blank" rel="noopener">在线展馆 ↗</a>')
   .replaceAll("assets/mark.svg", asData("mark.svg", "image/svg+xml"))
   .replace(/\s*<link rel="preload"[^>]+>/g, "")
   .replace(' src="assets/hero-homura.webp"', "")

@@ -87,7 +87,7 @@ h1, h2, .caption strong { font-family: var(--serif); font-weight: 600; }
 }
 nav { display: flex; gap: clamp(25px, 3.2vw, 58px); align-self: stretch; color: #bdb9cd; white-space: nowrap; }
 nav > * { display: flex; align-items: center; position: relative; letter-spacing: .05em; }
-nav :hover, footer button:hover { color: white; }
+nav :hover, footer button:hover, footer a:hover { color: white; }
 nav [aria-current] { color: var(--accent); font-weight: 600; }
 nav [aria-current]::after {
   content: "";
@@ -334,6 +334,8 @@ h1 {
 .empty p { margin-bottom: 24px; color: var(--faint); }
 footer { display: flex; align-items: center; justify-content: space-between; color: var(--faint); border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; }
 footer div { display: flex; align-items: center; gap: 10px; color: #c9c5d7; }
+.footer-links { gap: 18px; }
+.footer-links a { color: var(--accent); }
 
 /* 档案阅读 */
 dialog {
@@ -547,6 +549,8 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
   .identity, .profile-nav, .profile-body { padding-inline: 26px; }
 }
 @media (max-width: 800px) {
+  footer { flex-wrap: wrap; gap: 12px; }
+  footer p { order: 3; width: 100%; }
   .bar-content { flex-wrap: wrap; row-gap: 0; padding-top: 12px; }
   nav { order: 3; flex-basis: 100%; justify-content: space-between; gap: 8px; height: 48px; }
   .searchbox { height: 35px; }
@@ -616,8 +620,7 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
   .year-entry button:first-child .icon { display: none; }
   .year-entry .round { height: 34px; }
   .year-entry strong + span { font-size: 12px; }
-  footer { flex-wrap: wrap; font-size: 12px; gap: 12px; padding: 21px 0; }
-  footer p { order: 3; width: 100%; }
+  footer { font-size: 12px; padding: 21px 0; }
   .reader { display: block; height: auto; max-height: calc(92dvh - 2px); overflow-y: auto; scrollbar-width: thin; }
   dialog { width: min(94%, 460px); border-radius: 16px; max-height: 92dvh; }
   .profile-art { position: relative; height: min(35dvh, 335px); }
@@ -650,6 +653,7 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
   .profile-nav { margin-top: 17px; }
 }
 @media (max-width: 480px) {
+  .footer-links { width: 100%; justify-content: space-between; order: 4; }
   :root { --gap: 12px; }
   .searchbox { flex: 1; max-width: 165px; min-width: 0; font-size: 12px; gap: 6px; padding: 0 9px; }
   .searchbox .icon { width: 16px; height: 16px; }

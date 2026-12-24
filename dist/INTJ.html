@@ -6,6 +6,14 @@
   <meta name="theme-color" content="#0c0b13">
   <title>樱桃酒档案馆 · INTJ 女主博览馆</title>
   <meta name="description" content="在樱桃酒档案馆翻阅晓美焰、牧濑红莉栖等动漫女主角的角色档案、剧集时间线与分版本结局。支持按进度展开，INTJ 为观众解读。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="樱桃酒档案馆 · INTJ 女主博览馆">
+  <meta property="og:description" content="从晓美焰到牧濑红莉栖，沿着剧集时间线回看她们的选择。剧情按追番进度展开，各版本结局默认隐藏。">
+  <meta property="og:url" content="https://tegasus9.github.io/intj-cherrywine-archive/">
+  <meta property="og:image" content="https://tegasus9.github.io/intj-cherrywine-archive/dist/preview.png">
+  <meta property="og:image:alt" content="樱桃酒档案馆首页，晓美焰特展与角色图鉴">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSI+CiAgPGcgc3Ryb2tlPSIjYmQ5YmZmIj4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjYiIHI9IjE5IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPHBhdGggZD0iTTEyIDEyIDI2IDIwIDQwIDEyIDMyIDI2IDQwIDQwIDI2IDMyIDEyIDQwIDIwIDI2WiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2JkOWJmZiIgZmlsbC1vcGFjaXR5PSIuMzIiLz4KICAgIDxwYXRoIGQ9Ik0yNiAxQzI5IDIwIDMyIDIzIDUxIDI2IDMyIDI5IDI5IDMyIDI2IDUxIDIzIDMyIDIwIDI5IDEgMjYgMjAgMjMgMjMgMjAgMjYgMVoiIGZpbGw9IiNjYmIxZmYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0iIzNhMjM1ZSIgZD0ibTI2IDE2IDQgMTAtNCAxMC00LTEwWiIvPgogIDxwYXRoIGZpbGw9IiNmN2VmZmYiIGQ9Im0yNiAyMSAyIDUtMiA1LTItNVoiLz4KPC9zdmc+Cg==" type="image/svg+xml">
   <style>
 /* Copyright 2012 Google Inc. All Rights Reserved.
@@ -192,7 +200,7 @@ h1, h2, .caption strong { font-family: var(--serif); font-weight: 600; }
 }
 nav { display: flex; gap: clamp(25px, 3.2vw, 58px); align-self: stretch; color: #bdb9cd; white-space: nowrap; }
 nav > * { display: flex; align-items: center; position: relative; letter-spacing: .05em; }
-nav :hover, footer button:hover { color: white; }
+nav :hover, footer button:hover, footer a:hover { color: white; }
 nav [aria-current] { color: var(--accent); font-weight: 600; }
 nav [aria-current]::after {
   content: "";
@@ -439,6 +447,8 @@ h1 {
 .empty p { margin-bottom: 24px; color: var(--faint); }
 footer { display: flex; align-items: center; justify-content: space-between; color: var(--faint); border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; }
 footer div { display: flex; align-items: center; gap: 10px; color: #c9c5d7; }
+.footer-links { gap: 18px; }
+.footer-links a { color: var(--accent); }
 
 /* 档案阅读 */
 dialog {
@@ -652,6 +662,8 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
   .identity, .profile-nav, .profile-body { padding-inline: 26px; }
 }
 @media (max-width: 800px) {
+  footer { flex-wrap: wrap; gap: 12px; }
+  footer p { order: 3; width: 100%; }
   .bar-content { flex-wrap: wrap; row-gap: 0; padding-top: 12px; }
   nav { order: 3; flex-basis: 100%; justify-content: space-between; gap: 8px; height: 48px; }
   .searchbox { height: 35px; }
@@ -721,8 +733,7 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
   .year-entry button:first-child .icon { display: none; }
   .year-entry .round { height: 34px; }
   .year-entry strong + span { font-size: 12px; }
-  footer { flex-wrap: wrap; font-size: 12px; gap: 12px; padding: 21px 0; }
-  footer p { order: 3; width: 100%; }
+  footer { font-size: 12px; padding: 21px 0; }
   .reader { display: block; height: auto; max-height: calc(92dvh - 2px); overflow-y: auto; scrollbar-width: thin; }
   dialog { width: min(94%, 460px); border-radius: 16px; max-height: 92dvh; }
   .profile-art { position: relative; height: min(35dvh, 335px); }
@@ -755,6 +766,7 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
   .profile-nav { margin-top: 17px; }
 }
 @media (max-width: 480px) {
+  .footer-links { width: 100%; justify-content: space-between; order: 4; }
   :root { --gap: 12px; }
   .searchbox { flex: 1; max-width: 165px; min-width: 0; font-size: 12px; gap: 6px; padding: 0 9px; }
   .searchbox .icon { width: 16px; height: 16px; }
@@ -881,7 +893,11 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
   <footer class="wrap">
     <div><img width="24" height="24" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSI+CiAgPGcgc3Ryb2tlPSIjYmQ5YmZmIj4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjYiIHI9IjE5IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPHBhdGggZD0iTTEyIDEyIDI2IDIwIDQwIDEyIDMyIDI2IDQwIDQwIDI2IDMyIDEyIDQwIDIwIDI2WiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2JkOWJmZiIgZmlsbC1vcGFjaXR5PSIuMzIiLz4KICAgIDxwYXRoIGQ9Ik0yNiAxQzI5IDIwIDMyIDIzIDUxIDI2IDMyIDI5IDI5IDMyIDI2IDUxIDIzIDMyIDIwIDI5IDEgMjYgMjAgMjMgMjMgMjAgMjYgMVoiIGZpbGw9IiNjYmIxZmYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0iIzNhMjM1ZSIgZD0ibTI2IDE2IDQgMTAtNCAxMC00LTEwWiIvPgogIDxwYXRoIGZpbGw9IiNmN2VmZmYiIGQ9Im0yNiAyMSAyIDUtMiA1LTItNVoiLz4KPC9zdmc+Cg==" alt="">樱桃酒档案馆 · INTJ 女主博览馆</div>
     <p>非官方同人展馆 · INTJ 为观众解读</p>
-    <button id="back-top">回到顶部 ↑</button>
+    <div class="footer-links">
+      <a href="https://github.com/Tegasus9/intj-cherrywine-archive" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://tegasus9.github.io/intj-cherrywine-archive/" target="_blank" rel="noopener">在线展馆 ↗</a>
+      <button id="back-top">回到顶部 ↑</button>
+    </div>
   </footer>
 
   <dialog id="profile" aria-labelledby="profile-title"></dialog>
@@ -897,7 +913,7 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
     <h3>关于剧情和插画</h3>
     <p>年份指所列动画的首映或首播年。结局按版本收起。插画使用 AI 绘制，为非官方同人作品，角色及原作权利归各自权利人所有。</p>
     <h3>观展提示</h3>
-    <p>按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。浏览展馆无需联网，外部资料链接需联网，可能含有剧透。</p>
+    <p>按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。离线版无需联网即可浏览，外部资料链接需联网，可能含有剧透。</p>
   </dialog>
   <div id="toast" role="status"></div>
 <script>

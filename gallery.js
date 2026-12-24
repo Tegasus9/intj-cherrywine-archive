@@ -71,7 +71,7 @@ function syncHearts() {
     const id = btn.dataset.heart;
     const selected = favorites.has(id);
     const name = characters.find(c => c.id === id).name;
-    const label = (selected ? "取消收藏" : "收藏") + name;
+    const label = (selected ? tr("取消收藏") : tr("收藏")) + name;
     btn.setAttribute("aria-pressed", String(selected));
     btn.setAttribute("aria-label", label);
     btn.title = label;
@@ -82,11 +82,11 @@ function toggleFavorite(id) {
   const removing = favorites.has(id);
   if (removing) favorites.delete(id);
   else favorites.add(id);
-  let feedback = removing ? "已取消收藏" : "已加入我的收藏";
+  let feedback = removing ? tr("已取消收藏") : tr("已加入我的收藏");
   try {
     localStorage.setItem(storageKey, JSON.stringify([...favorites]));
   } catch {
-    feedback += "，仅本次浏览有效";
+    feedback += tr("，仅本次浏览有效");
   }
   if (currentPage === "favorites") renderCollection();
   syncHearts();
@@ -99,14 +99,14 @@ function showSlide(index) {
   $("#hero-image").src = artwork("hero-" + c.id);
   $("#feature-info").innerHTML = `
     <h1>${c.name}</h1>
-    <div class="roman" lang="en">${c.roman}</div>
+    <div class="roman" lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</div>
     <div class="work">${icon("film")}${c.work}<i></i>${c.year}</div>
-    <p>${c.feature.join("<br>")}</p>`;
+    <p>${c.feature.join(" <br>")}</p>`;
   $("#feature-heart").dataset.heart = c.id;
   $("#current-slide").textContent = pad(slide + 1);
   $("#total-slides").textContent = pad(featured.length);
   $("#track").innerHTML = featured.map((item, i) =>
-    `<button data-index="${i}" aria-label="切换至${item.name}" aria-pressed="${i === slide}"></button>`
+    `<button data-index="${i}" aria-label="${item.name}" aria-pressed="${i === slide}"></button>`
   ).join("");
   syncHearts();
 }
@@ -130,12 +130,12 @@ function renderCollection() {
     && terms.every(term => searchIndex.get(c.id).includes(term)));
   if (sort.value === "newest") shown.sort((a, b) => b.year - a.year);
   if (sort.value === "oldest") shown.sort((a, b) => a.year - b.year);
-  if (sort.value === "name") shown.sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
+  if (sort.value === "name") shown.sort((a, b) => a.name.localeCompare(b.name, document.documentElement.lang));
 
   $("#feature").hidden = currentPage !== "home" || !!keyword;
-  $("#gallery-title").textContent = isTimeline ? "作品年表" : isFavorites ? "我的收藏" : keyword ? "搜索结果" : "角色图鉴";
+  $("#gallery-title").textContent = isTimeline ? tr("作品年表") : isFavorites ? tr("我的收藏") : keyword ? tr("搜索结果") : tr("角色图鉴");
   $("#count").textContent = shown.length;
-  $("#count").setAttribute("aria-label", `共 ${shown.length} 位角色`);
+  $("#count").setAttribute("aria-label", `${shown.length} ${tr("角色图鉴")}`);
   $("#clear-query").hidden = !query.value;
   $(".searchbox kbd").hidden = !!query.value;
   $("#sort-label").textContent = sort.selectedOptions[0].text;
@@ -149,9 +149,9 @@ function renderCollection() {
     collection.innerHTML = `
       <div class="empty">
         ${icon(empty ? "heart" : "search")}
-        <h3>${empty ? "还没有收藏的角色" : "没有找到匹配的角色"}</h3>
-        <p>${empty ? "在角色画像上点亮爱心，就能在这里再见到她。" : "试试别的名字，或切换作品类型。"}</p>
-        <button class="primary" id="reset">${empty ? "前往展览大厅" : "清除搜索与筛选"}</button>
+        <h3>${empty ? tr("还没有收藏的角色") : tr("没有找到匹配的角色")}</h3>
+        <p>${empty ? tr("在角色画像上点亮爱心，就能在这里再见到她。") : tr("试试别的名字，或切换作品类型。")}</p>
+        <button class="primary" id="reset">${empty ? tr("前往展览大厅") : tr("清除搜索与筛选")}</button>
       </div>`;
     $("#reset").onclick = () => empty ? location.hash = "home" : resetSearch();
     return;
@@ -167,7 +167,7 @@ function heartButton(c) {
 function card(c) {
   return `
     <article class="card">
-      <button class="portrait" data-id="${c.id}" aria-label="查看${c.name}的档案，${c.work}">
+      <button class="portrait" data-id="${c.id}" aria-label="${c.name} · ${c.work}">
         <img src="${artwork(c.id)}" alt="" loading="lazy" width="555" height="693">
         <span class="caption">
           <strong class="${c.name.length > 6 ? "long" : ""}">${c.name}</strong>
@@ -185,8 +185,8 @@ function timelineEntry(c) {
       <button data-id="${c.id}">
         <time>${c.year}</time>
         <img src="${artwork(c.id)}" alt="" loading="lazy">
-        <span><strong>${c.work}</strong><span>${c.name} · ${guides[c.id].count}</span></span>
-        <small>${c.genres.join(" · ")}</small>
+        <span><strong>${c.work}</strong><span>${c.name} · ${tr(guides[c.id].count)}</span></span>
+        <small>${c.genres.map(tr).join(" · ")}</small>
         ${icon("chevron")}
       </button>
       ${heartButton(c)}
@@ -210,7 +210,7 @@ function navigate() {
   const timeline = currentPage === "years";
   for (const opt of sort.options) opt.hidden = timeline && ["curated", "name"].includes(opt.value);
   sort.value = timeline ? "oldest" : "curated";
-  query.placeholder = currentPage === "favorites" ? "搜索我的收藏" : "搜索角色或作品";
+  query.placeholder = currentPage === "favorites" ? tr("搜索我的收藏") : tr("搜索角色或作品");
   resetSearch();
   window.scrollTo(0, 0);
 }
@@ -219,19 +219,14 @@ function externalLink(url, text) {
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}${icon("link")}</a>`;
 }
 
-function playLink(id, label, isEpisode = false, platform) {
-  const bili = typeof id === "number";
-  const site = platform || (bili ? "哔哩哔哩" : id.startsWith("https://tv.apple.com/") ? "Apple TV" : "Crunchyroll");
-  const href = bili ? "https://www.bilibili.com/bangumi/play/" + (isEpisode ? "ep" : "ss") + id
-    : id.startsWith("https://") ? id : "https://www.crunchyroll.com/watch/" + id;
-  const text = isEpisode ? "看本集" : site;
-  const hint = `${site} · ${label}（新标签页，站外可能含剧透）`;
-  const info = ["官网", "发行页", "公告", "目录", "资料"].includes(site);
+function playLink(id, label, isEpisode = false, platform, title = "") {
+  const [href, text, info, site] = watchTarget(currentProfile, id, platform, isEpisode, title);
+  const hint = [site, text, label, choose("新标签页，站外可能含剧透", "New tab, possible spoilers", "新しいタブ・ネタバレ注意")].filter(Boolean).join(" · ");
   return `<a class="play-link${info ? " info-link" : ""}" href="${href}" target="_blank" rel="noopener noreferrer" title="${hint}" aria-label="${hint}"><span aria-hidden="true">${info ? "↗" : "▶"}</span>${text}</a>`;
 }
 
 function formatSummary(guide) {
-  return `<span class="format-summary">${[guide.count, ...guide.formats].map(label => `<span>${label}</span>`).join("")}</span>`;
+  return `<span class="format-summary">${[guide.count, ...guide.formats].map(label => `<span>${tr(label)}</span>`).join("")}</span>`;
 }
 
 function showGuide(body, c) {
@@ -239,22 +234,22 @@ function showGuide(body, c) {
   const rows = entries => `<ol class="guide-list">${entries.map(([title, info, year, duration, id, platform], i) => `
       <li><span class="sequence">${pad(i + 1)}</span>
         <div>
-          <div class="guide-title"><strong>${title}</strong><span>${year ? year + " 年" : "待定档"}</span></div>
-          <small>${info}${duration ? `<span class="runtime">${typeof duration === "number" ? "约 " + duration + " 分钟" : duration}</span>` : ""}</small>
+          <div class="guide-title"><strong>${tr(title)}</strong><span>${year ? year + choose(" 年", "", "年") : tr("待定档")}</span></div>
+          <small>${region === "global" && title === "灰原哀初登场" ? choose("选看 · 原版 129", "Optional · Ep. 129", "任意・第129話") : tr(info)}${duration ? `<span class="runtime">${typeof duration === "number" ? choose("约 ", "~", "約") + duration + choose(" 分钟", " min", "分") : tr(duration)}</span>` : ""}</small>
         </div>
-        ${playLink(id, c.work + " · " + title, false, platform)}
+        ${playLink(id, c.work + " · " + tr(title), false, platform, title)}
       </li>`).join("")}</ol>`;
   const supplement = (label, entries) => entries?.length
-    ? `<details class="supplement"><summary>${label} · ${entries.length} 项</summary>${rows(entries)}</details>` : "";
+    ? `<details class="supplement"><summary>${label} · ${entries.length}${choose(" 项","","件")}</summary>${rows(entries)}</details>` : "";
   body.innerHTML = `
-    <div class="guide-heading"><strong>推荐观看顺序</strong></div>
+    <div class="guide-heading"><strong>${tr("推荐观看顺序")}</strong></div>
     ${formatSummary(guide)}
-    <p class="guide-note">${guide.note}</p>
+    <p class="guide-note">${tr(guide.note)}</p>
     ${rows(guide.order)}
-    ${supplement("编号剧场版 · 按上映顺序", guide.films)}
-    ${supplement("少年 Sunday OVA · 按发行顺序", guide.ovas)}
-    ${supplement("补充片单与发行信息", guide.extras)}
-    <small class="watch-note">年份按日本首播或首发时间标注，时长按正片估算，各平台剪辑可能不同。▶ 前往播放平台，地区和会员限制以平台为准。↗ 查看发行或作品资料。站外可能含剧透。</small>`;
+    ${supplement(tr("编号剧场版 · 按上映顺序"), guide.films)}
+    ${supplement(tr("少年 Sunday OVA · 按发行顺序"), guide.ovas)}
+    ${supplement(tr("补充片单与发行信息"), guide.extras)}
+    <small class="watch-note">${tr("年份按日本首播或首发时间标注，时长按正片估算，各平台剪辑可能不同。▶ 前往播放平台，地区和会员限制以平台为准。↗ 查看发行或作品资料。站外可能含剧透。")}</small>`;
 }
 
 function typeSource(url) {
@@ -273,23 +268,23 @@ function biography(c) {
   return `
     <div class="work">
       <span class="work-title">${icon("film")}${c.work}</span>
-      ${c.watch?.length ? `<div class="watch-links" role="group" aria-label="正版观看">
-        ${c.watch.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer"
-          aria-label="在${name}观看《${c.work}》（新窗口）"><span aria-hidden="true">▶</span>${name}${icon("link")}</a>`).join("")}
+      ${c.watch?.length ? `<div class="watch-links" role="group" aria-label="${tr("正版观看")}">
+        ${platforms(c).map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer"
+          aria-label="${name} · ${c.work}"><span aria-hidden="true">${url.includes("search") || url.includes("amazon.co.jp/s?") || url === shellGuide ? "↗" : "▶"}</span>${name}${icon("link")}</a>`).join("")}
       </div>` : ""}
     </div>
-    ${c.watch?.length ? '<small class="watch-note">播放权限因地区和会员资格而异 · 站外可能含剧透</small>' : ""}
-    <div class="facts">${c.year} 年${c.id === "motoko" ? "上映" : "开播"}<i></i>日语配音　${c.voice}</div>
+    ${c.watch?.length ? `<small class="watch-note">${tr("播放权限因地区和会员资格而异 · 站外可能含剧透")}</small>` : ""}
+    <div class="facts">${c.year}${choose(c.id === "motoko" ? " 年上映" : " 年开播", "", "年公開")}<i></i>${choose("日语配音　","Voice (JP) · ","声　")}${c.voice}</div>
     <button class="guide-shortcut" data-panel="guide">
-      <span class="format-title">作品构成<span>推荐观看顺序 ${icon("chevron")}</span></span>
+      <span class="format-title">${tr("作品构成")}<span>${tr("推荐观看顺序")} ${icon("chevron")}</span></span>
       ${formatSummary(guides[c.id])}
     </button>
-    <h3>角色简介</h3>
+    <h3>${tr("角色简介")}</h3>
     <p>${c.bio}</p>
-    <h3 class="reading-title">INTJ 解读 <span>参考 ${externalLink(c.typeUrl, typeSource(c.typeUrl))} · 可能剧透</span></h3>
+    <h3 class="reading-title">${tr("INTJ 解读")} <span>${tr("参考")} ${externalLink(c.typeUrl, typeSource(c.typeUrl))} · ${tr("可能剧透")}</span></h3>
     <p>${c.reading}</p>
     <button class="story-cta" data-panel="episodes">
-      ${icon("path")}<span>沿时间线看她的故事<small>精选 ${count} 集 · 剧情默认隐藏</small></span>${icon("arrow")}
+      ${icon("path")}<span>${tr("沿时间线看她的故事")}<small>${count}${choose(" 集精选 · 剧情默认隐藏"," episodes · Spoilers hidden","話を厳選・ネタバレ非表示")}</small></span>${icon("arrow")}
     </button>`;
 }
 
@@ -316,9 +311,9 @@ function disclosure(label, content, expanded = false) {
 }
 
 function showEndings(body, c) {
-  body.innerHTML = `<p class="spoiler-note">${icon("off")}含结局剧透。点选一个版本，只展开该版本。</p>`;
+  body.innerHTML = `<p class="spoiler-note">${icon("off")}${tr("含结局剧透。点选一个版本，只展开该版本。")}</p>`;
   for (const [title, ending, url] of c.endings) {
-    body.append(disclosure(title, () => `<p>${ending}</p>${externalLink(url, "剧情资料")}`));
+    body.append(disclosure(title, () => `<p>${ending}</p>${externalLink(url, tr("剧情资料"))}`));
   }
 }
 
@@ -327,12 +322,12 @@ function showEpisodes(body, c) {
   body.innerHTML = `
     <div class="episode-controls">
       <div class="episode-hint">
-        <span>${icon("off")}点集数单独展开</span>
-        <button class="hide-all">全部隐藏</button>
+        <span>${icon("off")}${tr("点集数单独展开")}</span>
+        <button class="hide-all">${tr("全部隐藏")}</button>
       </div>
       <div class="episode-actions">
-        <label><select id="until" aria-label="按进度展开至所选集数"><option value="">按进度展开</option></select>${icon("chevron", "down")}</label>
-        <label><select id="by-event" aria-label="按事件找集，含剧透"><option value="">按事件找集 · 剧透</option></select>${icon("chevron", "down")}</label>
+        <label><select id="until" aria-label="${tr("按进度展开至所选集数")}"><option value="">${tr("按进度展开")}</option></select>${icon("chevron", "down")}</label>
+        <label><select id="by-event" aria-label="${tr("按事件找集，含剧透")}"><option value="">${tr("按事件找集 · 剧透")}</option></select>${icon("chevron", "down")}</label>
       </div>
     </div>
     <div class="episode-list"></div>`;
@@ -345,14 +340,16 @@ function showEpisodes(body, c) {
     group.label = season;
     for (const [ep] of episodes) {
       const prefix = seasons.length > 1 ? season.split(" · ")[0] + " " : "";
-      group.append(new Option(`${prefix}第 ${ep} 集`, String(++order)));
+      group.append(new Option(`${prefix}${choose("第 " + ep + " 集","Ep. " + ep,"第" + ep + "話")}`, String(++order)));
     }
     until.append(group);
   }
   // 所有人共用相同的事件菜单，不用可选项或数量提前暗示剧情。
-  for (const tag of storyTags) byEvent.add(new Option(tag, tag));
+  for (const tag of storyTags) byEvent.add(new Option(tr(tag), tag));
 
+  const destinations = [];
   function refresh() {
+    destinations.length = 0;
     list.replaceChildren();
     let index = 0;
     for (const {season, source, episodes, playback, platformNumbers} of seasons) {
@@ -363,31 +360,39 @@ function showEpisodes(body, c) {
         index++;
         const tags = types.split(" ");
         if (byEvent.value && (!tags.includes(byEvent.value) || (until.value && index > Number(until.value)))) continue;
-        const label = `第 ${ep} 集`;
+        const label = `${choose("第 " + ep + " 集","Ep. " + ep,"第" + ep + "話")}`;
         const entry = disclosure(label, () => `
           <div class="scene-title">
-            ${tags.map(t => `<span>${t}</span>`).join("")}<strong>${title}</strong>
+            ${tags.map(t => `<span>${tr(t)}</span>`).join("")}<strong>${title}</strong>
           </div>
-          <p>${description}</p>${externalLink(url || source, "分集资料 · 站外含剧透")}`,
+          <p>${description}</p>${externalLink(url || source, tr("分集资料 · 站外含剧透"))}`,
           !byEvent.value && index <= Number(until.value));
         const number = platformNumbers?.[ep];
         const header = document.createElement("div");
         header.className = "episode-row";
         header.append(entry.querySelector(".reveal"));
-        header.insertAdjacentHTML("beforeend", playLink(playback[ep], `${c.work} · ${season} · ${label}`, true));
         entry.prepend(header);
-        if (number) header.insertAdjacentHTML("afterend", `<small class="split-number">哔哩哔哩第 ${number} 集</small>`);
+        const work = c.id === "kyoko" && season !== seasons[0].season ? "弹丸论破 3"
+          : c.id === "kurisu" && season === seasons[2].season ? "命运石之门 0" : c.originalWork;
+        const updateLink = () => {
+          header.querySelector(".play-link")?.remove();
+          entry.querySelector(".split-number")?.remove();
+          header.insertAdjacentHTML("beforeend", playLink(playback[ep], `${c.work} · ${season} · ${label}`, true, undefined, work));
+          if (number && region === "cn") header.insertAdjacentHTML("afterend", `<small class="split-number">Bilibili · ${number}</small>`);
+        };
+        updateLink();
+        destinations.push(updateLink);
         group.append(entry);
       }
       if (group.childElementCount > 1) list.append(group);
     }
     if (!list.childElementCount) {
-      list.innerHTML = '<p class="no-events">当前范围内没有匹配的记录。<br>换个事件，或点「全部隐藏」返回完整时间线。</p>';
+      list.innerHTML = `<p class="no-events">${tr("当前范围内没有匹配的记录。")}<br>${tr("换个事件，或点「全部隐藏」返回完整时间线。")}</p>`;
     }
     body.scrollTop = 0;
     body.querySelector(".episode-hint span").innerHTML = byEvent.value
-      ? `${icon("path")}${until.value ? "仅查进度内的集数" : "仅列匹配集数"}`
-      : until.value ? `${icon("path")}已展开至所选集数` : `${icon("off")}点集数单独展开`;
+      ? `${icon("path")}${until.value ? tr("仅查进度内的集数") : tr("仅列匹配集数")}`
+      : until.value ? `${icon("path")}${tr("已展开至所选集数")}` : `${icon("off")}${tr("点集数单独展开")}`;
   }
   until.onchange = refresh;
   byEvent.onchange = refresh;
@@ -396,15 +401,18 @@ function showEpisodes(body, c) {
     refresh();
   };
   refresh();
+  return () => destinations.forEach(update => update());
 }
 
+let updateEpisodeLinks;
 function switchPanel(panel, focus = false) {
   const body = profile.querySelector(".profile-body");
   const selected = profile.querySelector(`.profile-tabs [data-panel="${panel}"]`);
   for (const tab of profile.querySelectorAll(".profile-tabs button")) {
     tab.setAttribute("aria-pressed", String(tab === selected));
   }
-  if (panel === "episodes") showEpisodes(body, currentProfile);
+  updateEpisodeLinks = null;
+  if (panel === "episodes") updateEpisodeLinks = showEpisodes(body, currentProfile);
   else if (panel === "guide") showGuide(body, currentProfile);
   else if (panel === "endings") showEndings(body, currentProfile);
   else body.innerHTML = biography(currentProfile);
@@ -422,31 +430,57 @@ function showProfile(c, sequence) {
   if (sequence) viewed = [...sequence];
   currentProfile = c;
   profile.innerHTML = `
-    <button class="round dismiss" aria-label="关闭档案" autofocus>${icon("close")}</button>
+    <button class="round dismiss" aria-label="${tr("关闭档案")}" autofocus>${icon("close")}</button>
     <div class="reader">
       <div class="profile-art">
-        <img src="${artwork(c.id)}" alt="${c.name}的同人插画" class="art-${c.id}">
+        <img src="${artwork(c.id)}" alt="${c.name}" class="art-${c.id}">
         ${heartButton(c)}
       </div>
       <section class="details">
         <div class="identity">
           <h2 id="profile-title">${c.name}</h2>
-          <div class="roman" lang="en">${c.roman}</div>
-          <div class="profile-tabs" role="group" aria-label="档案栏目">
-            <button data-panel="bio">角色档案</button>
-            <button data-panel="guide">观看顺序</button>
-            <button data-panel="episodes">剧集时间线</button>
-            <button data-panel="endings">故事结局</button>
+          <div class="roman" lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</div>
+          <label class="region-control">${choose("观看平台","Streaming","配信地域")}
+            <select id="region">
+              <option value="cn">${choose("中国大陆","Mainland China","中国本土")}</option>
+              <option value="global">${choose("海外","International","海外")}</option>
+            </select>
+          </label>
+          <div class="profile-tabs" role="group" aria-label="${tr("档案栏目")}">
+            <button data-panel="bio">${tr("角色档案")}</button>
+            <button data-panel="guide">${tr("观看顺序")}</button>
+            <button data-panel="episodes">${tr("剧集时间线")}</button>
+            <button data-panel="endings">${tr("故事结局")}</button>
           </div>
         </div>
         <div class="profile-body"></div>
         ${viewed.length > 1 ? `<div class="profile-nav">
-          <button class="prev">${icon("chevron")}上一位</button>
+          <button class="prev">${icon("chevron")}${tr("上一位")}</button>
           <span>${pad(viewed.indexOf(c) + 1)} / ${pad(viewed.length)}</span>
-          <button class="next">下一位${icon("chevron")}</button>
+          <button class="next">${tr("下一位")}${icon("chevron")}</button>
         </div>` : ""}
       </section>
     </div>`;
+  const picker = profile.querySelector("#region");
+  picker.value = region;
+  picker.onchange = () => {
+    region = picker.value;
+    remember("region", region);
+    const url = new URL(location.href);
+    url.searchParams.set("region", region);
+    try { history.replaceState(history.state, "", url); } catch {}
+    const panel = profile.querySelector(".profile-tabs [aria-pressed=true]").dataset.panel;
+    if (panel === "endings") return;
+    const body = profile.querySelector(".profile-body");
+    const scroll = body.scrollTop;
+    if (panel === "episodes") updateEpisodeLinks();
+    else if (panel === "guide") {
+      const opened = [...body.querySelectorAll("details")].map(el => el.open);
+      showGuide(body, c);
+      body.querySelectorAll("details").forEach((el, i) => el.open = opened[i]);
+    } else switchPanel(panel);
+    body.scrollTop = scroll;
+  };
   switchPanel("bio");
   syncHearts();
   if (!profile.open) profile.showModal();
@@ -463,7 +497,7 @@ function step(delta) {
   }
 }
 
-$("#genres").innerHTML = filters.map(g => `<button data-genre="${g}">${g}</button>`).join("");
+$("#genres").innerHTML = filters.map(g => `<button data-genre="${g}">${tr(g)}</button>`).join("");
 $("#feature-open").onclick = () => showProfile(featured[slide], featured);
 const sources = new Map();
 for (const c of characters) {
@@ -486,8 +520,8 @@ const journalSwitch = $("#journal-switch");
 function showJournal(developer) {
   journalLists[0].hidden = developer;
   journalLists[1].hidden = !developer;
-  $("#journal-title span").textContent = developer ? "开发者日志" : "馆藏日志";
-  journalSwitch.textContent = developer ? "← 返回馆藏日志" : "开发者日志 →";
+  $("#journal-title span").textContent = developer ? tr("开发者日志") : tr("馆藏日志");
+  journalSwitch.textContent = developer ? tr("← 返回馆藏日志") : tr("开发者日志 →");
 }
 journalSwitch.onclick = () => {
   showJournal(journalLists[1].hidden);
@@ -564,7 +598,10 @@ document.addEventListener("keydown", e => {
 });
 
 profile.addEventListener("close", () => {
-  if (!profile.open) profile.replaceChildren();
+  if (!profile.open) {
+    updateEpisodeLinks = null;
+    profile.replaceChildren();
+  }
 });
 window.addEventListener("hashchange", navigate);
 showSlide(0);

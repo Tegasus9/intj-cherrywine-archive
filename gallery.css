@@ -801,3 +801,121 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Language and viewing region */
+#region {
+  color-scheme: dark;
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  background: #201b2c;
+  border: 1px solid #514363;
+  border-radius: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+#language { position: relative; flex: none; }
+#language summary {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #d3cce2;
+  cursor: pointer;
+  list-style: none;
+}
+#language summary::-webkit-details-marker { display: none; }
+#language .icon { width: 22px; height: 22px; stroke-width: 1.55; }
+#language summary:hover, #language[open] summary { color: var(--accent); background: #bc99ff18; }
+.language-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 158px;
+  padding: 6px;
+  border: 1px solid #ffffff24;
+  background: #1c1928;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px #0007;
+}
+.language-list button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 9px;
+}
+.language-list button:hover { background: #ffffff0c; }
+.language-list [aria-current] { background: #b284ff25; color: #d9c2ff; }
+.language-list [aria-current]::after { content: "✓"; }
+.region-control { display: flex; align-items: center; gap: 10px; color: #bdb5d0; font-size: 13px; margin-top: 10px; }
+#region { font-size: 12px; padding: 3px 6px; }
+.identity .profile-tabs { margin-top: 6px; }
+.bar-content { column-gap: clamp(8px, 1.25vw, 22px); }
+.searchbox { min-width: 0; }
+html:lang(en) .brand span, html:lang(ja) .brand span { font-size: clamp(16px, 1.55vw, 24px); letter-spacing: .01em; }
+html:lang(en) .eyebrow small, html:lang(en) .eyebrow span { display: none; }
+html:lang(en) h1 { font-size: clamp(34px, 4vw, 68px); letter-spacing: 0; }
+html:lang(en) .hero-copy p { letter-spacing: 0; line-height: 1.55; }
+html:lang(en) .caption strong, html:lang(en) .details h2 { letter-spacing: 0; line-height: 1.2; }
+html:lang(en) .profile-tabs { gap: 10px; justify-content: space-between; }
+html:lang(en) .reading-title, .facts { flex-wrap: wrap; }
+html:lang(ja) { --serif: "Yu Mincho", "Hiragino Mincho ProN", serif; }
+html:lang(ja) h1 { font-size: clamp(32px, 4.5vw, 68px); }
+@media (min-width: 801px) and (max-width: 1100px) {
+  nav { gap: 12px; font-size: 13px; }
+  .brand span { font-size: 18px; }
+  .brand small { letter-spacing: .04em; }
+  .searchbox { flex: 1; max-width: 190px; }
+  .searchbox kbd { display: none; }
+}
+@media (max-width: 800px) {
+  #language summary { width: 36px; height: 36px; }
+  html:lang(en) .brand span, html:lang(ja) .brand span { font-size: 15px; }
+  html:lang(en) .brand small, html:lang(ja) .brand small { letter-spacing: .02em; }
+  html:lang(en) nav { font-size: clamp(11px, 3.05vw, 14px); gap: 4px; }
+  html:lang(en) nav > * { letter-spacing: 0; }
+  html:lang(en) .profile-tabs button { font-size: clamp(11px, 3.15vw, 14px); }
+  html:lang(en) .profile-tabs { gap: 4px; }
+  html:lang(en) .episode-actions select { font-size: 12px; }
+}
+@media (max-width: 480px) {
+  .brand img { width: 26px; margin-right: 4px; }
+  .brand span { font-size: 15px; }
+  .searchbox { padding: 0 6px; gap: 3px; }
+  .searchbox:focus-within { position: absolute; z-index: 3; left: 4%; right: 4%; max-width: none; width: auto; background: #191722; }
+  html:lang(en) h1 { font-size: 31px; }
+  html:lang(en) .caption strong.long { font-size: 15px; }
+  html:lang(en) .hero-copy p { font-size: 13px; }
+  html:lang(en) .details h2 { font-size: 22px; }
+  html:lang(en) .hero-copy .work { font-size: 12px; }
+  html:lang(en) .guide-list li { gap: 6px; }
+  html:lang(en) .guide-title { flex-wrap: wrap; }
+  .region-control { margin-top: 5px; }
+}
+html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
+html:lang(en) #genres button { white-space: nowrap; }
+@media (max-width: 960px) {
+  html:lang(en) #genres button { padding-inline: 5px; font-size: 12px; }
+}
+@media (max-width: 480px) {
+  .searchbox:not(:focus-within) { flex: none; width: 35px; cursor: pointer; justify-content: center; }
+  .searchbox:not(:focus-within) input { position: absolute; width: 33px; height: 33px; opacity: 0; cursor: pointer; }
+  .searchbox:not(:focus-within) #clear-query { display: none; }
+  .searchbox:not(:focus-within):has(input:not(:placeholder-shown)) { border-color: var(--accent); }
+  .searchbox { margin-left: auto; }
+  html:lang(en) .slides span, html:lang(ja) .slides span { display: none; }
+  html:lang(en) #feature-open { font-size: 13px; gap: 5px; padding-inline: 12px; }
+  html:lang(en) #genres button { padding-inline: 1vw; font-size: clamp(10px, 3.1vw, 13px); }
+  html:lang(en) .toolbar { column-gap: 6px; }
+  html:lang(en) #gallery-title { font-size: 21px; }
+}
+@media (max-width: 360px) {
+  #feature-open .icon { display: none; }
+  .brand span, html:lang(en) .brand span, html:lang(ja) .brand span { font-size: 13px; }
+  .brand small { font-size: 9px; }
+  .brand img { width: 21px; }
+}

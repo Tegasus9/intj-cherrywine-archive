@@ -667,7 +667,7 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
 #journal article:last-child { padding-bottom: 0; border-color: transparent; }
 #journal article::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg); }
 #journal time { color: var(--accent); font: 13px monospace; letter-spacing: .06em; }
-#journal time b { margin-left: 4px; color: #eee5ff; }
+#journal time b { margin-left: 4px; color: var(--faint); font: 400 11px system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: normal; }
 #journal-title small { font: 12px sans-serif; color: var(--faint); letter-spacing: normal; }
 #journal h3 { margin: 6px 0; }
 #journal ul { margin: 0; padding-left: 1.2em; color: #ccc7da; font-size: 14px; line-height: 1.8; }
@@ -1662,6 +1662,13 @@ Public License instead of this License.  But first, please read
     <button class="round dismiss" aria-label="关闭日志"><svg class="icon"><use href="#close"/></svg></button>
     <h2 id="journal-title">馆藏日志 <small>北京时间</small></h2>
     <!-- updates:start -->
+    <article>
+      <time datetime="2026-12-24T23:34:12+08:00">2026.12.24 <b>23:34:12</b></time>
+      <h3>调淡馆藏日志中的时分秒</h3>
+      <ul>
+        <li>时分秒改用 11px 灰色小字，取消加粗。日期保留淡紫色，方便扫读更新标题。</li>
+      </ul>
+    </article>
     <article>
       <time datetime="2026-12-24T23:30:55+08:00">2026.12.24 <b>23:30:55</b></time>
       <h3>馆藏日志精确到秒</h3>

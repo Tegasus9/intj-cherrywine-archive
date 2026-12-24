@@ -1,7 +1,37 @@
 "use strict";
 
 const $ = selector => document.querySelector(selector);
-const artwork = id => window.inlineArt?.[id] ?? `assets/${id}.webp`;
+const build = JSON.parse($("#site-build")?.textContent || "{}");
+function artwork(id) {
+  if (window.inlineArt?.[id]) return window.inlineArt[id];
+  const hash = build.images?.[id];
+  return `assets/${id}.webp` + (hash ? "?v=" + hash : "");
+}
+
+async function checkVersion() {
+  if (!build.version || !/^https?:$/.test(location.protocol)) return;
+  const url = new URL(location.href);
+  // 每次访问最多自动跳转一次，兼容部署期间首页与版本文件短暂不同步。
+  if (url.searchParams.has("_archive")) {
+    url.searchParams.delete("_archive");
+    history.replaceState(history.state, "", url);
+    return;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const response = await fetch("version.json?t=" + Date.now(), {
+      cache: "no-store", signal: controller.signal
+    });
+    if (!response.ok) return;
+    const {version} = await response.json();
+    if (typeof version !== "string" || !/^[a-f0-9]{12}$/.test(version) || version === build.version) return;
+    const target = new URL(location.href);
+    target.searchParams.set("_archive", version);
+    location.replace(target);
+  } catch { /* 网络异常时继续使用当前页面。 */ }
+  finally { clearTimeout(timer); }
+}
 const icon = (symbol, cls = "") => `<svg class="icon ${cls}" aria-hidden="true"><use href="#${symbol}"/></svg>`;
 const pad = n => String(n).padStart(2, "0");
 const featured = characters.filter(c => c.feature);
@@ -437,3 +467,4 @@ profile.addEventListener("close", () => {
 window.addEventListener("hashchange", navigate);
 showSlide(0);
 navigate();
+checkVersion();

@@ -34,23 +34,32 @@ function insertUpdates(file, content) {
   return source.replace(region, () => `<!-- updates:start -->\n${content}\n${indent}<!-- updates:end -->`);
 }
 // 先去掉上次构建的版本号，离线打包仍用原始文件名。
-const assetRef = /\b(href|src)="([\w.-]+\.(?:css|js))(?:\?v=[\da-f]+)?"/g;
-const template = insertUpdates("index.html", sections).replace(assetRef, '$1="$2"');
-const index = template.replace(assetRef, (_, attr, file) => {
-  const version = createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 12);
-  return `${attr}="${file}?v=${version}"`;
-});
+const digest = data => createHash("sha256").update(data).digest("hex").slice(0, 12);
+const assetRef = /\b(href|src)="([\w.-]+\.(?:css|js)|assets\/[\w-]+\.webp)(?:\?v=[\da-f]+)?"/g;
+const buildTag = /<script id="site-build" type="application\/json">.*?<\/script>/;
+const template = insertUpdates("index.html", sections).replace(assetRef, '$1="$2"').replace(buildTag, "<!-- site-build -->");
+if (!template.includes("<!-- site-build -->")) throw Error("首页缺少版本标记");
+const page = template.replace(assetRef, (_, attr, file) =>
+  `${attr}="${file}?v=${digest(readFileSync(file))}"`);
 const readme = insertUpdates("README.md", "\n### " + markdown(updates[0]) + "\n");
 const history = updates.map(entry => "## " + markdown(entry)).join("\n\n");
 const asData = (file, type) => `data:${type};base64,${readFileSync("assets/" + file).toString("base64")}`;
 const art = {};
-for (const file of readdirSync("assets")) {
-  if (file.endsWith(".webp")) art[file.slice(0, -5)] = asData(file, "image/webp");
+const images = {};
+for (const file of readdirSync("assets").sort()) {
+  if (!file.endsWith(".webp")) continue;
+  const id = file.slice(0, -5);
+  images[id] = digest(readFileSync("assets/" + file));
+  art[id] = asData(file, "image/webp");
 }
+const version = digest(page + JSON.stringify(images));
+const metadata = JSON.stringify({version, images}).replaceAll("<", "\\u003c");
+const index = page.replace("<!-- site-build -->", () => `<script id="site-build" type="application/json">${metadata}</script>`);
 
 const css = read("gallery.css").replace("assets/serif-sc.ttf", asData("serif-sc.ttf", "font/ttf"));
 const script = [`window.inlineArt = ${JSON.stringify(art)};`, read("characters.js"), read("episodes.js"), read("gallery.js")].join("\n");
 const output = template
+  .replace(/\s*<!-- site-build -->/, "")
   .replace("</head>", () => `<!-- Project code © 2026 Tegasus9 · SPDX-License-Identifier: GPL-3.0-only\n${read("LICENSE")}-->\n</head>`)
   .replace('<a href="dist/INTJ.html" download="INTJ.html">下载离线版</a>',
     '<a href="https://tegasus9.github.io/intj-cherrywine-archive/" target="_blank" rel="noopener">在线展馆 ↗</a>')
@@ -63,6 +72,7 @@ const output = template
 
 mkdirSync("dist", {recursive: true});
 writeFileSync("index.html", index);
+writeFileSync("version.json", JSON.stringify({version}) + "\n");
 writeFileSync("README.md", readme);
 writeFileSync("CHANGELOG.md", `# 樱桃酒档案馆 · 馆藏日志\n\n<!-- 由 updates.json 生成，请勿直接修改 -->\n\n${history}\n`);
 writeFileSync("dist/INTJ.html", output);

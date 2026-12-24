@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0b13">
+  <title>樱桃酒档案馆 · INTJ 女主博览馆</title>
+  <meta name="description" content="在樱桃酒档案馆翻阅晓美焰、牧濑红莉栖等动漫女主角的角色档案、剧集时间线与分版本结局。支持按进度展开，INTJ 为观众解读。">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/hero-homura.webp">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="characters.js"></script>
+  <script defer src="episodes.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.7a5.47 5.47 0 0 0-7.8 0l-.7.8-.8-.8a5.45 5.45 0 0 0-7.8 0c-2.2 2.3-2.1 5.7.2 8.1l7.4 7c.54.52 1.44.52 2 0l7.3-7c2.4-2.4 2.4-5.8.2-8.1Z"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.8 9.3 14.7 10.2 24 12 14.7 13.8 13.8 14.7 12 24 10.2 14.7 9.3 13.8 0 12 9.3 10.2 10.2 9.3 12 0Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="off" viewBox="0 0 24 24"><path d="M3 3 21 21M10.6 5.2 12 5c6.2 0 10 7 10 7s-.9 1.7-2.7 3.5M6.2 6.5A15.8 15.8 0 0 0 2 12s3.8 7 10 7c2 0 3.8-.7 5.4-1.7M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M3 6h12M3 12h8M3 18h5m10-9v11m-4-4 4 4 4-4"/></symbol>
+    <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6.5 4v16m11-16v16M2 9h4M2 14.5h4M18 9h4m-4 5.5h4M7 12h10"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="path" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10m6-12h9M12 12h6m-6 7h9"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap bar-content">
+      <a class="brand" href="#home" data-page="home">
+        <img src="assets/mark.svg" width="43" height="43" alt="">
+        <span>樱桃酒档案馆<small>INTJ 女主博览馆</small></span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#home" data-page="home" aria-current="page">展览大厅</a>
+        <a href="#years" data-page="years">作品年表</a>
+        <a href="#favorites" data-page="favorites">我的收藏</a>
+        <button id="about-open">关于本馆</button>
+      </nav>
+      <div class="searchbox" role="search">
+        <label for="query"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></label>
+        <input id="query" type="search" aria-label="搜索角色或作品" placeholder="搜索角色或作品" autocomplete="off">
+        <kbd>/</kbd>
+        <button aria-label="清空搜索" id="clear-query" hidden><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="feature" class="feature" aria-label="本期特展" aria-roledescription="轮播图">
+      <img id="hero-image" alt="" src="assets/hero-homura.webp" fetchpriority="high">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
+            本期特展<span></span><small>FEATURED</small>
+          </div>
+          <div id="feature-info" aria-live="polite"></div>
+          <div class="actions">
+            <button class="primary" id="feature-open">查看档案<svg class="icon"><use href="#arrow"/></svg></button>
+            <button class="round heart" id="feature-heart" aria-label="收藏"><svg class="icon"><use href="#heart"/></svg></button>
+          </div>
+        </div>
+        <div class="slides">
+          <span id="current-slide"></span><div id="track"></div><span id="total-slides"></span>
+          <button class="round prev" aria-label="上一位特展角色"><svg class="icon"><use href="#chevron"/></svg></button>
+          <button class="round next" aria-label="下一位特展角色"><svg class="icon"><use href="#chevron"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap archive" aria-labelledby="gallery-title">
+      <div class="toolbar">
+        <div class="section-heading">
+          <span class="ornament" aria-hidden="true"><svg class="icon"><use href="#spark"/></svg></span>
+          <h2 id="gallery-title">角色图鉴</h2>
+          <span id="count" aria-live="polite"></span>
+        </div>
+        <div id="genres" role="group" aria-label="作品类型"></div>
+        <div class="sorting">
+          <svg class="icon" aria-hidden="true"><use href="#sort"/></svg>
+          <span id="sort-label">默认排序</span>
+          <svg class="icon down" aria-hidden="true"><use href="#chevron"/></svg>
+          <select id="sort-by" aria-label="排序方式">
+            <option value="curated">默认排序</option>
+            <option value="newest">年份从新到旧</option>
+            <option value="oldest">年份从旧到新</option>
+            <option value="name">姓名拼音</option>
+          </select>
+        </div>
+      </div>
+      <div id="collection"></div>
+    </section>
+    <noscript>请在浏览器中启用 JavaScript 以查看展馆。</noscript>
+  </main>
+
+  <footer class="wrap">
+    <div><img width="24" height="24" src="assets/mark.svg" alt="">樱桃酒档案馆 · INTJ 女主博览馆</div>
+    <p>非官方同人展馆 · INTJ 为观众解读</p>
+    <button id="back-top">回到顶部 ↑</button>
+  </footer>
+
+  <dialog id="profile" aria-labelledby="profile-title"></dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <button class="round dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    <img width="54" height="54" src="assets/mark.svg" alt="">
+    <h2 id="about-title">樱桃酒档案馆</h2>
+    <p>「樱桃酒」是本馆对 INTJ 的昵称。魔法少女、脑科学研究者、想吹好小号的高中生……她们各自看见了怎样的未来，又愿意为它走多远？这是我们想收藏的故事。</p>
+    <h3>为什么是 INTJ？</h3>
+    <p>这里收录了被观众解读为 INTJ 的动画女主角和群像作品中的主要女性角色。每份档案都给出一种读法，点「站外讨论」可以查看出处。不同观众可能有不同判断，作品官方并未统一给出这些类型。</p>
+    <h3>怎么查到某一集？</h3>
+    <p>在角色档案中切到「剧集时间线」，按播放顺序查看精选集数。点一集只展开那一集，也能按观看进度展开。按事件找集会透露匹配的集数。发糖是对亲密互动的观众解读，不代表官方确认恋爱关系。</p>
+    <h3>关于剧情和插画</h3>
+    <p>年份指所列动画的首映或首播年。结局按版本收起。插画使用 AI 绘制，为非官方同人作品，角色及原作权利归各自权利人所有。</p>
+    <h3>观展提示</h3>
+    <p>按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。浏览展馆无需联网，外部资料链接需联网，可能含有剧透。</p>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

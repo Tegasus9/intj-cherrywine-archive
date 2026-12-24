@@ -1,0 +1,130 @@
+// 顺序决定图鉴中的展位。年份和配音以所列动画的日语版为准。
+const characters = [
+  {
+    id: "homura", name: "晓美焰", roman: "Akemi Homura", jp: "暁美ほむら",
+    work: "魔法少女小圆", year: 2011, voice: "斋藤千和", genres: ["奇幻", "悬疑"],
+    aliases: "小焰 吼姆拉 晓美炎 魔法少女小圓 魔圆 Puella Magi Madoka Magica xiaomeiyan",
+    feature: ["明明是初次见面，她却像认识小圆很久了。", "去保健室的那段路上，她为什么会说出那样的警告？"],
+    bio: "见泷原中学的新转学生。自我介绍时，她只在黑板上写下名字，转眼就在课堂和体育场上引起了轰动。她最关心的事，却是阻止鹿目圆与丘比签订契约。",
+    reading: "焰总能比别人早几步到达危险现场。她观察对手，准备工具，计算介入的时机。她很少解释自己的计划，可一旦小圆遇险，无论隔得多远，她都会赶来。",
+    typeUrl: "https://www.personality-database.com/zh-HK/profile/1312/homura-akemi-mahou-shoujo-madokamagica-mbti-personality-type",
+    endings: [
+      ["TV 版 · 第 12 话", "小圆许愿消去所有即将诞生的魔女，自己成为了超越时间的「圆环之理」。在被改写的世界里，焰依然记得小圆。她系上小圆留下的红丝带，拿起弓，继续与魔兽战斗。", "https://wiki.puella-magi.net/Madoka_Magica_Episode_12%3A_My_Best_Friend"],
+      ["剧场版 · 叛逆的物语", "小圆前来接引她时，焰抓住了那双手，把作为普通少女的鹿目圆从圆环之理中分离出来。她以「恶魔」自称，再次改写世界。这一回，转学进教室的人换成了小圆。", "https://en.wikipedia.org/wiki/Puella_Magi_Madoka_Magica%3A_Rebellion"]
+    ]
+  },
+  {
+    id: "kurisu", name: "牧濑红莉栖", roman: "Makise Kurisu", jp: "牧瀬紅莉栖",
+    work: "命运石之门", year: 2011, voice: "今井麻美", genres: ["科幻", "悬疑"],
+    aliases: "助手 克里斯蒂娜 克莉丝蒂娜 牧濑红莉西 Steins;Gate SG mulaihongliqi mulaihonglixi musehongliqi 牧瀨紅莉栖",
+    feature: ["她能当场驳倒一整套时间机器理论，", "也愿意为一个解释不了的实验结果，留在秋叶原的夏天。"],
+    bio: "十八岁的脑科学研究者，未来道具研究所的 004 号成员。冈部伦太郎给她起了好几个外号，她每次都要纠正。至于那台能把短信发到过去的微波炉，她决定亲自弄清楚。",
+    reading: "红莉栖最有趣的地方是她改变主意的速度。一旦数据推翻原来的判断，她立刻开始设计下一次实验。面对冈部难以启齿的经历，她也用同样的耐心，先听完，再想验证的办法。",
+    typeUrl: "https://www.personality-database.com/profile/2681/kurisu-makise-steins-gate-mbti-personality-type",
+    endings: [
+      ["TV 版 · 第 24 话", "冈部让过去的自己看见了红莉栖倒在血泊中的景象，同时救下了她。他抵达红莉栖与真由理都能活下来的世界线。后来，在秋叶原的街头，一直寻找救命恩人的红莉栖终于与他重逢。", "https://en.wikipedia.org/wiki/List_of_Steins%3BGate_episodes"]
+    ]
+  },
+  {
+    id: "yukino", name: "雪之下雪乃", roman: "Yukinoshita Yukino", jp: "雪ノ下雪乃",
+    work: "我的青春恋爱物语果然有问题", year: 2013, voice: "早见沙织", genres: ["校园", "恋爱"],
+    aliases: "春物 大春物 雪乃 侍奉部 果青 Oregairu My Teen Romantic Comedy SNAFU xuezhixiaxuenai",
+    bio: "总武高中侍奉部部长。比企谷八幡被带到那间放学后的教室时，雪乃是唯一的部员。她喜欢猫和潘先生，也习惯用一句毫不留情的话拆穿委托人的借口。",
+    reading: "有人来求助，雪乃首先想的是，怎样让对方下次能自己处理。她希望每个人都能独立，轮到自己时，却常常把开口求助也当成了失败。",
+    typeUrl: "https://www.personality-database.com/ja/profile/4951/yukinoshita-yukino-yahari-ore-no-seishun-love-comedy-wa-machigatteiru-oregairu-mbti-personality-type",
+    endings: [
+      ["TV 第三季「完」· 第 12 话", "雪乃与八幡合力办完联合舞会。收拾会场时，她终于当面说出了喜欢。新学期，结衣带着一份关于自己、喜欢的人和挚友的委托走进侍奉部，三个人又坐回了那间教室。", "https://beneaththetangles.com/2020/09/24/oregairu-season-3-my-teen-romantic-comedy-snafu-climax-episode-12-this-is-goodbye-then/"]
+    ]
+  },
+  {
+    id: "kaguya", name: "四宫辉夜", roman: "Shinomiya Kaguya", jp: "四宮かぐや",
+    work: "辉夜大小姐想让我告白", year: 2019, voice: "古贺葵", genres: ["恋爱", "校园"],
+    aliases: "四宮輝夜 辉夜姬 天才们的恋爱头脑战 Kaguya-sama Love Is War sigonghuiye",
+    feature: ["电影票摆在桌上，计划已经推演了无数遍。", "现在，只等白银会长先开口约她了。"],
+    bio: "秀知院学园学生会副会长，四宫家的千金。她在弓道、音乐和学业上都游刃有余，却会为怎样和白银御行一起回家，提前布置一整套偶遇计划。",
+    reading: "辉夜很擅长倒推条件。她先想象白银主动邀请自己的画面，再安排时间、道具和旁观者。推演里最常漏掉的变量，恰好是她自己会害羞。",
+    typeUrl: "https://www.personality-database.com/zh-CN/profile/24666/kaguya-shinomiya-kaguyasama-wa-kokurasetai-tensaitachi-no-renai-zunousen-mbti-personality-type",
+    endings: [
+      ["TV 第三季 · 文化祭篇", "成片的心形气球从钟楼上升起。辉夜得知白银即将赴美留学，也听到了他邀请自己同行的心意。两人在钟楼上接吻，这场告白比赛终于有了意料之外的答案。", "https://en.wikipedia.org/wiki/Kaguya_Shinomiya"],
+      ["剧场版 · 初吻不会结束", "圣诞夜，白银送出了一份他觉得拿不出手的礼物。辉夜想要的恰恰是这样笨拙而普通的瞬间。两人坦白了各自怕被看见的那一面，再次接吻，随后正式开始交往。", "https://en.wikipedia.org/wiki/Kaguya-sama%3A_Love_Is_War_%E2%80%93_The_First_Kiss_That_Never_Ends"]
+    ]
+  },
+  {
+    id: "kyoko", name: "雾切响子", roman: "Kirigiri Kyoko", jp: "霧切響子",
+    work: "弹丸论破 希望的学园与绝望高中生", year: 2013, voice: "日笠阳子", genres: ["悬疑", "校园"],
+    aliases: "弹丸论破 弹丸轮舞 枪弹辩驳 Danganronpa Kyouko 超高校级 霧切響子 wuqiexiangzi",
+    bio: "希望之峰学园的学生，总戴着一副黑手套。被困在校园里的同学都顶着「超高校级」的头衔，唯独她的才能一栏是空白。调查开始时，她往往已经独自去过了现场。",
+    reading: "响子会刻意留下一个问题，等苗木自己发现证词之间的矛盾。这样一来，她在追查案件的同时，也在判断身边谁能独立思考、值得信任。",
+    typeUrl: "https://www.personality-database.com/zh-CN/profile/10239/kyko-kirigiri-danganronpa-trigger-happy-havoc-mbti-personality-type",
+    endings: [
+      ["TV 版 · 第 13 话", "在最后一场学级裁判中，雾切与苗木等人揭穿江之岛盾子的计划。即使校门外的世界可能已经毁坏，六名幸存者还是选择打开大门，一起走出去。", "https://en.wikipedia.org/wiki/List_of_Danganronpa%3A_The_Animation_episodes"],
+      ["弹丸论破 3 · 希望篇", "雾切曾因触犯禁行事项而中毒。希望篇揭晓，忌村静子留下的药让她撑到了罪木蜜柑施救。她活了下来，并在重建的希望之峰学园与苗木再次并肩。", "https://en.wikipedia.org/wiki/Danganronpa_3%3A_The_End_of_Hope%27s_Peak_High_School"]
+    ]
+  },
+  {
+    id: "ai", name: "灰原哀", roman: "Haibara Ai", jp: "灰原哀",
+    work: "名侦探柯南", year: 1996, voice: "林原惠美", genres: ["悬疑", "科幻"],
+    aliases: "小哀 宫野志保 雪莉 Sherry Shiho Miyano Conan Detective Conan huiyuanai",
+    bio: "寄住在阿笠博士家的转学生，放学后常和少年侦探团一起行动。她有着远超同龄人的化学知识，偶尔一句冷幽默，就能让正要大显身手的柯南哑口无言。",
+    reading: "每当柯南准备追上去，灰原往往先想到追踪会留下什么痕迹、会把谁卷进来。她对危险有近乎本能的敏感，却愿意一遍遍为同伴重新计算风险。",
+    typeUrl: "https://www.personality-database.com/profile/2318/ai-haibara-detective-conan-mbti-personality-type",
+    endings: [
+      ["剧场版 · 黑铁的鱼影（2023）", "灰原与直美从潜艇逃出，跨龄识别系统指向她身份的线索也受到干扰。危机末尾，她潜回海中找到失去意识的柯南，为他做人工呼吸，两个人牵着手游向水面。这里记录的是本片的结尾。", "https://www.detectiveconanworld.com/wiki/Black_Iron_Submarine"]
+    ]
+  },
+  {
+    id: "victorique", name: "维多利加·德·布洛瓦", roman: "Victorique de Blois", jp: "ヴィクトリカ・ド・ブロワ",
+    work: "GOSICK", year: 2011, voice: "悠木碧", genres: ["悬疑", "恋爱"],
+    aliases: "维多利亚 维多莉加 维多利嘉 维多利加 哥特萝莉侦探事件簿 gosick weiduolijia",
+    bio: "圣玛格丽特学园图书馆顶层有座玻璃花园。久城一弥爬上长长的楼梯，在那里遇见了被书堆围住的金发少女。维多利加最怕无聊，一桩离奇的传闻就能让她放下手里的甜点。",
+    reading: "她把零碎线索叫作混沌的碎片。别人还在讨论一件怪事有多离奇时，她已经找出了能同时解释所有细节的那条因果链。久城带来的，恰好是书本里缺少的现场。",
+    typeUrl: "https://blonderj.wordpress.com/tag/mbti/",
+    endings: [
+      ["TV 版 · 第 24 话", "战火把两人分隔在不同的国家。维多利加逃离了父亲的掌控，一头金发变成银白，也因此躲过追捕。她辗转来到日本，终于等到从战场归来的久城。", "https://en.wikipedia.org/wiki/Gosick"]
+    ]
+  },
+  {
+    id: "elaina", name: "伊蕾娜", roman: "Elaina", jp: "イレイナ",
+    work: "魔女之旅", year: 2020, voice: "本渡枫", genres: ["奇幻"],
+    aliases: "伊雷娜 灰之魔女 魔女旅途 Wandering Witch Majo no Tabitabi yileina",
+    bio: "因为迷上了《妮可的冒险谭》，年幼的伊蕾娜下定决心成为旅行的魔女。戴上宽檐帽、别好星形胸针，她骑着扫帚造访一个又一个国家，也不忘在日记里夸一夸自己。",
+    reading: "伊蕾娜出发前就给自己定下了旅行的边界。她会先弄懂一座城的规矩，再决定要不要插手。她能转身离开，也会在许久以后继续想起某个没能帮到的人。",
+    typeUrl: "https://www.personality-database.com/zh-CN/profile/74656/elaina-majo-no-tabitabi-mbti-personality-type",
+    endings: [
+      ["TV 第一季 · 第 12 话", "在能实现愿望的国度，伊蕾娜遇到了走过不同旅程的自己，也与那个始终困在痛苦回忆里的自己和解。大家决定合写一本书，把各自的日记编成《魔女之旅》。离开这里，她还有下一站。", "https://en.wikipedia.org/wiki/Wandering_Witch%3A_The_Journey_of_Elaina"]
+    ]
+  },
+  {
+    id: "reina", name: "高坂丽奈", roman: "Kosaka Reina", jp: "高坂麗奈",
+    work: "吹响吧！上低音号", year: 2015, voice: "安济知佳", genres: ["校园"],
+    aliases: "京吹 吹响吧上低音号 吹响悠风号 Hibike Euphonium Sound Euphonium Kousaka Reina gaobanlinai",
+    bio: "北宇治高中吹奏乐部的小号手。初中最后一场比赛结束，别人都在庆祝拿到金奖，她却为没能晋级而落泪。她想成为特别的人，也想让人一听就认出她的声音。",
+    reading: "丽奈很早就想好了自己要吹出怎样的小号声。排练、选拔，甚至和朋友意见相左的时候，她都坚持用同一把尺衡量自己和别人，哪怕那个决定会让自己难过。",
+    typeUrl: "https://yurutto-mbti.com/intj-character/",
+    endings: [
+      ["TV 第三季 · 第 13 话", "北宇治终于在全国大赛拿下金奖。高中毕业后，丽奈前往美国继续学习小号。久美子走上了另一条路，多年后以老师的身份回到北宇治，带领新一届吹奏乐部。", "https://rabujoi.wordpress.com/2024/06/30/hibike-euphonium-3-13-fin-a-new-breath/"]
+    ]
+  },
+  {
+    id: "motoko", name: "草薙素子", roman: "Kusanagi Motoko", jp: "草薙素子",
+    work: "攻壳机动队", year: 1995, voice: "田中敦子", genres: ["科幻", "悬疑"],
+    aliases: "少佐 攻殻機動隊 Ghost in the Shell GITS caotisuzi",
+    bio: "公安九课的少佐，全身义体化的行动指挥官。追查能入侵人类记忆的「傀儡师」之余，她喜欢潜入海中，体验浮出水面时仿佛变成了另一个人的感觉。",
+    reading: "追捕中，素子反复追问对方真正想得到什么。她愿意为了验证一个猜想，重新审视自己的记忆、身体，甚至审视公安九课交给她的任务。",
+    typeUrl: "https://mypersonality.net/blog/article/intj-anime-characters",
+    endings: [
+      ["押井守剧场版 · 1995", "素子接受傀儡师的提议，与它融合为全新的意识。巴特为她找来一具小女孩外形的义体。她从安全屋醒来，向巴特告别，独自走向与广阔网络相连的城市。", "https://en.wikipedia.org/wiki/Ghost_in_the_Shell_%281995_film%29"]
+    ]
+  },
+  {
+    id: "suzune", name: "堀北铃音", roman: "Horikita Suzune", jp: "堀北鈴音",
+    work: "欢迎来到实力至上主义的教室", year: 2017, voice: "鬼头明里", genres: ["校园", "悬疑"],
+    aliases: "堀北玲音 实教 欢迎来到实力至上主义教室 Classroom of the Elite Youkoso kubeilingyin",
+    bio: "高度育成高中的 D 班学生，坐在绫小路清隆旁边。她入学时就给自己定下了升入 A 班的目标，却很快发现，学校把个人成绩以外的东西也算进了分数。",
+    reading: "铃音习惯把考试规则读到最后一行，找出真正决定胜负的条件。起初她把同伴当成计划里难以预测的部分，后来才逐渐看清每个人手里不同的筹码。",
+    typeUrl: "https://www.comingsoon.net/anime/features/1591303-classroom-of-the-elite-what-is-suzune-horikitas-mbti-type",
+    endings: [
+      ["TV 第三季 · 一年级篇", "哥哥堀北学毕业时，铃音剪短了为迎合他而留的长发，赶到校门口送行。两人终于好好道别。她依然想带班级升上 A 班，接下来却要自己决定该成为什么样的人。", "https://en.wikipedia.org/wiki/Classroom_of_the_Elite_season_3"]
+    ]
+  }
+];

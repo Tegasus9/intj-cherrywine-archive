@@ -9,18 +9,20 @@ const updates = JSON.parse(read("updates.json"));
 const validText = value => typeof value === "string" && value.trim() && !/[\r\n]/.test(value);
 if (!Array.isArray(updates) || !updates.length) throw Error("馆藏日志不能为空");
 for (const [i, entry] of updates.entries()) {
-  const {date, title, items} = entry;
+  const {date, time, title, items} = entry;
   if (!/^\d{4}-\d\d-\d\d$/.test(date) || !Number.isFinite(Date.parse(date)) ||
-      new Date(date).toISOString().slice(0, 10) !== date || (i && date > updates[i-1].date) ||
+      new Date(date).toISOString().slice(0, 10) !== date ||
+      !/^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(time) ||
+      (i && date + time > updates[i-1].date + updates[i-1].time) ||
       !validText(title) || !Array.isArray(items) || !items.length || !items.every(validText)) {
-    throw Error(`请检查第 ${i+1} 条馆藏日志的日期、倒序排列及内容`);
+    throw Error(`请检查第 ${i+1} 条馆藏日志的日期、时间、倒序排列及内容`);
   }
 }
 const escape = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-const markdown = ({date, title, items}) =>
-  `${date} · ${escape(title)}\n\n${items.map(item => "- " + escape(item)).join("\n")}`;
-const sections = updates.map(({date, title, items}) => `    <article>
-      <time datetime="${date}">${date.replaceAll("-", ".")}</time>
+const markdown = ({date, time, title, items}) =>
+  `${date} ${time} (UTC+8) · ${escape(title)}\n\n${items.map(item => "- " + escape(item)).join("\n")}`;
+const sections = updates.map(({date, time, title, items}) => `    <article>
+      <time datetime="${date}T${time}+08:00">${date.replaceAll("-", ".")} <b>${time}</b></time>
       <h3>${escape(title)}</h3>
       <ul>
 ${items.map(item => `        <li>${escape(item)}</li>`).join("\n")}

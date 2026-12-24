@@ -554,6 +554,8 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
 #journal article:last-child { padding-bottom: 0; border-color: transparent; }
 #journal article::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg); }
 #journal time { color: var(--accent); font: 13px monospace; letter-spacing: .06em; }
+#journal time b { margin-left: 4px; color: #eee5ff; }
+#journal-title small { font: 12px sans-serif; color: var(--faint); letter-spacing: normal; }
 #journal h3 { margin: 6px 0; }
 #journal ul { margin: 0; padding-left: 1.2em; color: #ccc7da; font-size: 14px; line-height: 1.8; }
 #journal li + li { margin-top: 5px; }

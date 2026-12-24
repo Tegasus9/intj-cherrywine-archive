@@ -42,9 +42,9 @@
 
 <!-- updates:start -->
 
-### 2026-12-24 · 观看顺序新增年份和时长
+### 2026-12-24 23:30:55 (UTC+8) · 馆藏日志精确到秒
 
-- 各季标出日本首播年份和单集时长，部分加长首集和最终集另作说明。OVA、特别篇和电影按各自的发行年份和片长展示。
+- 按北京时间倒序展示每次更新，方便区分同一天内的多次改动。
 
 <!-- updates:end -->
 
@@ -85,7 +85,7 @@
 
 修改首页、CSS、JavaScript 或 WebP 插画后，运行 `node build.mjs` 并一并提交生成的文件，包括 [version.json](version.json)。构建按内容为每个资源生成版本号，再根据首页和插画清单计算展馆版本。在线首页每次打开时检查版本，发现变化后保留查询参数和栏目位置，自动重新加载一次。检查超时或失败时继续显示当前页面。本地文件和离线版跳过检查。
 
-更新馆藏日志时，只需在 [updates.json](updates.json) 顶部添加一条记录，同日的新记录放在前面。运行 `node build.mjs` 可同步生成网站日志、离线版、[CHANGELOG.md](CHANGELOG.md) 和本页最新动态。请将数据和生成结果一起提交。
+在 [updates.json](updates.json) 顶部添加记录，按北京时间填写 `date`（YYYY-MM-DD）和 `time`（HH:mm:ss），从新到旧排列。运行 `node build.mjs` 可同步生成网站日志、离线版、[CHANGELOG.md](CHANGELOG.md) 和本页最新动态。请将数据和生成结果一起提交。
 
 下载或克隆仓库后，用浏览器打开 [index.html](index.html) 即可预览。打包离线版需要 Node.js，无需安装额外依赖。
 

@@ -516,6 +516,11 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
 .guide-list { padding: 0; list-style: none; margin: 14px 0; }
 .guide-list li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
 .guide-list strong { font-size: 14px; font-weight: 500; }
+.guide-title { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: baseline; }
+.guide-title span { color: #cbb5f2; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.guide-list li small { display: flex; flex-wrap: wrap; column-gap: 14px; overflow: hidden; line-height: 1.6; }
+.guide-list .runtime { position: relative; text-wrap: pretty; }
+.guide-list .runtime::before { content: "·"; position: absolute; left: -9px; color: var(--faint); }
 .guide-list small, .split-number { display: block; color: #b7b0c9; font-size: 12px; margin-top: 4px; }
 .sequence { font-variant-numeric: tabular-nums; }
 .episode-row { padding-right: 8px; }

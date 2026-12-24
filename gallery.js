@@ -234,9 +234,12 @@ function formatSummary(guide) {
 
 function showGuide(body, c) {
   const guide = guides[c.id];
-  const rows = entries => `<ol class="guide-list">${entries.map(([title, info, id, platform], i) => `
+  const rows = entries => `<ol class="guide-list">${entries.map(([title, info, year, duration, id, platform], i) => `
       <li><span class="sequence">${pad(i + 1)}</span>
-        <div><strong>${title}</strong><small>${info}</small></div>
+        <div>
+          <div class="guide-title"><strong>${title}</strong><span>${year ? year + " 年" : "待定档"}</span></div>
+          <small>${info}${duration ? `<span class="runtime">${typeof duration === "number" ? "约 " + duration + " 分钟" : duration}</span>` : ""}</small>
+        </div>
         ${playLink(id, c.work + " · " + title, false, platform)}
       </li>`).join("")}</ol>`;
   const supplement = (label, entries) => entries?.length
@@ -249,7 +252,7 @@ function showGuide(body, c) {
     ${supplement("编号剧场版 · 按上映顺序", guide.films)}
     ${supplement("少年 Sunday OVA · 按发行顺序", guide.ovas)}
     ${supplement("补充片单与发行信息", guide.extras)}
-    <small class="watch-note">▶ 前往播放平台，地区和会员限制以平台为准。↗ 查看发行或作品资料。站外可能含剧透。</small>`;
+    <small class="watch-note">年份按日本首播或首发时间标注，时长按正片估算，各平台剪辑可能不同。▶ 前往播放平台，地区和会员限制以平台为准。↗ 查看发行或作品资料。站外可能含剧透。</small>`;
 }
 
 function biography(c) {

@@ -6,11 +6,11 @@
 
 **INTJヒロイン展** · 12人・厳選98話・16の結末
 
-**[展示を見る](https://tegasus9.github.io/intj-cherrywine-archive/?lang=ja)** · [オフライン版](dist/INTJ.html) · [スマホ表示](dist/mobile.png) · [各話年表](dist/timeline.png)
+**[展示を見る](https://tegasus9.github.io/intj-cherrywine-archive/?lang=ja)** · [オフライン版](dist/INTJ.html) · [スマホ表示](dist/mobile-ja.png) · [各話年表](dist/timeline-ja.png)
 
 </div>
 
-[![展示プレビュー（中国語版）](dist/preview.png)](https://tegasus9.github.io/intj-cherrywine-archive/?lang=ja)
+[![チェリーワイン資料館のホーム画面、暁美ほむらの特集とキャラクター図鑑](dist/preview-ja.png)](https://tegasus9.github.io/intj-cherrywine-archive/?lang=ja)
 
 「樱桃酒」（チェリーワイン）は当館でのINTJの愛称です。暁美ほむらや牧瀬紅莉栖の肖像を選び、彼女たちの選択を各話年表で振り返れます。性格タイプは視聴者の解釈で、各ページに議論の出典を掲載しています。
 

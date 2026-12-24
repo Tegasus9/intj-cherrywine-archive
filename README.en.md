@@ -6,11 +6,11 @@
 
 **INTJ Anime Heroines** · 12 characters · 98 selected episodes · 16 endings
 
-**[Visit the gallery](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en)** · [Offline edition](dist/INTJ.html) · [Mobile](dist/mobile.png) · [Timeline](dist/timeline.png)
+**[Visit the gallery](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en)** · [Offline edition](dist/INTJ.html) · [Mobile](dist/mobile-en.png) · [Timeline](dist/timeline-en.png)
 
 </div>
 
-[![Gallery preview in Chinese](dist/preview.png)](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en)
+[![Cherrywine Archive featuring Homura Akemi and the character gallery](dist/preview-en.png)](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en)
 
 “Cherrywine” (樱桃酒) is our nickname for INTJ. Pick a portrait and revisit the choices made by Homura Akemi, Kurisu Makise and other anime heroines. Each profile links to the fan discussions behind its personality reading.
 

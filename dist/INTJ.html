@@ -400,12 +400,18 @@ h1 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #06050ffa 0, #0a0811b8 15%, #07051033 36%, transparent 52%);
+  background: linear-gradient(0deg, #06050f 3%, #0a0811b8 15%, #07051033 36%, transparent 52%);
   border-radius: inherit;
   border: 1px solid #ffffff1c;
 }
 .portrait img, .profile-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.portrait img { position: absolute; inset: 0; transition: transform .45s; }
+.portrait img {
+  position: absolute;
+  inset: 0;
+  /* 悬停放大后也让图片止于深色渐变内，避免分数缩放时底边漏色。 */
+  clip-path: inset(0 0 2.5%);
+  transition: transform .45s;
+}
 .card:hover img { transform: scale(1.035); }
 .portrait:hover::after { border-color: #cbaaff99; }
 .card .round, .profile-art .round, .dismiss {
@@ -1592,6 +1598,13 @@ Public License instead of this License.  But first, please read
     <button class="round dismiss" aria-label="关闭日志"><svg class="icon"><use href="#close"/></svg></button>
     <h2 id="journal-title">馆藏日志</h2>
     <!-- updates:start -->
+    <article>
+      <time datetime="2026-12-24">2026.12.24</time>
+      <h3>修复角色卡片底部细线</h3>
+      <ul>
+        <li>调整了肖像裁切和底部渐变，解决了部分缩放比例下卡片底边露出一条亮线的问题。鼠标悬停放大肖像时，底边也能保持平整。</li>
+      </ul>
+    </article>
     <article>
       <time datetime="2026-12-24">2026.12.24</time>
       <h3>馆藏日志上线</h3>

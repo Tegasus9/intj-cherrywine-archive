@@ -453,9 +453,25 @@ function step(delta) {
 $("#genres").innerHTML = filters.map(g => `<button data-genre="${g}">${g}</button>`).join("");
 $("#feature-open").onclick = () => showProfile(featured[slide], featured);
 $("#about-open").onclick = () => about.showModal();
+const journalLists = [$("#visitor-log"), $("#developer-log")];
+const journalSwitch = $("#journal-switch");
+function showJournal(developer) {
+  journalLists[0].hidden = developer;
+  journalLists[1].hidden = !developer;
+  $("#journal-title span").textContent = developer ? "开发者日志" : "馆藏日志";
+  journalSwitch.textContent = developer ? "← 返回馆藏日志" : "开发者日志 →";
+}
+journalSwitch.onclick = () => {
+  showJournal(journalLists[1].hidden);
+  $("#journal-title").focus({preventScroll: true});
+};
 $("#journal-open").onclick = () => {
+  showJournal(false);
   journal.showModal();
-  journal.scrollTop = 0;
+  for (const list of journalLists) {
+    list.querySelectorAll("details").forEach((day, i) => day.open = i === 0);
+    list.scrollTop = 0;
+  }
 };
 $("#back-top").onclick = () => window.scrollTo(0, 0);
 $("#clear-query").onclick = () => {

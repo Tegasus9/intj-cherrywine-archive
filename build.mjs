@@ -14,20 +14,38 @@ for (const [i, entry] of updates.entries()) {
       new Date(date).toISOString().slice(0, 10) !== date ||
       !/^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(time) ||
       (i && date + time > updates[i-1].date + updates[i-1].time) ||
+      ![undefined, "visitor", "developer"].includes(entry.audience) ||
       !validText(title) || !Array.isArray(items) || !items.length || !items.every(validText)) {
     throw Error(`请检查第 ${i+1} 条馆藏日志的日期、时间、倒序排列及内容`);
   }
 }
 const escape = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-const markdown = ({date, time, title, items}) =>
-  `${date} ${time} (UTC+8) · ${escape(title)}\n\n${items.map(item => "- " + escape(item)).join("\n")}`;
-const sections = updates.map(({date, time, title, items}) => `    <article>
-      <time datetime="${date}T${time}+08:00">${date.replaceAll("-", ".")} <b>${time}</b></time>
-      <h3>${escape(title)}</h3>
-      <ul>
-${items.map(item => `        <li>${escape(item)}</li>`).join("\n")}
-      </ul>
-    </article>`).join("\n");
+const visitor = updates.filter(entry => entry.audience !== "developer");
+const developer = updates.filter(entry => entry.audience === "developer");
+function byDay(entries) {
+  const days = new Map();
+  for (const entry of entries) {
+    if (!days.has(entry.date)) days.set(entry.date, []);
+    days.get(entry.date).push(entry);
+  }
+  return [...days];
+}
+const article = ({date, time, title, items}) => `        <article>
+          <h3>${escape(title)}<time datetime="${date}T${time}+08:00">${time}</time></h3>
+          <ul>
+${items.map(item => `            <li>${escape(item)}</li>`).join("\n")}
+          </ul>
+        </article>`;
+function logPanel(name, entries) {
+  const days = byDay(entries).map(([date, records], i) => `      <details${i === 0 ? " open" : ""}>
+        <summary><time datetime="${date}">${date.replaceAll("-", ".")}</time><span>${records.length} 条更新</span></summary>
+${records.map(article).join("\n")}
+      </details>`);
+  return `    <div id="${name}-log" class="journal-list"${name === "developer" ? " hidden" : ""}>
+${days.join("\n") || "      <p>暂无更新</p>"}
+    </div>`;
+}
+const sections = logPanel("visitor", visitor) + "\n" + logPanel("developer", developer);
 function insertUpdates(file, content) {
   const source = read(file);
   const region = /<!-- updates:start -->[\s\S]*?<!-- updates:end -->/;
@@ -43,8 +61,13 @@ const template = insertUpdates("index.html", sections).replace(assetRef, '$1="$2
 if (!template.includes("<!-- site-build -->")) throw Error("首页缺少版本标记");
 const page = template.replace(assetRef, (_, attr, file) =>
   `${attr}="${file}?v=${digest(readFileSync(file))}"`);
-const readme = insertUpdates("README.md", "\n### " + markdown(updates[0]) + "\n");
-const history = updates.map(entry => "## " + markdown(entry)).join("\n\n");
+const markdown = ({time, title, items}) =>
+  `${time} · ${escape(title)}\n\n${items.map(item => "- " + escape(item)).join("\n")}`;
+const latest = visitor[0];
+const readme = insertUpdates("README.md", latest ? `\n### ${latest.date} ${markdown(latest)}\n` : "暂无更新");
+const archive = entries => byDay(entries).map(([day, records]) =>
+  `## ${day}（北京时间）\n\n${records.map(r => "### " + markdown(r)).join("\n\n")}`).join("\n\n");
+const history = archive(visitor) + `\n\n<details>\n<summary>开发者日志</summary>\n\n${archive(developer)}\n\n</details>`;
 const asData = (file, type) => `data:${type};base64,${readFileSync("assets/" + file).toString("base64")}`;
 const art = {};
 const images = {};

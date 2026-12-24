@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "灰原哀登上首页特展": ["Ai Haibara joins the featured lineup","ホームの特集に灰原哀が登場"],
+  "切到第三张，走进灰原哀的实验室。四宫辉夜的档案仍可在角色图鉴中打开。": ["Step into Ai’s lab on the third slide. Kaguya Shinomiya’s profile is still in the gallery.","3枚目のスライドで灰原哀の研究室へ。四宮かぐやのプロフィールは引き続きキャラクター図鑑から開けます。"],
   "取色来源 · 可能剧透": ["Color source · Spoilers possible","色の出典・ネタバレ注意"],
   "主题色": ["Theme color","テーマカラー"],
   "每位角色都有自己的主题色": ["Each character has a signature color","キャラクターごとにテーマカラーを設定しました"],
@@ -57,8 +59,8 @@ const translations = {
   "有人来求助，雪乃首先想的是，怎样让对方下次能自己处理。她希望每个人都能独立，轮到自己时，却常常把开口求助也当成了失败。": ["She wants each visitor to handle the next problem on their own. Her faith in independence makes it hard for her to see asking for help as anything but failure.","次は本人が解決できるようにと考える雪乃。自立を重んじるあまり、自分が助けを求めることまで失敗と感じてしまう。"],
   "TV 第三季「完」· 第 12 话": ["Climax · Episode 12","完・第12話"],
   "雪乃与八幡合力办完联合舞会。收拾会场时，她终于当面说出了喜欢。新学期，结衣带着一份关于自己、喜欢的人和挚友的委托走进侍奉部，三个人又坐回了那间教室。": ["After the joint prom Yukino tells Hachiman she loves him. In the new term Yui brings a request about herself, the boy she likes and her best friend. The three sit together in the clubroom again.","合同プロムの片付け中、雪乃は八幡に好きだと伝える。新学期、結衣が自分と好きな人と親友についての依頼を持ち込み、三人は再び部室に集う。"],
-  "电影票摆在桌上，计划已经推演了无数遍。": ["The movie tickets are ready. Every move is planned.","映画のチケットは用意した。作戦も何度も練った。"],
-  "现在，只等白银会长先开口约她了。": ["All she needs now is for the president to ask her out.","あとは白銀会長から誘ってくれるのを待つだけ。"],
+  "柯南追着线索往前跑。": ["Conan races after a clue.","手がかりを追って走り出すコナン。"],
+  "灰原哀回过头，看看有没有人跟上来。": ["Ai glances back to see if they’re being followed.","灰原哀は振り返る。誰かにつけられていないか、確かめるために。"],
   "秀知院学园学生会副会长，四宫家的千金。她在弓道、音乐和学业上都游刃有余，却会为怎样和白银御行一起回家，提前布置一整套偶遇计划。": ["Shuchiin’s student council vice president excels at archery, music and schoolwork. Walking home with Miyuki Shirogane, however, calls for an elaborate chance encounter.","秀知院学園の生徒会副会長。弓道も音楽も勉強も得意な四宮家の令嬢だが、白銀御行と帰るためには偶然を装う綿密な作戦が要る。"],
   "辉夜很擅长倒推条件。她先想象白银主动邀请自己的画面，再安排时间、道具和旁观者。推演里最常漏掉的变量，恰好是她自己会害羞。": ["Kaguya works backwards from a vision of Shirogane asking her out. She arranges the timing, props and witnesses. The variable she forgets is her own embarrassment.","白銀に誘われる場面から逆算し、時刻も小道具も立会人もそろえる。計算から抜け落ちがちなのは、自分が照れてしまうことだ。"],
   "TV 第三季 · 文化祭篇": ["Season 3 · School festival","第3期・文化祭編"],

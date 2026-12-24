@@ -1,12 +1,13 @@
 # 展馆插画
 
-七张静态插画由 ImageGen 生成，供「樱桃酒档案馆」同人展览使用。插画为二次创作，人物造型请以原作为准。页面使用 assets 目录内的 WebP 文件。
+八张静态插画由 ImageGen 生成，供「樱桃酒档案馆」同人展览使用。插画为二次创作，人物造型请以原作为准。页面使用 assets 目录内的 WebP 文件。
 
 | 原图 | 网页使用的文件名（按从左到右、从上到下排列） |
 | --- | --- |
 | homura | hero-homura.webp |
 | kurisu | hero-kurisu.webp |
-| kaguya | hero-kaguya.webp |
+| ai | hero-ai.webp |
+| kaguya | hero-kaguya.webp（保留备用） |
 | sheet1 | kurisu.webp, yukino.webp, kaguya.webp, homura.webp |
 | sheet2 | kyoko.webp, ai.webp, victorique.webp |
 | sheet3 | elaina.webp, reina.webp, motoko.webp, suzune.webp |
@@ -30,6 +31,10 @@ Polished theatrical Japanese anime illustration with delicate clean expressive i
 Use case: illustration-story. A single spectacular high-end Japanese anime key visual as an edge-to-edge ultrawide museum website banner, aspect ratio 3:1. Full bleed illustration only. ABSOLUTELY NO text, titles, logos, UI, frames, labels, credit or watermark.
 Subject: Makise Kurisu from Steins;Gate. Her silky flowing long auburn red hair blows to the right, beautiful contemplative violet-blue eyes, slightly furrowed eyebrows with an intelligent skeptical sideways gaze to the left, 3/4 view. Her signature white shirt with red necktie and khaki jacket worn low on her shoulders. Behind her in a dark Akihabara laboratory an enormous vintage Divergence meter with intricate glowing ORANGE NIXIE TUBES in glass and wire, a few bright digits, distant defocused lights of the Tokyo skyline seen through the lab window, dramatic orange golden rays of a setting sun backlighting her hair. Sparkles of dust. Restrained rich burnt orange and amber with midnight inky blue shadows.
 Art direction: A beautiful and refined hand-drawn theatrical Japanese anime illustration with delicate clean expressive ink lines, sharp precise cel shading with subtle painterly gradients and luminous highlights, crisp beautiful facial details, true 2D anime proportions with sophisticated beautiful eyes. No photorealism. Dramatic lighting. Character on the right, center of face x=68% y=43% of entire image, head occupying 50% image height, crown visible. Medium close up portrait showing to the chest. No hands needed. Natural transition into dark environment, keep LEFT 38% very dark near black negative space with only a few specks of light and absolutely no focal elements there for future text.
+
+### ai
+
+参考 ai.webp 制作 3∶1 横幅。灰原哀位于右侧，茶色短发、蓝灰色眼睛，白大褂内搭酒红色高领衫。夜晚的实验室里，玻璃仪器和屏幕透出青色微光，左侧保留暗色空间放置文案。
 
 ### kaguya
 

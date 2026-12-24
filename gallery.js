@@ -113,6 +113,7 @@ function showSlide(index) {
   slide = (index + featured.length) % featured.length;
   const c = featured[slide];
   $("#feature").style.cssText = characterTheme(c);
+  $("#hero-image").dataset.character = c.id;
   $("#hero-image").src = artwork("hero-" + c.id);
   $("#feature-info").innerHTML = `
     <h1>${c.name}</h1>

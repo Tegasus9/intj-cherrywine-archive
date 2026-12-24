@@ -60,7 +60,6 @@ const characters = [
       ["Netflix", "https://www.netflix.com/title/81061754"]
     ],
     aliases: "四宮輝夜 辉夜姬 天才们的恋爱头脑战 Kaguya-sama Love Is War sigonghuiye",
-    feature: ["电影票摆在桌上，计划已经推演了无数遍。", "现在，只等白银会长先开口约她了。"],
     bio: "秀知院学园学生会副会长，四宫家的千金。她在弓道、音乐和学业上都游刃有余，却会为怎样和白银御行一起回家，提前布置一整套偶遇计划。",
     reading: "辉夜很擅长倒推条件。她先想象白银主动邀请自己的画面，再安排时间、道具和旁观者。推演里最常漏掉的变量，恰好是她自己会害羞。",
     typeUrl: "https://www.personality-database.com/zh-CN/profile/24666/kaguya-shinomiya-kaguyasama-wa-kokurasetai-tensaitachi-no-renai-zunousen-mbti-personality-type",
@@ -94,6 +93,7 @@ const characters = [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss33378"],
       ["Netflix", "https://www.netflix.com/title/80090370"]
     ],
+    feature: ["柯南追着线索往前跑。", "灰原哀回过头，看看有没有人跟上来。"],
     aliases: "小哀 宫野志保 雪莉 Sherry Shiho Miyano Conan Detective Conan huiyuanai",
     bio: "寄住在阿笠博士家的转学生，放学后常和少年侦探团一起行动。她有着远超同龄人的化学知识，偶尔一句冷幽默，就能让正要大显身手的柯南哑口无言。",
     reading: "每当柯南准备追上去，灰原往往先想到追踪会留下什么痕迹、会把谁卷进来。她对危险有近乎本能的敏感，却愿意一遍遍为同伴重新计算风险。",

@@ -50,9 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-25 00:33:26 · Each character has a signature color
+### 2026-12-25 00:55:23 · Ai Haibara joins the featured lineup
 
-- Each profile shows a color swatch and its hex code. Enter the code in the search box to find that character.
+- Step into Ai’s lab on the third slide. Kaguya Shinomiya’s profile is still in the gallery.
 
 <!-- updates:end -->
 

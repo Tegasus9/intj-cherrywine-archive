@@ -4,7 +4,7 @@
 
 **INTJ Cherry Wine Archive** · 动漫女主图鉴
 
-**11** 位角色　·　精选 **87** 集　·　**14** 条结局记录
+**12** 位角色　·　精选 **97** 集　·　**16** 条结局记录
 
 **[在线参观](https://tegasus9.github.io/intj-cherrywine-archive/)**　·　[获取离线版](dist/INTJ.html)　·　[手机预览](dist/mobile.png)　·　[时间线预览](dist/timeline.png)
 
@@ -34,6 +34,7 @@
 | 高坂丽奈 | 吹响吧！上低音号 | 8 |
 | 草薙素子 | 攻壳机动队 | 7 |
 | 堀北铃音 | 欢迎来到实力至上主义的教室 | 8 |
+| 蝴蝶忍 | 鬼灭之刃 | 10 |
 
 </details>
 
@@ -41,10 +42,10 @@
 
 <!-- updates:start -->
 
-### 2026-12-24 · 从角色档案直达正版观看平台
+### 2026-12-24 · 第 12 位馆藏角色 · 蝴蝶忍
 
-- 11 部作品都加入了两个观看入口。点击片名旁的平台按钮，在新标签页打开对应的动画。
-- 平台的可看地区、季数和会员要求可能不同，站外作品介绍可能包含剧透。
+- 《鬼灭之刃》的虫柱入馆。新增角色肖像、档案、INTJ 解读与正版观看入口。
+- 从那田蜘蛛山到蝶屋，沿着立志篇和柱训练篇的 10 集回看她的故事。TV 与剧场版结局分别收起。
 
 <!-- updates:end -->
 
@@ -85,6 +86,8 @@
 4. 刷新 `index.html`，确认剧情默认隐藏，切换角色后会重置展开状态。运行 `node build.mjs` 重新生成 [dist/INTJ.html](dist/INTJ.html)，断网打开检查插画和时间线。
 
 ## 资料与署名
+
+蝴蝶忍的身份和配音参考[《鬼灭之刃》动画官网](https://kimetsu.com/anime/mugenjyohen_movie/character/)。站外资料可能含剧透。
 
 本馆收录动画女主角和群像作品中的主要女性角色。各档案的「站外讨论」链接到人格解读，展开剧情后可从「分集资料」和「剧情资料」查看分集梗概、作品资料或剧评。相似站点有 [Personality Database 的 INTJ 动漫角色目录](https://www.personality-database.com/type/15/intj-anime-characters) 和 [AniBase 中文人物档案](https://anibase.net/zh-hans/character/mw0Yn/%E7%89%A7%E6%BF%91%E7%BA%A2%E8%8E%89%E6%A0%96)。
 

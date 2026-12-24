@@ -170,5 +170,21 @@ const characters = [
     endings: [
       ["TV 第三季 · 一年级篇", "哥哥堀北学毕业时，铃音剪短了为迎合他而留的长发，赶到校门口送行。两人终于好好道别。她依然想带班级升上 A 班，接下来却要自己决定该成为什么样的人。", "https://en.wikipedia.org/wiki/Classroom_of_the_Elite_season_3"]
     ]
+  },
+  {
+    id: "shinobu", name: "蝴蝶忍", roman: "Kocho Shinobu", jp: "胡蝶しのぶ",
+    work: "鬼灭之刃", year: 2019, voice: "早见沙织", genres: ["奇幻"],
+    watch: [
+      ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss26801"],
+      ["Netflix", "https://www.netflix.com/title/81091393"]
+    ],
+    aliases: "胡蝶忍 蟲柱 虫柱 蝶屋 鬼滅之刃 早見沙織 hudieren Shinobu Kocho Kochou Shinobu Demon Slayer Kimetsu no Yaiba",
+    bio: "鬼杀队的虫柱，蝶屋的主人。她披着蝶翼般的羽织，说话总带着笑意。受伤的队士在蝶屋接受治疗，也在这里重新练习呼吸，直到身体跟得上手中的刀。",
+    reading: "忍很早就看清了自己的力量极限。她把药学、刀的形状和突刺的速度放在一起考虑，为自己设计了一套独特的剑术。她也善于观察别人，面对同样想放弃训练的两个人，她知道谁听得进鼓励，谁更吃激将法。",
+    typeUrl: "https://www.personality-database.com/profile/47069/shinobu-kocho-kimetsu-no-yaiba-mbti-personality-type",
+    endings: [
+      ["TV · 柱训练篇", "忍决定把对付杀害姐姐的鬼的方法告诉香奈乎。无惨现身后，忍与其他柱一同赶往产屋敷宅邸。脚下的门突然打开，她和队士们一起坠入无限城。", "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_4"],
+      ["剧场版 · 无限城篇 第一章", "忍在无限城遇到了杀害姐姐香奈惠的上弦之贰童磨。她身受重伤，仍以最后一次突刺把童磨钉上天花板。童磨分解了毒素，杀死并吸收了忍。香奈乎赶到时，战斗还没有结束。", "https://www.gamesradar.com/entertainment/anime-movies/demon-slayer-infinity-castle-ending-explained/"]
+    ]
   }
 ];

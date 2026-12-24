@@ -1,6 +1,6 @@
 # 展馆插画
 
-六张静态插画由 ImageGen 生成，供「樱桃酒档案馆」同人展览使用。插画为二次创作，人物造型请以原作为准。页面使用 assets 目录内的 WebP 文件。
+七张静态插画由 ImageGen 生成，供「樱桃酒档案馆」同人展览使用。插画为二次创作，人物造型请以原作为准。页面使用 assets 目录内的 WebP 文件。
 
 | 原图 | 网页使用的文件名（按从左到右、从上到下排列） |
 | --- | --- |
@@ -10,8 +10,13 @@
 | sheet1 | kurisu.webp, yukino.webp, kaguya.webp, homura.webp |
 | sheet2 | kyoko.webp, ai.webp, victorique.webp |
 | sheet3 | elaina.webp, reina.webp, motoko.webp, suzune.webp |
+| shinobu | shinobu.webp |
 
 ## 生成提示词
+
+### shinobu
+
+Vertical 4:5 full-bleed beautifully polished Japanese anime portrait fan art, single Shinobu Kocho from Demon Slayer. Chest up, face centered upper middle, head very slightly tilted, calm knowing closed-mouth smile, direct gaze with large detailed lavender butterfly compound eyes, distinctive black hair pinned up in bun with violet ends and parted long curling side bangs, accurate turquoise and purple butterfly hairpin visible behind her head. High collar dark Demon Slayer Corps uniform with gold button, white butterfly wing haori with delicate black vein lines, mint and pink edging at shoulders. Dreamy violet hanging wisteria at dusk, indigo bokeh and two small glowing butterflies, cool moonlit rim light, clean fine cel shading and luminous eyes, exquisite theatrical anime key visual. Clear face, hairpin fully framed, quieter darker lower quarter for a gallery caption. No words, typography, border, watermark or UI.
 
 ### homura
 

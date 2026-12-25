@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "新增亮色主题": ["Light mode is here","ライトモードを追加"],
+  "点击右上角的月亮或太阳，在亮色和深色之间切换。浏览器会记住你的选择。": ["Use the moon or sun in the top right to switch between light and dark modes. Your browser remembers your choice.","右上の月や太陽のアイコンでライトモードとダークモードを切り替えられます。設定はブラウザに保存されます。"],
   "角色图鉴换上圆框肖像": ["New circular portraits in the gallery","人物図鑑の肖像を丸枠に変更"],
   "12 位角色的头像和 3 张特展横幅已更新。「关于本馆」新增原画出处和 AI 重绘说明。": ["All 12 portraits and 3 featured banners have been updated. About now lists artwork sources and identifies AI redraws.","12人の肖像と特集バナー3枚を更新しました。サイト案内に原画の出典とAIで描き直した肖像を掲載しました。"],
   "原画出处": ["Artwork sources","原画の出典"],

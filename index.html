@@ -1,10 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <script id="site-build" type="application/json">{"version":"e510bb0f2cdd","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"5cb8c64e34c0","hero-homura":"b350bfaff037","hero-kurisu":"da74733a540f","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
+  <script id="site-build" type="application/json">{"version":"4a778498d0d1","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"5cb8c64e34c0","hero-homura":"b350bfaff037","hero-kurisu":"da74733a540f","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0b13">
+  <script>
+    // 在加载样式前恢复配色，避免刷新时闪烁。
+    try {
+      if (localStorage.getItem("archive.theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
   <title>樱桃酒档案馆 · INTJ 女主博览馆</title>
   <meta name="description" content="在樱桃酒档案馆翻阅晓美焰、牧濑红莉栖等动漫女主角的角色档案、剧集时间线与分版本结局。支持按进度展开，INTJ 为观众解读。">
   <meta property="og:type" content="website">
@@ -17,12 +23,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/hero-homura.webp?v=b350bfaff037">
-  <link rel="stylesheet" href="gallery.css?v=23121a35834a">
+  <link rel="stylesheet" href="gallery.css?v=c528397e6b5c">
   <script defer src="characters.js?v=7917ef10638a"></script>
   <script defer src="episodes.js?v=62d70f609ea0"></script>
-  <script defer src="translations.js?v=84391908a1aa"></script>
+  <script defer src="translations.js?v=46ca5c3b77fe"></script>
   <script defer src="locale.js?v=81ebeab195b6"></script>
-  <script defer src="gallery.js?v=18aefd3b1fc5"></script>
+  <script defer src="gallery.js?v=871f79061974"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -59,6 +65,10 @@
         <kbd>/</kbd>
         <button aria-label="清空搜索" id="clear-query" hidden><svg class="icon"><use href="#close"/></svg></button>
       </div>
+      <button id="theme-toggle" type="button" aria-label="切换主题">
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9.5 9.5 0 0 1-11-11A9.5 9.5 0 1 0 21 14Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
       <details id="language">
         <summary aria-label="语言 / Language / 言語">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -155,7 +165,13 @@
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
-        <summary><time datetime="2026-12-26">2026.12.26</time><span>1 条更新</span></summary>
+        <summary><time datetime="2026-12-26">2026.12.26</time><span>2 条更新</span></summary>
+        <article>
+          <h3>新增亮色主题<time datetime="2026-12-26T00:21:00+08:00">00:21:00</time></h3>
+          <ul>
+            <li>点击右上角的月亮或太阳，在亮色和深色之间切换。浏览器会记住你的选择。</li>
+          </ul>
+        </article>
         <article>
           <h3>角色图鉴换上圆框肖像<time datetime="2026-12-26T00:09:23+08:00">00:09:23</time></h3>
           <ul>

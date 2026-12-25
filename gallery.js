@@ -1,6 +1,24 @@
 "use strict";
 
 const $ = selector => document.querySelector(selector);
+const themeToggle = $("#theme-toggle");
+function syncTheme() {
+  const light = document.documentElement.dataset.theme === "light";
+  const label = light
+    ? choose("切换到深色主题", "Switch to dark mode", "ダークモードに切り替える")
+    : choose("切换到亮色主题", "Switch to light mode", "ライトモードに切り替える");
+  themeToggle.title = label;
+  themeToggle.setAttribute("aria-label", label);
+  $('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+}
+themeToggle.onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+  remember("theme", root.dataset.theme);
+  syncTheme();
+};
+syncTheme();
+
 const build = JSON.parse($("#site-build")?.textContent || "{}");
 function artwork(id) {
   if (window.inlineArt?.[id]) return window.inlineArt[id];
@@ -108,7 +126,11 @@ function characterTheme({ themeColor }) {
   for (let step = 1; luminance(text) < .39; step++) {
     text = rgb.map(n => Math.round(n + (255 - n) * step / 100));
   }
-  return `--theme:${themeColor};--accent:rgb(${text.join(",")});--theme-ink:${ink}`;
+  let deep = rgb;
+  for (let step = 1; luminance(deep) > .105; step++) {
+    deep = rgb.map(n => Math.round(n * (1 - step / 100)));
+  }
+  return `--deep:rgb(${deep.join(",")});--theme:${themeColor};--bright:rgb(${text.join(",")});--theme-ink:${ink}`;
 }
 
 // 保留已加载的图片节点，切换时不再给正在显示的图片更换 src。

@@ -50,9 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-26 00:09:23 · New circular portraits in the gallery
+### 2026-12-26 00:21:00 · Light mode is here
 
-- All 12 portraits and 3 featured banners have been updated. About now lists artwork sources and identifies AI redraws.
+- Use the moon or sun in the top right to switch between light and dark modes. Your browser remembers your choice.
 
 <!-- updates:end -->
 

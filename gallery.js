@@ -244,15 +244,21 @@ function playLink(id, label, isEpisode = false, platform, title = "") {
 }
 
 function tvStatus(guide) {
+  if (guide.extras?.some(row => row[4] === "连载中")) return tr("新一季连载中");
   if (guide.extras?.some(row => row[4] === "已开播")) return tr("新一季已开播");
   return tr(guide.order.some(row => row[4] === "连载中") ? "TV 正篇连载中" : "收录的 TV 季均已完结");
 }
 
 function formatSummary(guide) {
-  return `<span class="format-summary"><span>${tvStatus(guide)}</span>${(guide.count === "TV 长篇连载" ? guide.formats : [guide.count, ...guide.formats]).map(label => `<span>${tr(label)}</span>`).join("")}</span>`;
+  const labels = guide.count === "TV 长篇连载" ? guide.formats : [guide.count, ...guide.formats];
+  const summary = labels.map(label => label === "编号剧场版"
+    ? choose(`编号剧场版 ${guide.films.length} 部`, `${guide.films.length} numbered films`, `劇場版${guide.films.length}作`)
+    : tr(label));
+  return `<span class="format-summary"><span>${tvStatus(guide)}</span>${summary.map(label => `<span>${label}</span>`).join("")}</span>`;
 }
 
 function trailerSchedule(label, date) {
+  if (label === "已取消") return tr(label);
   if (!date) return `${tr(label)} · ${tr("待定档")}`;
   const season = date.match(/^(\d{4})-(春|夏|秋|冬)$/);
   if (season) {
@@ -293,7 +299,7 @@ function showGuide(body, c) {
   const rows = entries => `<ol class="guide-list">${entries.map(([title, info, year, duration, status, id, platform], i) => `
       <li><span class="sequence">${pad(i + 1)}</span>
         <div>
-          <div class="guide-title"><strong>${tr(title)}</strong><span>${year ? year + choose(" 年", "", "年") : tr("待定档")}</span><span class="release-status">${tr(status)}</span></div>
+          <div class="guide-title"><strong>${tr(title)}</strong><span>${year ? year + choose(" 年", "", "年") : status === "已取消" ? "" : tr("待定档")}</span><span class="release-status">${tr(status)}</span></div>
           <small>${region === "global" && title === "灰原哀初登场" ? choose("选看 · 原版 129", "Optional · Ep. 129", "任意・第129話") : tr(info)}${duration ? `<span class="runtime">${typeof duration === "number" ? choose("约 ", "~", "約") + duration + choose(" 分钟", " min", "分") : tr(duration)}</span>` : ""}</small>
         </div>
         ${playLink(id, c.work + " · " + tr(title), false, platform, title)}

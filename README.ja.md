@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
-**INTJヒロイン展** · 12人・視聴ガイド134項目・厳選98話・16の結末
+**INTJヒロイン展** · 12人・視聴ガイド135項目・厳選98話・16の結末
 
 **[展示を見る](https://tegasus9.github.io/intj-cherrywine-archive/?lang=ja)** · [オフライン版](dist/INTJ.html) · [スマホ表示](dist/mobile-ja.png) · [各話年表](dist/timeline-ja.png)
 
@@ -50,9 +50,9 @@
 
 <!-- updates:start -->
 
-### 2026-12-25 19:10:03 · 新作3本の予告を追跡
+### 2026-12-25 19:20:27 · 視聴ガイドに新作を追加
 
-- 『かぐや様は告らせたい』完結編、劇場版『魔女の旅々』、『ようこそ実力至上主義の教室へ』第5期前半の予告と日程を公式発表に合わせて更新します。
+- 名探偵コナン · ふたりの名探偵
 
 <!-- updates:end -->
 

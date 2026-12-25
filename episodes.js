@@ -21,14 +21,33 @@ const releaseData = {
     "date": "2027",
     "status": "已定档",
     "source": "https://you-zitsu.com/news.html#news-261122-2"
+  },
+  "ai:剧场版:2027": {
+    "owner": "ai",
+    "format": "剧场版",
+    "names": [
+      "两位名侦探",
+      "Two Detectives",
+      "ふたりの名探偵"
+    ],
+    "video": "bP2Y0Be6WS8",
+    "date": "2027-04-16",
+    "status": "已定档",
+    "source": "https://www.conan-movie.jp/2027/news/261204.html",
+    "added": "2026-12-04",
+    "changed": "2026-12-04",
+    "movie": 30,
+    "videoDate": "2026-12-04",
+    "title": "名侦探柯南 · 两位名侦探"
   }
 };
 
 function releaseTrailer(key, title, format) {
   const {video, date, status} = releaseData[key];
-  const label = status === "已延期" ? status : format === "TV"
-    ? (status === "已开播" ? "日本首播" : "日本预计播出")
-    : (date && status !== "已上映" ? "日本预计上映" : "日本上映");
+  const label = ["已延期","已取消"].includes(status) ? status : format === "OVA"
+    ? (status === "已发行" ? "日本发行" : "日本预计发行")
+    : format === "剧场版" ? (date && status !== "已上映" ? "日本预计上映" : "日本上映")
+    : (["已开播","连载中","已播出"].includes(status) ? "日本首播" : "日本预计播出");
   return [title, format, video, label, date];
 }
 
@@ -104,7 +123,7 @@ const guides = {
   },
   ai: {
     trailers: [["名侦探柯南 · 下集预告", "TV", "https://www.ytv.co.jp/conan/trailer/", "预计播出", "2026-12-26T18:00:00+09:00"], ["名侦探柯南 · 高速公路的堕天使", "剧场版", "CsxkouRl7Yo", "日本上映", "2026-04-10"]],
-    formats: ["编号剧场版 29 部", "少年 Sunday OVA 12 集", "特别篇与外传"],
+    formats: ["编号剧场版", "少年 Sunday OVA 12 集", "特别篇与外传"],
     films: [
       ["计时引爆摩天楼", "M01", 1997, 95, "已上映", 33542],
       ["第14个目标", "M02", 1998, 100, "已上映", 33543],
@@ -245,6 +264,18 @@ const guides = {
     ]
   }
 };
+
+// 自动发现的条目只扩充片单，不改变人工编排的观看路线。
+for (const [key, row] of Object.entries(releaseData)) {
+  if (!row.owner) continue;
+  const guide = guides[row.owner];
+  const list = row.movie ? guide.films : (guide.extras ??= []);
+  list.push(releaseEntry(key, row.title, row.movie ? "M" + row.movie : row.format));
+  if (row.video && row.status !== "已取消") {
+    guide.trailers.unshift(releaseTrailer(key, row.title, row.format));
+  }
+}
+if (typeof module !== "undefined") module.exports = guides;
 
 // playback 按季内集数映射到哔哩哔哩 ep 数字编号或 Crunchyroll 视频编号。
 // 依 TV 播出顺序选集。条目为 [季内集数, 事件标签, 标题, 内容, 可选的分集来源]。

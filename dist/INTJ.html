@@ -1861,7 +1861,13 @@ Public License instead of this License.  But first, please read
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
-        <summary><time datetime="2026-12-25">2026.12.25</time><span>5 条更新</span></summary>
+        <summary><time datetime="2026-12-25">2026.12.25</time><span>6 条更新</span></summary>
+        <article>
+          <h3>新作加入片单<time datetime="2026-12-25T19:20:27+08:00">19:20:27</time></h3>
+          <ul>
+            <li>名侦探柯南 · 两位名侦探</li>
+          </ul>
+        </article>
         <article>
           <h3>三部新作加入预告追踪<time datetime="2026-12-25T19:10:03+08:00">19:10:03</time></h3>
           <ul>
@@ -2271,14 +2277,33 @@ const releaseData = {
     "date": "2027",
     "status": "已定档",
     "source": "https://you-zitsu.com/news.html#news-261122-2"
+  },
+  "ai:剧场版:2027": {
+    "owner": "ai",
+    "format": "剧场版",
+    "names": [
+      "两位名侦探",
+      "Two Detectives",
+      "ふたりの名探偵"
+    ],
+    "video": "bP2Y0Be6WS8",
+    "date": "2027-04-16",
+    "status": "已定档",
+    "source": "https://www.conan-movie.jp/2027/news/261204.html",
+    "added": "2026-12-04",
+    "changed": "2026-12-04",
+    "movie": 30,
+    "videoDate": "2026-12-04",
+    "title": "名侦探柯南 · 两位名侦探"
   }
 };
 
 function releaseTrailer(key, title, format) {
   const {video, date, status} = releaseData[key];
-  const label = status === "已延期" ? status : format === "TV"
-    ? (status === "已开播" ? "日本首播" : "日本预计播出")
-    : (date && status !== "已上映" ? "日本预计上映" : "日本上映");
+  const label = ["已延期","已取消"].includes(status) ? status : format === "OVA"
+    ? (status === "已发行" ? "日本发行" : "日本预计发行")
+    : format === "剧场版" ? (date && status !== "已上映" ? "日本预计上映" : "日本上映")
+    : (["已开播","连载中","已播出"].includes(status) ? "日本首播" : "日本预计播出");
   return [title, format, video, label, date];
 }
 
@@ -2354,7 +2379,7 @@ const guides = {
   },
   ai: {
     trailers: [["名侦探柯南 · 下集预告", "TV", "https://www.ytv.co.jp/conan/trailer/", "预计播出", "2026-12-26T18:00:00+09:00"], ["名侦探柯南 · 高速公路的堕天使", "剧场版", "CsxkouRl7Yo", "日本上映", "2026-04-10"]],
-    formats: ["编号剧场版 29 部", "少年 Sunday OVA 12 集", "特别篇与外传"],
+    formats: ["编号剧场版", "少年 Sunday OVA 12 集", "特别篇与外传"],
     films: [
       ["计时引爆摩天楼", "M01", 1997, 95, "已上映", 33542],
       ["第14个目标", "M02", 1998, 100, "已上映", 33543],
@@ -2495,6 +2520,18 @@ const guides = {
     ]
   }
 };
+
+// 自动发现的条目只扩充片单，不改变人工编排的观看路线。
+for (const [key, row] of Object.entries(releaseData)) {
+  if (!row.owner) continue;
+  const guide = guides[row.owner];
+  const list = row.movie ? guide.films : (guide.extras ??= []);
+  list.push(releaseEntry(key, row.title, row.movie ? "M" + row.movie : row.format));
+  if (row.video && row.status !== "已取消") {
+    guide.trailers.unshift(releaseTrailer(key, row.title, row.format));
+  }
+}
+if (typeof module !== "undefined") module.exports = guides;
 
 // playback 按季内集数映射到哔哩哔哩 ep 数字编号或 Crunchyroll 视频编号。
 // 依 TV 播出顺序选集。条目为 [季内集数, 事件标签, 标题, 内容, 可选的分集来源]。
@@ -2765,6 +2802,12 @@ const stories = {
 
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "名侦探柯南 · 两位名侦探": ["Case Closed (Detective Conan) · Two Detectives","名探偵コナン · ふたりの名探偵"],
+  "新作加入片单": ["New announcements in the viewing guide","視聴ガイドに新作を追加"],
+  "日本发行": ["Japan release","日本発売"],
+  "日本预计发行": ["Expected in Japan","日本発売予定"],
+  "已取消": ["Cancelled","中止"],
+  "新一季连载中": ["New season airing","新シーズン放送中"],
   "三部新作加入预告追踪": ["Three more titles join the trailer watchlist","新作3本の予告を追跡"],
   "《辉夜大小姐想让我告白》完结篇、《魔女之旅》剧场版和《实教》第五季前半篇的预告与档期将随官方公告更新。": ["Trailers and release dates for the Kaguya-sama finale, the Wandering Witch film and Classroom of the Elite Season 5 Part 1 now follow official announcements.","『かぐや様は告らせたい』完結編、劇場版『魔女の旅々』、『ようこそ実力至上主義の教室へ』第5期前半の予告と日程を公式発表に合わせて更新します。"],
   "日本预计上映": ["Expected in Japan","日本公開予定"],
@@ -3934,15 +3977,21 @@ function playLink(id, label, isEpisode = false, platform, title = "") {
 }
 
 function tvStatus(guide) {
+  if (guide.extras?.some(row => row[4] === "连载中")) return tr("新一季连载中");
   if (guide.extras?.some(row => row[4] === "已开播")) return tr("新一季已开播");
   return tr(guide.order.some(row => row[4] === "连载中") ? "TV 正篇连载中" : "收录的 TV 季均已完结");
 }
 
 function formatSummary(guide) {
-  return `<span class="format-summary"><span>${tvStatus(guide)}</span>${(guide.count === "TV 长篇连载" ? guide.formats : [guide.count, ...guide.formats]).map(label => `<span>${tr(label)}</span>`).join("")}</span>`;
+  const labels = guide.count === "TV 长篇连载" ? guide.formats : [guide.count, ...guide.formats];
+  const summary = labels.map(label => label === "编号剧场版"
+    ? choose(`编号剧场版 ${guide.films.length} 部`, `${guide.films.length} numbered films`, `劇場版${guide.films.length}作`)
+    : tr(label));
+  return `<span class="format-summary"><span>${tvStatus(guide)}</span>${summary.map(label => `<span>${label}</span>`).join("")}</span>`;
 }
 
 function trailerSchedule(label, date) {
+  if (label === "已取消") return tr(label);
   if (!date) return `${tr(label)} · ${tr("待定档")}`;
   const season = date.match(/^(\d{4})-(春|夏|秋|冬)$/);
   if (season) {
@@ -3983,7 +4032,7 @@ function showGuide(body, c) {
   const rows = entries => `<ol class="guide-list">${entries.map(([title, info, year, duration, status, id, platform], i) => `
       <li><span class="sequence">${pad(i + 1)}</span>
         <div>
-          <div class="guide-title"><strong>${tr(title)}</strong><span>${year ? year + choose(" 年", "", "年") : tr("待定档")}</span><span class="release-status">${tr(status)}</span></div>
+          <div class="guide-title"><strong>${tr(title)}</strong><span>${year ? year + choose(" 年", "", "年") : status === "已取消" ? "" : tr("待定档")}</span><span class="release-status">${tr(status)}</span></div>
           <small>${region === "global" && title === "灰原哀初登场" ? choose("选看 · 原版 129", "Optional · Ep. 129", "任意・第129話") : tr(info)}${duration ? `<span class="runtime">${typeof duration === "number" ? choose("约 ", "~", "約") + duration + choose(" 分钟", " min", "分") : tr(duration)}</span>` : ""}</small>
         </div>
         ${playLink(id, c.work + " · " + tr(title), false, platform, title)}

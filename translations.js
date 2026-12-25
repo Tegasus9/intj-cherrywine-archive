@@ -1,5 +1,11 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "名侦探柯南 · 两位名侦探": ["Case Closed (Detective Conan) · Two Detectives","名探偵コナン · ふたりの名探偵"],
+  "新作加入片单": ["New announcements in the viewing guide","視聴ガイドに新作を追加"],
+  "日本发行": ["Japan release","日本発売"],
+  "日本预计发行": ["Expected in Japan","日本発売予定"],
+  "已取消": ["Cancelled","中止"],
+  "新一季连载中": ["New season airing","新シーズン放送中"],
   "三部新作加入预告追踪": ["Three more titles join the trailer watchlist","新作3本の予告を追跡"],
   "《辉夜大小姐想让我告白》完结篇、《魔女之旅》剧场版和《实教》第五季前半篇的预告与档期将随官方公告更新。": ["Trailers and release dates for the Kaguya-sama finale, the Wandering Witch film and Classroom of the Elite Season 5 Part 1 now follow official announcements.","『かぐや様は告らせたい』完結編、劇場版『魔女の旅々』、『ようこそ実力至上主義の教室へ』第5期前半の予告と日程を公式発表に合わせて更新します。"],
   "日本预计上映": ["Expected in Japan","日本公開予定"],

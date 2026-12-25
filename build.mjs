@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
+import guides from "./episodes.js";
 
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const read = path => readFileSync(path, "utf8");
@@ -46,8 +47,10 @@ ${days.join("\n") || "      <p>暂无更新</p>"}
     </div>`;
 }
 const sections = logPanel("visitor", visitor) + "\n" + logPanel("developer", developer);
+const entryCount = Object.values(guides).reduce((sum, guide) =>
+  sum + ["order","extras","films","ovas"].reduce((n,key) => n + (guide[key]?.length ?? 0), 0), 0);
 function insertUpdates(file, content) {
-  const source = read(file);
+  const source = read(file).replace(/\d+(?=\*\* 个片单条目| viewing guide entries|項目・厳選)/, String(entryCount));
   const region = /<!-- updates:start -->[\s\S]*?<!-- updates:end -->/;
   if (!region.test(source)) throw Error(`${file} 缺少日志标记`);
   const indent = file === "index.html" ? "    " : "";

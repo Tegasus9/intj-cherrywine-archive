@@ -6,8 +6,9 @@ const clean = html => html.replace(/<[^>]*>/g, " ").normalize("NFKC").replace(/\
 const signal = /公開日|公開時期|全国公開|ロードショー|放送日|放送時期|放送開始|放送決定|延期|変更|予告|特報|PV|公開中|放送中|年.*(?:放送|公開)/i;
 const unrelated = /イベント|再放送|舞台挨拶|先行上映|上映会|生放送|発売記念|グッズ|コラボ|パチンコ|パチスロ|一挙放送|配信番組/;
 
-async function fetchPage(url) {
-  const res = await fetch(url, {redirect: "error", signal: AbortSignal.timeout(20000)});
+export async function fetchPage(url) {
+  const request = () => fetch(url, {redirect: "error", signal: AbortSignal.timeout(20000)});
+  const res = await request().catch(request);
   if (!res.ok) throw Error("HTTP " + res.status);
   return res.text();
 }
@@ -43,8 +44,9 @@ export async function articles(target, get = fetchPage) {
 }
 
 // 只解析紧贴“上映/开播”的日期，不把新闻发布日期、售票日或 PV 发布日当成档期。
-function dates(text, type) {
-  const end = type === "film" ? "(?:全国)?(?:劇場)?(?:公開|ロードショー)" : "(?:TV)?放送(?:開始|決定|予定)?";
+export function dates(text, type) {
+  const end = type === "film" ? "(?:全国)?(?:劇場)?(?:公開|ロードショー)" :
+    type === "ova" ? "(?:発売|リリース)" : "(?:TV)?放送(?:開始|決定|予定)?";
   const re = new RegExp("(20\\d{2})年(?:([春夏秋冬])|(\\d{1,2})月(?:(\\d{1,2})日(?:\\([月火水木金土日](?:・祝)?\\))?)?)?(?:より|から|に|スタート)?"+end, "g");
   return [...text.replace(/\s/g,"").matchAll(re)].map(([,y,season,m,d]) => {
     if (season) return y + "-" + season;
@@ -81,7 +83,8 @@ export function inspect(target, item) {
     return {review:"请区分预告发布时间和正片档期"};
   }
   if (found.length > 1 || (postponed && found.length)) return {review:"存在多个档期或延期前后日期"};
-  if (postponed) Object.assign(change,{status:"已延期", date:null});
+  if (/(?:制作|製作|放送|公開)(?:の)?中止/.test(title)) Object.assign(change,{status:"已取消", date:null});
+  else if (postponed) Object.assign(change,{status:"已延期", date:null});
   else if (found.length) Object.assign(change,{status:"已定档", date:found[0]});
   else if ((target.type === "film" ? /大?好評公開中|本日公開/ : /好評放送中|本日放送開始/).test(title)) {
     change.status = target.type === "film" ? "已上映" : "已开播";
@@ -129,7 +132,7 @@ export function reconcile(target, previous, items, today) {
   return {state,reviews};
 }
 
-function report(target, reviews) {
+export function report(target, reviews) {
   const title = "核对动画公告 · " + target.name;
   const body = reviews.map(r => "- " + r.reason + " " + r.url).join("\n");
   console.warn(title, body);

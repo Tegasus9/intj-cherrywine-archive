@@ -39,15 +39,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/releases.mjs
-      - name: 仅在时间变化时构建和提交
+      - name: 发现全馆新作和预告
+        if: github.event.schedule != '47 9,12 * * 6'
+        id: discovery
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/discovery.mjs
+      - name: 仅在数据变化时构建和提交
         run: |
-          if git diff --quiet -- episodes.js; then
-            echo "档期无变化"
+          if git diff --quiet -- episodes.js translations.js updates.json; then
+            echo "档期和片单无变化"
             exit 0
           fi
           node --check episodes.js
+          node --check translations.js
           node build.mjs
-          git add episodes.js index.html version.json dist/INTJ.html
+          git add episodes.js translations.js updates.json index.html version.json dist/INTJ.html README.md README.en.md README.ja.md CHANGELOG.md
           git diff --cached --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -65,5 +73,5 @@ jobs:
             gh api --method POST "$api"
           fi
       - name: 报告未成功的来源
-        if: steps.conan.outcome == 'failure' || steps.releases.outcome == 'failure'
+        if: steps.conan.outcome == 'failure' || steps.releases.outcome == 'failure' || steps.discovery.outcome == 'failure'
         run: exit 1

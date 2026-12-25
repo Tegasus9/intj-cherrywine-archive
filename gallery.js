@@ -244,6 +244,7 @@ function playLink(id, label, isEpisode = false, platform, title = "") {
 }
 
 function tvStatus(guide) {
+  if (guide.extras?.some(row => row[4] === "已开播")) return tr("新一季已开播");
   return tr(guide.order.some(row => row[4] === "连载中") ? "TV 正篇连载中" : "收录的 TV 季均已完结");
 }
 
@@ -253,11 +254,17 @@ function formatSummary(guide) {
 
 function trailerSchedule(label, date) {
   if (!date) return `${tr(label)} · ${tr("待定档")}`;
+  const season = date.match(/^(\d{4})-(春|夏|秋|冬)$/);
+  if (season) {
+    const [year, name] = season.slice(1);
+    return `${tr(label)} · ${choose(year + " 年" + name + "季", tr(name + "季") + " " + year, year + "年" + name)}`;
+  }
   const timed = date.includes("T");
   // 电视台的下集预告会轮换，播出后不再沿用旧档期。
   if (timed && Date.now() >= Date.parse(date)) return tr("最新时间见电视台预告页");
   const options = { year: "numeric", timeZone: "Asia/Tokyo" };
-  if (date.length > 4) Object.assign(options, { month: "short", day: "numeric" });
+  if (date.length > 4) options.month = "short";
+  if (date.length > 7) options.day = "numeric";
   if (timed) Object.assign(options, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const formatted = new Date(date).toLocaleString(lang, options);
   return `${tr(label)} · <time datetime="${date}">${formatted}${timed ? " JST" : ""}</time>`;

@@ -2,6 +2,41 @@
 // 数字片长表示单片分钟数，多集作品写明单集时长。未定档的作品保留空值。
 // 推荐路线按首次观看顺序排列。数字为哔哩哔哩季号，字符串为 Crunchyroll 视频号或完整网址。
 // trailers 为 [预告标题, 动画类型（TV、TV 特别篇、剧场版、OVA 等）, YouTube 视频 ID 或电视台预告页网址, 档期类型, 日本公布的日期或年份（未定档为 null，下集预告用带时区的时间）]。
+// 由 scripts/releases.mjs 维护，保留 JSON 格式。日期支持年、季、月和日。
+const releaseData = {
+  "kaguyaFinal": {
+    "video": "Ze01UmWE4XU",
+    "date": null,
+    "status": "制作已公布",
+    "source": "https://www.aniplex.co.jp/lineup/kaguya05/news/detail/?id=69489"
+  },
+  "elainaFilm": {
+    "video": "vhqJ5SSjJZU",
+    "date": null,
+    "status": "制作已公布",
+    "source": "https://majotabi.jp/news.html#news-260104-2"
+  },
+  "elite5": {
+    "video": "HGjA4D5IKPI",
+    "date": "2027",
+    "status": "已定档",
+    "source": "https://you-zitsu.com/news.html#news-261122-2"
+  }
+};
+
+function releaseTrailer(key, title, format) {
+  const {video, date, status} = releaseData[key];
+  const label = status === "已延期" ? status : format === "TV"
+    ? (status === "已开播" ? "日本首播" : "日本预计播出")
+    : (date && status !== "已上映" ? "日本预计上映" : "日本上映");
+  return [title, format, video, label, date];
+}
+
+function releaseEntry(key, title, info) {
+  const {date, status, source} = releaseData[key];
+  return [title, info, date ? Number(date.slice(0, 4)) : null, null, status, source, "公告"];
+}
+
 const guides = {
   homura: {
     trailers: [["魔法少女小圆 · 魔女之夜的回天", "剧场版", "HD6vwmNvcXo", "日本上映", "2026-08-28"]],
@@ -45,9 +80,9 @@ const guides = {
     ]
   },
   kaguya: {
-    trailers: [["辉夜大小姐想让我告白 · 完结篇", "剧场版", "Ze01UmWE4XU", "日本上映", null], ["辉夜大小姐想让我告白 · 通往大人的阶梯", "TV 特别篇", "LyHTqu5Yg7I", "日本首播", "2025-12-31"]],
+    trailers: [releaseTrailer("kaguyaFinal", "辉夜大小姐想让我告白 · 完结篇", "剧场版"), ["辉夜大小姐想让我告白 · 通往大人的阶梯", "TV 特别篇", "LyHTqu5Yg7I", "日本首播", "2025-12-31"]],
     count: "TV 3 季", formats: ["OVA 1 集", "剧场版 1 部", "TV 特别篇"], note: "第三季最终回在部分平台合并播出。《永不结束的初吻》的剧场版和电视分集版内容重叠，选一个版本观看即可。",
-    extras: [["辉夜大小姐想让我告白 · 完结篇", "剧场版 · 未计入已播季数", null, null, "制作已公布", "https://kaguya.love/news/?id=69489", "公告"]],
+    extras: [releaseEntry("kaguyaFinal", "辉夜大小姐想让我告白 · 完结篇", "剧场版")],
     order: [
       ["第一季", "12 集", 2019, "每集约 24 分钟", "已完结", 26274], ["第二季", "12 集", 2020, "每集约 24 分钟", "已完结", 32982],
       ["第二季 OVA", "选看 · 漫画第 22 卷附赠，一集含三个短篇", 2021, 24, "已发行", "https://kaguya.love/news/?id=56301", "发行页"],
@@ -134,9 +169,9 @@ const guides = {
     order: [["GOSICK", "全 24 集", 2011, "每集约 24 分钟", "已完结", 856]]
   },
   elaina: {
-    trailers: [["魔女之旅", "剧场版", "vhqJ5SSjJZU", "日本上映", null]],
-    count: "TV 1 季", formats: ["剧场版已公布"], note: "第一集交代旅程的起点。初看建议按播出顺序，重看可从时间线挑选单集。",
-    extras: [["魔女之旅 · 新作剧场版", "暂无正片链接", null, null, "制作已公布", "https://kadokawa-animation.jp/pickup/506", "公告"]],
+    trailers: [releaseTrailer("elainaFilm", "魔女之旅", "剧场版")],
+    count: "TV 1 季", formats: ["剧场版"], note: "第一集交代旅程的起点。初看建议按播出顺序，重看可从时间线挑选单集。",
+    extras: [releaseEntry("elainaFilm", "魔女之旅 · 新作剧场版", "剧场版")],
     order: [["魔女之旅", "全 12 集", 2020, "每集约 24 分钟", "已完结", 34412]]
   },
   reina: {
@@ -180,8 +215,9 @@ const guides = {
     ]
   },
   suzune: {
-    trailers: [["欢迎来到实力至上主义的教室 第五季 · 二年级第二学期（前半篇）", "TV", "HGjA4D5IKPI", "日本预计播出", "2027"], ["欢迎来到实力至上主义的教室 第四季 · 二年级第一学期", "TV", "QtIvKG8q5iM", "日本首播", "2026-04-01"]],
-    count: "TV 4 季", formats: ["一年级篇", "二年级篇"], note: "前三季讲述一年级的故事，第四季进入二年级。各季从第 1 集重新编号。",
+    trailers: [releaseTrailer("elite5", "欢迎来到实力至上主义的教室 第五季 · 二年级第二学期（前半篇）", "TV"), ["欢迎来到实力至上主义的教室 第四季 · 二年级第一学期", "TV", "QtIvKG8q5iM", "日本首播", "2026-04-01"]],
+    extras: [releaseEntry("elite5", "第五季 · 前半篇", "二年级 · 第二学期")],
+    count: releaseData.elite5.status === "已开播" ? "TV 5 季" : "TV 4 季", formats: ["一年级篇", "二年级篇"], note: "前三季讲述一年级的故事，第四季进入二年级。各季从第 1 集重新编号。",
     order: [
       ["第一季", "一年级 · 12 集", 2017, "每集约 24 分钟", "已完结", 6339], ["第二季", "一年级 · 13 集", 2022, "每集约 24 分钟", "已完结", "G14U40J5P"],
       ["第三季", "一年级 · 13 集", 2024, "每集约 24 分钟", "已完结", "GWDU8J7W0"], ["第四季", "二年级 · 第一学期 · 16 集", 2026, "每集约 24 分钟", "已完结", "GE00374293JAJP"]

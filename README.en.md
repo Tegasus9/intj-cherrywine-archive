@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
-**INTJ Anime Heroines** · 12 characters · 98 selected episodes · 16 endings
+**INTJ Anime Heroines** · 12 characters · 134 viewing guide entries · 98 selected episodes · 16 endings
 
 **[Visit the gallery](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en)** · [Offline edition](dist/INTJ.html) · [Mobile](dist/mobile-en.png) · [Timeline](dist/timeline-en.png)
 
@@ -50,10 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-25 18:42:34 · Release status and anime trailers
+### 2026-12-25 19:10:03 · Three more titles join the trailer watchlist
 
-- Check the status of each season, movie and special in Watch Order. All 12 profiles now link to trailers from both Watch Order and the episode timeline.
-- Each trailer lists the anime format and Japanese premiere or release date, including announced schedules for upcoming titles.
+- Trailers and release dates for the Kaguya-sama finale, the Wandering Witch film and Classroom of the Elite Season 5 Part 1 now follow official announcements.
 
 <!-- updates:end -->
 

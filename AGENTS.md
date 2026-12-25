@@ -42,6 +42,8 @@
 - 时间线沿用标明版本的原版集号。柯南按日本编号，国内拆集用 `platformNumbers` 标注并链接第一段。辉夜第三季按 13 集版，素子的 S.A.C. 时间线与 1995 年电影分开。切换观看地区保留展开状态和进度，切换角色或档案栏目则重置。
 - 柯南下集预告由 `.github/workflows/conan.yml` 定期读取读卖电视台，只有档期变化才提交。调整 `guides.ai.trailers` 的字段、网址或时间格式时同步修改 `scripts/conan.mjs`，运行 `node --test scripts/conan.test.mjs`。日期使用日本时间，不按周推算。
 
+- 新作档期与预告使用 [监测配置](scripts/targets.mjs) 和 `episodes.js` 的 `releaseData`。接入作品、处理核对 Issue、更新来源时参照 [维护说明](scripts/README.md)。工作流同时运行柯南和新作检查，提交前执行 `node --test scripts/*.test.mjs`。
+
 ## 多语言和平台
 
 - 右上角地球菜单切换 `lang=zh|en|ja`。角色档案内独立选择 `region=cn|global`。优先使用 URL 参数，再用浏览器保存的偏好。首次中文默认中国大陆，英文和日文默认海外。测试交叉组合，如 `?lang=zh&region=global` 和 `?lang=ja&region=cn`。

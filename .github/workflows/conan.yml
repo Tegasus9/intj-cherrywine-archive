@@ -1,4 +1,4 @@
-name: 更新柯南下集预告时间
+name: 更新动画档期与预告
 on:
   schedule:
     # UTC，换算为日本时间每天 07:17，周六播出后 18:47、21:47 加查。
@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   pages: write
+  issues: write
 
 concurrency: conan-trailer
 
@@ -25,10 +26,19 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: 检查解析器并读取读卖电视台预告
-        run: |
-          node --test scripts/conan.test.mjs
-          node scripts/conan.mjs
+      - name: 测试公告和预告解析器
+        run: node --test scripts/*.test.mjs
+      - name: 读取读卖电视台预告
+        id: conan
+        continue-on-error: true
+        run: node scripts/conan.mjs
+      - name: 检查新作档期、延期和新版预告
+        if: github.event.schedule != '47 9,12 * * 6'
+        id: releases
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/releases.mjs
       - name: 仅在时间变化时构建和提交
         run: |
           if git diff --quiet -- episodes.js; then
@@ -41,16 +51,19 @@ jobs:
           git diff --cached --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "同步读卖电视台公布的柯南下集播出时间"
+          git commit -m "同步官方动画档期与预告"
           git push origin HEAD:master
       - name: 检查并触发 Pages 发布
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           # GITHUB_TOKEN 推送不会触发分支式 Pages 发布。上次发布失败时也可重试。
-          if [[ "$(git log -1 --format=%s)" != "同步读卖电视台公布的柯南下集播出时间" ]]; then exit 0; fi
+          if [[ "$(git log -1 --format=%s)" != "同步官方动画档期与预告" ]]; then exit 0; fi
           api="repos/$GITHUB_REPOSITORY/pages/builds"
           read -r commit status <<< "$(gh api "$api/latest" --jq '[.commit,.status] | @tsv')"
           if [[ "$commit" != "$(git rev-parse HEAD)" || "$status" == "errored" ]]; then
             gh api --method POST "$api"
           fi
+      - name: 报告未成功的来源
+        if: steps.conan.outcome == 'failure' || steps.releases.outcome == 'failure'
+        run: exit 1

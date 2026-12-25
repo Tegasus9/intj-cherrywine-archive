@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "自动更新柯南下集预告时间": ["Automatic updates for the next Detective Conan broadcast","名探偵コナンの次回放送日時を自動更新"],
+  "每天检查读卖电视台预告，周六播出后加查两次。仅在档期变化时重新构建网页和离线版。": ["Check ytv daily and twice more after Saturday’s broadcast. Rebuild the site and offline edition only when the schedule changes.","読売テレビの次回予告を毎日確認し、土曜の放送後はさらに2回確認します。放送日時が変わったときだけサイトとオフライン版を再生成します。"],
   "魔法少女小圆 · 魔女之夜的回天": ["Puella Magi Madoka Magica the Movie: Walpurgisnacht: Rising","魔法少女まどか☆マギカ〈ワルプルギスの廻天〉"],
   "我的青春恋爱物语果然有问题 · 第三季「完」": ["My Teen Romantic Comedy SNAFU Climax · Season 3","やはり俺の青春ラブコメはまちがっている。完（第3期）"],
   "辉夜大小姐想让我告白 · 完结篇": ["Kaguya-sama: Love Is War · Final Chapter","かぐや様は告らせたい 完結編"],

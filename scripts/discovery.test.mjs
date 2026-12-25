@@ -25,6 +25,8 @@ test("先公布制作、再添加 PV 和档期，重复运行不重复添加",()
   assert.deepEqual(result.reviews,[]);
   const [row]=Object.values(result.data);
   assert.equal(row.video,"Test-ID_123");
+  const episode = news("第4期 第2話 予告公開",video.replace("Test-ID_123","Test-ID_456"),"2027-01-04");
+  assert.deepEqual(run([episode],result.data),result);
   assert.equal(row.date,"2027-04-03");
   assert.deepEqual(run(rows,result.data),result);
   assert.equal(Object.values(run(rows,result.data,"2027-04-04").data)[0].status,"连载中");

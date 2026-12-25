@@ -51,6 +51,8 @@ export function discover(owner, config, initial, news, today, knownVideos = new 
     const {title,date,url,body}=item;
     const review=reason=>reviews.push({reason,url});
     if (date>today || ignore.test(title) || config.known?.test(title)) continue;
+    // 分集预告不代表整季 PV，也不能替换已收录的整季预告。
+    if (/第\s*\d+\s*話|各話予告|エピソード\s*\d+/.test(title) && promo.test(title)) continue;
     const videoNews=promo.test(title);
     if (!launch.test(title) && !active.test(title) && !videoNews && !item.year) continue;
     if (item.external) { review("公告指向站外，需确认出处"); continue; }

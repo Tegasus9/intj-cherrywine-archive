@@ -50,9 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-25 19:26:09 · Upcoming and past trailers now have separate sections
+### 2026-12-25 19:32:32 · New Coming soon page
 
-- Watch order and the episode timeline show upcoming trailers first. After a premiere, trailers move to a collapsed archive. Empty sections stay hidden.
+- Coming soon lists trailers for full seasons and standalone titles by Japanese release date, with undated titles last. Find episode previews in character profiles.
 
 <!-- updates:end -->
 

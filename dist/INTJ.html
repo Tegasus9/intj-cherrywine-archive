@@ -341,6 +341,46 @@ h1 {
 .prev .icon { transform: rotate(180deg); }
 .down { transform: rotate(90deg); }
 
+/* 即将播出 */
+#upcoming-page { padding-block: clamp(24px, 3vw, 46px) 68px; }
+.upcoming-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 24px; }
+.upcoming-bar small { color: #b1abc3; font-size: 13px; }
+#upcoming-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+#upcoming-list a {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--theme) 17%, #151320), #171521);
+}
+#upcoming-list a:hover, #upcoming-list a:focus-visible { border-color: var(--accent); outline-offset: -3px; }
+.upcoming-art { width: 32%; aspect-ratio: 4/5; flex: none; position: relative; }
+.upcoming-art img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.upcoming-art::after { content: "▶"; position: absolute; left: 10px; bottom: 10px; display: grid; place-items: center; width: 23px; height: 23px; background: #100e1bc9; border: 1px solid #ffffff55; border-radius: 50%; font-size: 10px; }
+.upcoming-copy { display: flex; flex-direction: column; gap: 10px; padding: clamp(14px, 1.4vw, 24px); min-width: 0; }
+.upcoming-date { color: var(--accent); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.upcoming-copy strong { font-size: clamp(16px, 1.3vw, 20px); font-weight: 500; line-height: 1.48; overflow-wrap: anywhere; text-wrap: pretty; }
+.upcoming-copy small { margin-top: auto; color: #b8b2cb; font-size: 13px; }
+.upcoming-copy .icon { width: 12px; height: 12px; }
+@media (max-width: 1120px) {
+  #upcoming-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  #upcoming-list { grid-template-columns: minmax(0, 1fr); }
+  .upcoming-bar { margin-bottom: 16px; }
+  .upcoming-copy { gap: 6px; }
+  .upcoming-art { max-width: 125px; }
+}
+
 /* 图鉴与年表 */
 .archive { padding-top: clamp(24px, 2.2vw, 40px); padding-bottom: 70px; }
 .toolbar { display: flex; align-items: center; margin-bottom: clamp(22px, 1.8vw, 32px); gap: 22px; }
@@ -363,7 +403,7 @@ h1 {
   border: 1px solid currentColor;
   transform: scaleX(.77) rotate(45deg);
 }
-#count {
+#count, #upcoming-count {
   font: 500 14px/23px Georgia, serif;
   padding: 0 10px;
   border: 1px solid #c4a0ff2e;
@@ -858,7 +898,7 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
   .section-heading h2 { font-size: 24px; }
   .ornament, .ornament .icon { width: 19px; }
   .ornament::before { width: 16px; height: 16px; }
-  #count { font-size: 12px; line-height: 21px; padding: 0 8px; }
+  #count, #upcoming-count { font-size: 12px; line-height: 21px; padding: 0 8px; }
   #genres { justify-content: space-between; gap: 0; }
   #genres button { padding: 5px 3vw; font-size: 13px; }
   .sorting { font-size: 13px; }
@@ -1767,6 +1807,7 @@ Public License instead of this License.  But first, please read
       <nav aria-label="主导航">
         <a href="#home" data-page="home" aria-current="page">展览大厅</a>
         <a href="#years" data-page="years">作品年表</a>
+        <a href="#upcoming" data-page="upcoming">即将播出</a>
         <a href="#favorites" data-page="favorites">我的收藏</a>
         <button id="journal-open" aria-haspopup="dialog">馆藏日志</button>
         <button id="about-open">关于本馆</button>
@@ -1817,6 +1858,18 @@ Public License instead of this License.  But first, please read
       </div>
     </section>
 
+    <section id="upcoming-page" class="wrap" aria-labelledby="upcoming-title" hidden>
+      <div class="upcoming-bar">
+        <div class="section-heading">
+          <span class="ornament" aria-hidden="true"><svg class="icon"><use href="#spark"/></svg></span>
+          <h2 id="upcoming-title">即将播出</h2>
+          <span id="upcoming-count"></span>
+        </div>
+        <small>日本时间 · 站外预告可能含剧透</small>
+      </div>
+      <ol id="upcoming-list"></ol>
+    </section>
+
     <section class="wrap archive" aria-labelledby="gallery-title">
       <div class="toolbar">
         <div class="section-heading">
@@ -1861,7 +1914,13 @@ Public License instead of this License.  But first, please read
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
-        <summary><time datetime="2026-12-25">2026.12.25</time><span>7 条更新</span></summary>
+        <summary><time datetime="2026-12-25">2026.12.25</time><span>8 条更新</span></summary>
+        <article>
+          <h3>新增「即将播出」页面<time datetime="2026-12-25T19:32:32+08:00">19:32:32</time></h3>
+          <ul>
+            <li>「即将播出」按日本档期展示整季和整部作品的预告，待定档的排在最后。单集预告请在角色档案中查看。</li>
+          </ul>
+        </article>
         <article>
           <h3>即将播出与历史预告分栏显示<time datetime="2026-12-25T19:26:09+08:00">19:26:09</time></h3>
           <ul>
@@ -2384,7 +2443,7 @@ const guides = {
     ]
   },
   ai: {
-    trailers: [["名侦探柯南 · 下集预告", "TV", "https://www.ytv.co.jp/conan/trailer/", "预计播出", "2026-12-26T18:00:00+09:00"], ["名侦探柯南 · 高速公路的堕天使", "剧场版", "CsxkouRl7Yo", "日本上映", "2026-04-10"]],
+    trailers: [["名侦探柯南 · 下集预告", "TV 单集", "https://www.ytv.co.jp/conan/trailer/", "预计播出", "2026-12-26T18:00:00+09:00"], ["名侦探柯南 · 高速公路的堕天使", "剧场版", "CsxkouRl7Yo", "日本上映", "2026-04-10"]],
     formats: ["编号剧场版", "少年 Sunday OVA 12 集", "特别篇与外传"],
     films: [
       ["计时引爆摩天楼", "M01", 1997, 95, "已上映", 33542],
@@ -2808,6 +2867,13 @@ const stories = {
 
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "新增「即将播出」页面": ["New Coming soon page","「放送・公開予定」ページを追加"],
+  "TV 单集": ["TV episode","TV各話"],
+  "「即将播出」按日本档期展示整季和整部作品的预告，待定档的排在最后。单集预告请在角色档案中查看。": ["Coming soon lists trailers for full seasons and standalone titles by Japanese release date, with undated titles last. Find episode previews in character profiles.","「放送・公開予定」では各シーズンや映画などの予告を日本の放送・公開順に掲載し、日程未定の作品は最後に表示します。各話の予告はキャラクターのプロフィールでご覧ください。"],
+  "搜索预告、角色或作品": ["Search trailers, characters or titles","予告・キャラ・作品を検索"],
+  "没有匹配的预告": ["No matching trailers","該当する予告はありません"],
+  "暂无即将播出的预告": ["No upcoming trailers yet","放送・公開予定の予告はありません"],
+  "日本时间 · 站外预告可能含剧透": ["Japan time · External trailers may contain spoilers","日本時間 · 外部動画はネタバレに注意"],
   "即将播出与历史预告分栏显示": ["Upcoming and past trailers now have separate sections","新作予告と過去の予告を分けました"],
   "观看顺序和剧集时间线优先展示新作预告。已上映、已开播的作品移入默认收起的历史预告，空栏目自动隐藏。": ["Watch order and the episode timeline show upcoming trailers first. After a premiere, trailers move to a collapsed archive. Empty sections stay hidden.","視聴順とエピソード年表では新作の予告を先に表示します。公開・放送開始後は折りたたみ式の過去の予告に移動し、空の欄は表示しません。"],
   "即将播出": ["Coming soon","放送・公開予定"],
@@ -3673,6 +3739,24 @@ function localizePage() {
   for (const attr of ["aria-label", "aria-roledescription", "placeholder"]) {
     document.querySelectorAll("[" + attr + "]").forEach(el => el.setAttribute(attr, tr(el.getAttribute(attr))));
   }
+  const compact = matchMedia("(max-width: 520px), (min-width: 801px) and (max-width: 925px)");
+  const shortLabels = {
+    home: choose("展厅","Home","展示室"),
+    years: choose("年表","Years","年表"),
+    upcoming: choose("即将播出","Soon","公開予定"),
+    favorites: choose("收藏","Saved","お気に入り"),
+    "journal-open": choose("日志","Log","更新"),
+    "about-open": choose("关于","About","案内")
+  };
+  const links = [...document.querySelectorAll("nav > *")].map(el => [el, el.textContent]);
+  function sizeNav() {
+    for (const [el, label] of links) {
+      el.textContent = compact.matches ? shortLabels[el.dataset.page || el.id] || label : label;
+      el.setAttribute("aria-label", label);
+    }
+  }
+  compact.addEventListener("change", sizeNav);
+  sizeNav();
   const online = document.querySelector('footer a[href^="https://tegasus9.github.io/"]');
   if (online) online.search = "?lang=" + lang + "&region=" + region;
   for (const c of characters) {
@@ -3883,6 +3967,15 @@ const searchIndex = new Map(characters.map(c => [
 
 function renderCollection() {
   const keyword = query.value.trim();
+  $("#feature").hidden = currentPage !== "home" || !!keyword;
+  $("#clear-query").hidden = !query.value;
+  $(".searchbox kbd").hidden = !!query.value;
+  const previews = currentPage === "upcoming";
+  $("#upcoming-page").hidden = !previews;
+  $(".archive").hidden = previews;
+  clearTimeout(upcomingTimer);
+  if (previews) return renderUpcoming();
+
   const isTimeline = currentPage === "years";
   const isFavorites = currentPage === "favorites";
   const scoped = characters.filter(c => !isFavorites || favorites.has(c.id));
@@ -3893,12 +3986,9 @@ function renderCollection() {
   if (sort.value === "oldest") shown.sort((a, b) => a.year - b.year);
   if (sort.value === "name") shown.sort((a, b) => a.name.localeCompare(b.name, document.documentElement.lang));
 
-  $("#feature").hidden = currentPage !== "home" || !!keyword;
   $("#gallery-title").textContent = isTimeline ? tr("作品年表") : isFavorites ? tr("我的收藏") : keyword ? tr("搜索结果") : tr("角色图鉴");
   $("#count").textContent = shown.length;
   $("#count").setAttribute("aria-label", `${shown.length} ${tr("角色图鉴")}`);
-  $("#clear-query").hidden = !query.value;
-  $(".searchbox kbd").hidden = !!query.value;
   $("#sort-label").textContent = sort.selectedOptions[0].text;
   document.querySelectorAll("[data-genre]").forEach(btn => {
     btn.setAttribute("aria-pressed", String(genre === btn.dataset.genre));
@@ -3962,7 +4052,7 @@ function resetSearch() {
 
 function navigate() {
   const hash = location.hash.slice(1);
-  currentPage = ["years", "favorites"].includes(hash) ? hash : "home";
+  currentPage = ["years", "upcoming", "favorites"].includes(hash) ? hash : "home";
   document.querySelectorAll("nav a").forEach(a => {
     if (a.dataset.page === currentPage) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -3971,7 +4061,7 @@ function navigate() {
   const timeline = currentPage === "years";
   for (const opt of sort.options) opt.hidden = timeline && ["curated", "name"].includes(opt.value);
   sort.value = timeline ? "oldest" : "curated";
-  query.placeholder = currentPage === "favorites" ? tr("搜索我的收藏") : tr("搜索角色或作品");
+  query.placeholder = currentPage === "upcoming" ? tr("搜索预告、角色或作品") : currentPage === "favorites" ? tr("搜索我的收藏") : tr("搜索角色或作品");
   resetSearch();
   window.scrollTo(0, 0);
 }
@@ -4002,11 +4092,12 @@ function formatSummary(guide) {
 
 function trailerSchedule(label, date) {
   if (label === "已取消") return tr(label);
-  if (!date) return `${tr(label)} · ${tr("待定档")}`;
+  const prefix = label ? tr(label) + " · " : "";
+  if (!date) return prefix + tr("待定档");
   const season = date.match(/^(\d{4})-(春|夏|秋|冬)$/);
   if (season) {
     const [year, name] = season.slice(1);
-    return `${tr(label)} · ${choose(year + " 年" + name + "季", tr(name + "季") + " " + year, year + "年" + name)}`;
+    return prefix + choose(year + " 年" + name + "季", tr(name + "季") + " " + year, year + "年" + name);
   }
   const timed = date.includes("T");
   // 电视台的下集预告会轮换，播出后不再沿用旧档期。
@@ -4016,12 +4107,22 @@ function trailerSchedule(label, date) {
   if (date.length > 7) options.day = "numeric";
   if (timed) Object.assign(options, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const formatted = new Date(date).toLocaleString(lang, options);
-  return `${tr(label)} · <time datetime="${date}">${formatted}${timed ? " JST" : ""}</time>`;
+  return `${prefix}<time datetime="${date}">${formatted}${timed && label ? " JST" : ""}</time>`;
 }
 
 function trailerStart(date) {
   if (/^\d{4}-\d\d-\d\d$/.test(date)) return Date.parse(date + "T00:00:00+09:00");
   return date?.includes("T") ? Date.parse(date) : Infinity;
+}
+
+// 模糊档期排在同一时段的明确日期之后，仅用于排序，不用来判断是否已播。
+function trailerOrder([, , , label, date, status]) {
+  if (!date || label === "已延期" || status === "已延期") return Infinity;
+  const start = trailerStart(date);
+  if (Number.isFinite(start)) return start;
+  const [year, period] = date.split("-");
+  const month = {冬:3, 春:6, 夏:9, 秋:12}[period] ?? Number(period || 12);
+  return Date.UTC(Number(year), month, 1, -9) - (period ? 2 : 1);
 }
 
 function groupTrailers(trailers, now) {
@@ -4044,9 +4145,55 @@ function groupTrailers(trailers, now) {
       if (!delayed && start < nextChange) nextChange = start;
     }
   }
-  upcoming.sort((a,b) => trailerStart(a[4]) - trailerStart(b[4]));
+  upcoming.sort((a,b) => trailerOrder(a) - trailerOrder(b));
   history.sort((a,b) => (b[4] ?? "").localeCompare(a[4] ?? ""));
   return {upcoming, history, nextChange};
+}
+
+function trailerLink(video) {
+  return video.startsWith("https://") ? [video, "ytv"] : ["https://www.youtube.com/watch?v=" + video, "YouTube"];
+}
+
+const upcomingList = $("#upcoming-list");
+let upcomingTimer;
+function renderUpcoming() {
+  clearTimeout(upcomingTimer);
+  const terms = query.value.trim().split(/\s+/).map(normalize);
+  const owners = new Map();
+  for (const c of characters) {
+    for (const row of guides[c.id].trailers) {
+      const [title, format, , , date] = row;
+      if (format === "TV 单集") continue;
+      const text = searchIndex.get(c.id) + normalize([title, tr(title), tr(format), date || tr("待定档")].join(" "));
+      if (terms.every(term => text.includes(term))) owners.set(row, c);
+    }
+  }
+  const {upcoming, nextChange} = groupTrailers(owners.keys(), Date.now());
+  $("#upcoming-count").textContent = upcoming.length;
+
+  upcomingList.innerHTML = upcoming.map(row => {
+    const c = owners.get(row);
+    const [title, format, video, label, date, status] = row;
+    const [href, platform] = trailerLink(video);
+    const delayed = label === "已延期" || status === "已延期";
+    return `<li style="${characterTheme(c)}">
+      <a href="${href}" target="_blank" rel="noopener noreferrer">
+        <span class="upcoming-art"><img src="${artwork(c.id)}" alt=""></span>
+        <span class="upcoming-copy">
+          <span class="upcoming-date">${delayed ? tr("已延期") : trailerSchedule("", date)}</span>
+          <strong>${tr(title)}</strong>
+          <small>${tr(format)} · ${platform} ${icon("link")}</small>
+        </span>
+      </a>
+    </li>`;
+  }).join("");
+  if (!upcoming.length) {
+    const message = query.value.trim() ? tr("没有匹配的预告") : tr("暂无即将播出的预告");
+    upcomingList.innerHTML = `<li class="empty">${icon("film")}<h3>${message}</h3></li>`;
+  }
+  if (Number.isFinite(nextChange)) {
+    upcomingTimer = setTimeout(renderUpcoming, Math.min(2147483647, Math.max(0, nextChange - Date.now())));
+  }
 }
 
 function trailerSection(key, label, entries, open) {
@@ -4054,15 +4201,14 @@ function trailerSection(key, label, entries, open) {
   return `<details class="supplement trailers" data-section="${key}"${open ? " open" : ""}>
     <summary>${tr(label)} · ${entries.length}<small>${tr("站外视频可能含剧透")}</small></summary>
     ${entries.map(([title, format, video, label, date]) => {
-      const broadcaster = video.startsWith("https://");
-      const href = broadcaster ? video : "https://www.youtube.com/watch?v=" + video;
+      const [href, platform] = trailerLink(video);
       return `<a href="${href}" target="_blank" rel="noopener noreferrer">
         <span><span class="trailer-heading">
           <span class="trailer-format">${tr(format)}</span>
           <span class="trailer-title">${tr(title)}</span>
         </span>
           <span class="trailer-date">${trailerSchedule(label, date)}</span></span>
-        <small>${broadcaster ? "ytv" : "YouTube"} ↗</small>
+        <small>${platform} ↗</small>
       </a>`;
     }).join("")}
   </details>`;
@@ -4448,7 +4594,10 @@ document.addEventListener("keydown", e => {
       renderCollection();
       query.blur();
     }
-    if (e.key === "Enter" && shown.length) showProfile(shown[0], shown);
+    if (e.key === "Enter") {
+      if (currentPage === "upcoming") upcomingList.querySelector("a")?.focus();
+      else if (shown.length) showProfile(shown[0], shown);
+    }
     return;
   }
   if (e.target.matches("select")) return;

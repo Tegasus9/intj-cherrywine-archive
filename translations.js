@@ -1,5 +1,12 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "新增「即将播出」页面": ["New Coming soon page","「放送・公開予定」ページを追加"],
+  "TV 单集": ["TV episode","TV各話"],
+  "「即将播出」按日本档期展示整季和整部作品的预告，待定档的排在最后。单集预告请在角色档案中查看。": ["Coming soon lists trailers for full seasons and standalone titles by Japanese release date, with undated titles last. Find episode previews in character profiles.","「放送・公開予定」では各シーズンや映画などの予告を日本の放送・公開順に掲載し、日程未定の作品は最後に表示します。各話の予告はキャラクターのプロフィールでご覧ください。"],
+  "搜索预告、角色或作品": ["Search trailers, characters or titles","予告・キャラ・作品を検索"],
+  "没有匹配的预告": ["No matching trailers","該当する予告はありません"],
+  "暂无即将播出的预告": ["No upcoming trailers yet","放送・公開予定の予告はありません"],
+  "日本时间 · 站外预告可能含剧透": ["Japan time · External trailers may contain spoilers","日本時間 · 外部動画はネタバレに注意"],
   "即将播出与历史预告分栏显示": ["Upcoming and past trailers now have separate sections","新作予告と過去の予告を分けました"],
   "观看顺序和剧集时间线优先展示新作预告。已上映、已开播的作品移入默认收起的历史预告，空栏目自动隐藏。": ["Watch order and the episode timeline show upcoming trailers first. After a premiere, trailers move to a collapsed archive. Empty sections stay hidden.","視聴順とエピソード年表では新作の予告を先に表示します。公開・放送開始後は折りたたみ式の過去の予告に移動し、空の欄は表示しません。"],
   "即将播出": ["Coming soon","放送・公開予定"],

@@ -140,6 +140,15 @@ const searchIndex = new Map(characters.map(c => [
 
 function renderCollection() {
   const keyword = query.value.trim();
+  $("#feature").hidden = currentPage !== "home" || !!keyword;
+  $("#clear-query").hidden = !query.value;
+  $(".searchbox kbd").hidden = !!query.value;
+  const previews = currentPage === "upcoming";
+  $("#upcoming-page").hidden = !previews;
+  $(".archive").hidden = previews;
+  clearTimeout(upcomingTimer);
+  if (previews) return renderUpcoming();
+
   const isTimeline = currentPage === "years";
   const isFavorites = currentPage === "favorites";
   const scoped = characters.filter(c => !isFavorites || favorites.has(c.id));
@@ -150,12 +159,9 @@ function renderCollection() {
   if (sort.value === "oldest") shown.sort((a, b) => a.year - b.year);
   if (sort.value === "name") shown.sort((a, b) => a.name.localeCompare(b.name, document.documentElement.lang));
 
-  $("#feature").hidden = currentPage !== "home" || !!keyword;
   $("#gallery-title").textContent = isTimeline ? tr("作品年表") : isFavorites ? tr("我的收藏") : keyword ? tr("搜索结果") : tr("角色图鉴");
   $("#count").textContent = shown.length;
   $("#count").setAttribute("aria-label", `${shown.length} ${tr("角色图鉴")}`);
-  $("#clear-query").hidden = !query.value;
-  $(".searchbox kbd").hidden = !!query.value;
   $("#sort-label").textContent = sort.selectedOptions[0].text;
   document.querySelectorAll("[data-genre]").forEach(btn => {
     btn.setAttribute("aria-pressed", String(genre === btn.dataset.genre));
@@ -219,7 +225,7 @@ function resetSearch() {
 
 function navigate() {
   const hash = location.hash.slice(1);
-  currentPage = ["years", "favorites"].includes(hash) ? hash : "home";
+  currentPage = ["years", "upcoming", "favorites"].includes(hash) ? hash : "home";
   document.querySelectorAll("nav a").forEach(a => {
     if (a.dataset.page === currentPage) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -228,7 +234,7 @@ function navigate() {
   const timeline = currentPage === "years";
   for (const opt of sort.options) opt.hidden = timeline && ["curated", "name"].includes(opt.value);
   sort.value = timeline ? "oldest" : "curated";
-  query.placeholder = currentPage === "favorites" ? tr("搜索我的收藏") : tr("搜索角色或作品");
+  query.placeholder = currentPage === "upcoming" ? tr("搜索预告、角色或作品") : currentPage === "favorites" ? tr("搜索我的收藏") : tr("搜索角色或作品");
   resetSearch();
   window.scrollTo(0, 0);
 }
@@ -259,11 +265,12 @@ function formatSummary(guide) {
 
 function trailerSchedule(label, date) {
   if (label === "已取消") return tr(label);
-  if (!date) return `${tr(label)} · ${tr("待定档")}`;
+  const prefix = label ? tr(label) + " · " : "";
+  if (!date) return prefix + tr("待定档");
   const season = date.match(/^(\d{4})-(春|夏|秋|冬)$/);
   if (season) {
     const [year, name] = season.slice(1);
-    return `${tr(label)} · ${choose(year + " 年" + name + "季", tr(name + "季") + " " + year, year + "年" + name)}`;
+    return prefix + choose(year + " 年" + name + "季", tr(name + "季") + " " + year, year + "年" + name);
   }
   const timed = date.includes("T");
   // 电视台的下集预告会轮换，播出后不再沿用旧档期。
@@ -273,12 +280,22 @@ function trailerSchedule(label, date) {
   if (date.length > 7) options.day = "numeric";
   if (timed) Object.assign(options, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const formatted = new Date(date).toLocaleString(lang, options);
-  return `${tr(label)} · <time datetime="${date}">${formatted}${timed ? " JST" : ""}</time>`;
+  return `${prefix}<time datetime="${date}">${formatted}${timed && label ? " JST" : ""}</time>`;
 }
 
 function trailerStart(date) {
   if (/^\d{4}-\d\d-\d\d$/.test(date)) return Date.parse(date + "T00:00:00+09:00");
   return date?.includes("T") ? Date.parse(date) : Infinity;
+}
+
+// 模糊档期排在同一时段的明确日期之后，仅用于排序，不用来判断是否已播。
+function trailerOrder([, , , label, date, status]) {
+  if (!date || label === "已延期" || status === "已延期") return Infinity;
+  const start = trailerStart(date);
+  if (Number.isFinite(start)) return start;
+  const [year, period] = date.split("-");
+  const month = {冬:3, 春:6, 夏:9, 秋:12}[period] ?? Number(period || 12);
+  return Date.UTC(Number(year), month, 1, -9) - (period ? 2 : 1);
 }
 
 function groupTrailers(trailers, now) {
@@ -301,9 +318,55 @@ function groupTrailers(trailers, now) {
       if (!delayed && start < nextChange) nextChange = start;
     }
   }
-  upcoming.sort((a,b) => trailerStart(a[4]) - trailerStart(b[4]));
+  upcoming.sort((a,b) => trailerOrder(a) - trailerOrder(b));
   history.sort((a,b) => (b[4] ?? "").localeCompare(a[4] ?? ""));
   return {upcoming, history, nextChange};
+}
+
+function trailerLink(video) {
+  return video.startsWith("https://") ? [video, "ytv"] : ["https://www.youtube.com/watch?v=" + video, "YouTube"];
+}
+
+const upcomingList = $("#upcoming-list");
+let upcomingTimer;
+function renderUpcoming() {
+  clearTimeout(upcomingTimer);
+  const terms = query.value.trim().split(/\s+/).map(normalize);
+  const owners = new Map();
+  for (const c of characters) {
+    for (const row of guides[c.id].trailers) {
+      const [title, format, , , date] = row;
+      if (format === "TV 单集") continue;
+      const text = searchIndex.get(c.id) + normalize([title, tr(title), tr(format), date || tr("待定档")].join(" "));
+      if (terms.every(term => text.includes(term))) owners.set(row, c);
+    }
+  }
+  const {upcoming, nextChange} = groupTrailers(owners.keys(), Date.now());
+  $("#upcoming-count").textContent = upcoming.length;
+
+  upcomingList.innerHTML = upcoming.map(row => {
+    const c = owners.get(row);
+    const [title, format, video, label, date, status] = row;
+    const [href, platform] = trailerLink(video);
+    const delayed = label === "已延期" || status === "已延期";
+    return `<li style="${characterTheme(c)}">
+      <a href="${href}" target="_blank" rel="noopener noreferrer">
+        <span class="upcoming-art"><img src="${artwork(c.id)}" alt=""></span>
+        <span class="upcoming-copy">
+          <span class="upcoming-date">${delayed ? tr("已延期") : trailerSchedule("", date)}</span>
+          <strong>${tr(title)}</strong>
+          <small>${tr(format)} · ${platform} ${icon("link")}</small>
+        </span>
+      </a>
+    </li>`;
+  }).join("");
+  if (!upcoming.length) {
+    const message = query.value.trim() ? tr("没有匹配的预告") : tr("暂无即将播出的预告");
+    upcomingList.innerHTML = `<li class="empty">${icon("film")}<h3>${message}</h3></li>`;
+  }
+  if (Number.isFinite(nextChange)) {
+    upcomingTimer = setTimeout(renderUpcoming, Math.min(2147483647, Math.max(0, nextChange - Date.now())));
+  }
 }
 
 function trailerSection(key, label, entries, open) {
@@ -311,15 +374,14 @@ function trailerSection(key, label, entries, open) {
   return `<details class="supplement trailers" data-section="${key}"${open ? " open" : ""}>
     <summary>${tr(label)} · ${entries.length}<small>${tr("站外视频可能含剧透")}</small></summary>
     ${entries.map(([title, format, video, label, date]) => {
-      const broadcaster = video.startsWith("https://");
-      const href = broadcaster ? video : "https://www.youtube.com/watch?v=" + video;
+      const [href, platform] = trailerLink(video);
       return `<a href="${href}" target="_blank" rel="noopener noreferrer">
         <span><span class="trailer-heading">
           <span class="trailer-format">${tr(format)}</span>
           <span class="trailer-title">${tr(title)}</span>
         </span>
           <span class="trailer-date">${trailerSchedule(label, date)}</span></span>
-        <small>${broadcaster ? "ytv" : "YouTube"} ↗</small>
+        <small>${platform} ↗</small>
       </a>`;
     }).join("")}
   </details>`;
@@ -705,7 +767,10 @@ document.addEventListener("keydown", e => {
       renderCollection();
       query.blur();
     }
-    if (e.key === "Enter" && shown.length) showProfile(shown[0], shown);
+    if (e.key === "Enter") {
+      if (currentPage === "upcoming") upcomingList.querySelector("a")?.focus();
+      else if (shown.length) showProfile(shown[0], shown);
+    }
     return;
   }
   if (e.target.matches("select")) return;

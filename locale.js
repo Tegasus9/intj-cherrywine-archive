@@ -64,6 +64,24 @@ function localizePage() {
   for (const attr of ["aria-label", "aria-roledescription", "placeholder"]) {
     document.querySelectorAll("[" + attr + "]").forEach(el => el.setAttribute(attr, tr(el.getAttribute(attr))));
   }
+  const compact = matchMedia("(max-width: 520px), (min-width: 801px) and (max-width: 925px)");
+  const shortLabels = {
+    home: choose("展厅","Home","展示室"),
+    years: choose("年表","Years","年表"),
+    upcoming: choose("即将播出","Soon","公開予定"),
+    favorites: choose("收藏","Saved","お気に入り"),
+    "journal-open": choose("日志","Log","更新"),
+    "about-open": choose("关于","About","案内")
+  };
+  const links = [...document.querySelectorAll("nav > *")].map(el => [el, el.textContent]);
+  function sizeNav() {
+    for (const [el, label] of links) {
+      el.textContent = compact.matches ? shortLabels[el.dataset.page || el.id] || label : label;
+      el.setAttribute("aria-label", label);
+    }
+  }
+  compact.addEventListener("change", sizeNav);
+  sizeNav();
   const online = document.querySelector('footer a[href^="https://tegasus9.github.io/"]');
   if (online) online.search = "?lang=" + lang + "&region=" + region;
   for (const c of characters) {

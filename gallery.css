@@ -539,6 +539,22 @@ dialog p { color: #c4c0d1; font-size: 14px; line-height: 1.95; text-align: justi
 .supplement { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
 .supplement summary { color: var(--accent); font-size: 14px; padding: 13px 0; cursor: pointer; }
 .supplement .guide-list { margin: 0; }
+.trailers summary small { margin-inline-start: 10px; color: #bab4cb; font-size: 12px; }
+.trailers a { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding: 12px 0; color: var(--accent); font-size: 13px; text-decoration: none; }
+.trailer-heading { display: flex; align-items: baseline; gap: 8px; }
+.trailer-format { flex: none; background: var(--tint-hover); padding: 2px 7px; border-radius: 5px; font-size: 12px; line-height: 1.5; }
+.trailer-title { overflow-wrap: anywhere; text-wrap: pretty; line-height: 1.6; }
+@media (max-width: 540px) {
+  .trailers a { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; }
+  .trailers a > span { display: contents; }
+  .trailer-heading { grid-column: 1 / -1; }
+  .trailers .trailer-date { margin-top: 0; }
+}
+.trailers a:hover .trailer-title { text-decoration: underline; }
+.trailer-date { display: block; margin-top: 4px; font-size: 12px; line-height: 1.6; color: #bab4cb; }
+.trailer-date time { display: inline-block; font-variant-numeric: tabular-nums; }
+.trailers a small { white-space: nowrap; color: #bab4cb; }
+.guide-title .release-status { padding: 1px 6px; border-radius: 5px; background: var(--tint); line-height: 1.5; }
 .guide-list li > div { min-width: 0; overflow-wrap: anywhere; }
 .details .play-link.info-link { background: transparent; color: #c1bcd3; border-color: var(--line); }
 .guide-shortcut .icon { width: 15px; height: 15px; }

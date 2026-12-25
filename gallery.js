@@ -243,16 +243,50 @@ function playLink(id, label, isEpisode = false, platform, title = "") {
   return `<a class="play-link${info ? " info-link" : ""}" href="${href}" target="_blank" rel="noopener noreferrer" title="${hint}" aria-label="${hint}"><span aria-hidden="true">${info ? "↗" : "▶"}</span>${text}</a>`;
 }
 
+function tvStatus(guide) {
+  return tr(guide.order.some(row => row[4] === "连载中") ? "TV 正篇连载中" : "收录的 TV 季均已完结");
+}
+
 function formatSummary(guide) {
-  return `<span class="format-summary">${[guide.count, ...guide.formats].map(label => `<span>${tr(label)}</span>`).join("")}</span>`;
+  return `<span class="format-summary"><span>${tvStatus(guide)}</span>${(guide.count === "TV 长篇连载" ? guide.formats : [guide.count, ...guide.formats]).map(label => `<span>${tr(label)}</span>`).join("")}</span>`;
+}
+
+function trailerSchedule(label, date) {
+  if (!date) return `${tr(label)} · ${tr("待定档")}`;
+  const timed = date.includes("T");
+  // 电视台的下集预告会轮换，播出后不再沿用旧档期。
+  if (timed && Date.now() >= Date.parse(date)) return tr("最新时间见电视台预告页");
+  const options = { year: "numeric", timeZone: "Asia/Tokyo" };
+  if (date.length > 4) Object.assign(options, { month: "short", day: "numeric" });
+  if (timed) Object.assign(options, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const formatted = new Date(date).toLocaleString(lang, options);
+  return `${tr(label)} · <time datetime="${date}">${formatted}${timed ? " JST" : ""}</time>`;
+}
+
+function trailerMenu(guide) {
+  return `<details class="supplement trailers">
+    <summary>${tr("动画预告")} · ${guide.trailers.length}<small>${tr("站外视频可能含剧透")}</small></summary>
+    ${guide.trailers.map(([title, format, video, label, date]) => {
+      const broadcaster = video.startsWith("https://");
+      const href = broadcaster ? video : "https://www.youtube.com/watch?v=" + video;
+      return `<a href="${href}" target="_blank" rel="noopener noreferrer">
+        <span><span class="trailer-heading">
+          <span class="trailer-format">${tr(format)}</span>
+          <span class="trailer-title">${tr(title)}</span>
+        </span>
+          <span class="trailer-date">${trailerSchedule(label, date)}</span></span>
+        <small>${broadcaster ? "ytv" : "YouTube"} ↗</small>
+      </a>`;
+    }).join("")}
+  </details>`;
 }
 
 function showGuide(body, c) {
   const guide = guides[c.id];
-  const rows = entries => `<ol class="guide-list">${entries.map(([title, info, year, duration, id, platform], i) => `
+  const rows = entries => `<ol class="guide-list">${entries.map(([title, info, year, duration, status, id, platform], i) => `
       <li><span class="sequence">${pad(i + 1)}</span>
         <div>
-          <div class="guide-title"><strong>${tr(title)}</strong><span>${year ? year + choose(" 年", "", "年") : tr("待定档")}</span></div>
+          <div class="guide-title"><strong>${tr(title)}</strong><span>${year ? year + choose(" 年", "", "年") : tr("待定档")}</span><span class="release-status">${tr(status)}</span></div>
           <small>${region === "global" && title === "灰原哀初登场" ? choose("选看 · 原版 129", "Optional · Ep. 129", "任意・第129話") : tr(info)}${duration ? `<span class="runtime">${typeof duration === "number" ? choose("约 ", "~", "約") + duration + choose(" 分钟", " min", "分") : tr(duration)}</span>` : ""}</small>
         </div>
         ${playLink(id, c.work + " · " + tr(title), false, platform, title)}
@@ -262,6 +296,7 @@ function showGuide(body, c) {
   body.innerHTML = `
     <div class="guide-heading"><strong>${tr("推荐观看顺序")}</strong></div>
     ${formatSummary(guide)}
+    ${trailerMenu(guide)}
     <p class="guide-note">${tr(guide.note)}</p>
     ${rows(guide.order)}
     ${supplement(tr("编号剧场版 · 按上映顺序"), guide.films)}
@@ -338,6 +373,8 @@ function showEndings(body, c) {
 function showEpisodes(body, c) {
   const seasons = stories[c.id];
   body.innerHTML = `
+    <div class="format-summary"><span>${tvStatus(guides[c.id])}</span></div>
+    ${trailerMenu(guides[c.id])}
     <div class="episode-controls">
       <div class="episode-hint">
         <span>${icon("off")}${tr("点集数单独展开")}</span>

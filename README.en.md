@@ -50,9 +50,10 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-25 00:55:23 · Ai Haibara joins the featured lineup
+### 2026-12-25 18:42:34 · Release status and anime trailers
 
-- Step into Ai’s lab on the third slide. Kaguya Shinomiya’s profile is still in the gallery.
+- Check the status of each season, movie and special in Watch Order. All 12 profiles now link to trailers from both Watch Order and the episode timeline.
+- Each trailer lists the anime format and Japanese premiere or release date, including announced schedules for upcoming titles.
 
 <!-- updates:end -->
 

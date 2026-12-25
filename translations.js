@@ -1,5 +1,8 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "修复特展切换时的图文错位": ["Keep featured artwork and captions in sync","特集の画像と紹介文のずれを修正"],
+  "提前加载特展插画，图片准备好后同步切换角色资料。连续切换时只显示最后选中的角色。": ["Featured illustrations load ahead of time. Each portrait and caption appear together, even when switching quickly.","特集のイラストを先読みし、準備ができたら紹介文と同時に切り替えます。連続で操作しても最後に選んだキャラクターを表示します。"],
+  "特展插画加载失败，请重试": ["Couldn’t load the featured illustration. Please try again.","特集の画像を読み込めませんでした。もう一度お試しください。"],
   "新增「即将播出」页面": ["New Coming soon page","「放送・公開予定」ページを追加"],
   "TV 单集": ["TV episode","TV各話"],
   "「即将播出」按日本档期展示整季和整部作品的预告，待定档的排在最后。单集预告请在角色档案中查看。": ["Coming soon lists trailers for full seasons and standalone titles by Japanese release date, with undated titles last. Find episode previews in character profiles.","「放送・公開予定」では各シーズンや映画などの予告を日本の放送・公開順に掲載し、日程未定の作品は最後に表示します。各話の予告はキャラクターのプロフィールでご覧ください。"],

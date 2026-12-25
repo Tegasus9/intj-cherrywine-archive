@@ -48,6 +48,8 @@ let favorites = new Set();
 let currentPage;
 let genre = filters[0];
 let slide = 0;
+let requestedSlide = 0;
+let slideRequest = 0;
 let viewed = [];
 let currentProfile;
 let toastTimeout;
@@ -109,12 +111,50 @@ function characterTheme({ themeColor }) {
   return `--theme:${themeColor};--accent:rgb(${text.join(",")});--theme-ink:${ink}`;
 }
 
-function showSlide(index) {
-  slide = (index + featured.length) % featured.length;
+// 保留已加载的图片节点，切换时不再给正在显示的图片更换 src。
+const heroImages = featured.map((c, i) => {
+  const image = i === 0 ? $("#hero-image") : new Image();
+  image.alt = "";
+  image.dataset.character = c.id;
+  if (i !== 0) image.fetchPriority = "low";
+  if (!image.hasAttribute("src")) image.src = artwork("hero-" + c.id);
+  if (i !== 0) image.decode().catch(() => {}); // 预热失败时允许点击重试
+  return image;
+});
+
+async function showSlide(index) {
+  const target = (index + featured.length) % featured.length;
+  requestedSlide = target;
+  const request = ++slideRequest;
+  const feature = $("#feature");
+  if (target === slide) {
+    feature.removeAttribute("aria-busy");
+    return;
+  }
+  const image = heroImages[target];
+  feature.setAttribute("aria-busy", "true");
+  if (image.complete && !image.naturalWidth) image.src = artwork("hero-" + featured[target].id);
+  try {
+    await image.decode();
+  } catch {
+    if (request !== slideRequest) return;
+    requestedSlide = slide;
+    feature.removeAttribute("aria-busy");
+    toast(tr("特展插画加载失败，请重试"));
+    return;
+  }
+  if (request !== slideRequest) return;
+  // 解码完成后在同一次绘制中替换插画、文案、档案和收藏目标。
+  image.id = "hero-image";
+  $("#hero-image").replaceWith(image);
+  slide = target;
+  renderSlide();
+  feature.removeAttribute("aria-busy");
+}
+
+function renderSlide() {
   const c = featured[slide];
   $("#feature").style.cssText = characterTheme(c);
-  $("#hero-image").dataset.character = c.id;
-  $("#hero-image").src = artwork("hero-" + c.id);
   $("#feature-info").innerHTML = `
     <h1>${c.name}</h1>
     <div class="roman" lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</div>
@@ -122,10 +162,7 @@ function showSlide(index) {
     <p>${c.feature.join(" <br>")}</p>`;
   $("#feature-heart").dataset.heart = c.id;
   $("#current-slide").textContent = pad(slide + 1);
-  $("#total-slides").textContent = pad(featured.length);
-  $("#track").innerHTML = featured.map((item, i) =>
-    `<button data-index="${i}" style="${characterTheme(item)}" aria-label="${item.name}" aria-pressed="${i === slide}"></button>`
-  ).join("");
+  $("#track").querySelectorAll("button").forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === slide)));
   syncHearts();
 }
 
@@ -676,7 +713,7 @@ function step(delta) {
   if (profile.open) {
     if (viewed.length > 1) showProfile(viewed[(viewed.indexOf(currentProfile) + delta + viewed.length) % viewed.length]);
   } else if (!$("#feature").hidden && $("#feature").getBoundingClientRect().bottom > 110) {
-    showSlide(slide + delta);
+    showSlide(requestedSlide + delta);
   }
 }
 
@@ -791,6 +828,10 @@ profile.addEventListener("close", () => {
   }
 });
 window.addEventListener("hashchange", navigate);
-showSlide(0);
+$("#total-slides").textContent = pad(featured.length);
+$("#track").innerHTML = featured.map((item, i) =>
+  `<button data-index="${i}" style="${characterTheme(item)}" aria-label="${item.name}"></button>`
+).join("");
+renderSlide();
 navigate();
 checkVersion();

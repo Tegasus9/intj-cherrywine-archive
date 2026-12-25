@@ -2023,7 +2023,13 @@ Public License instead of this License.  But first, please read
     </div>
     <div id="developer-log" class="journal-list" hidden>
       <details open>
-        <summary><time datetime="2026-12-25">2026.12.25</time><span>1 条更新</span></summary>
+        <summary><time datetime="2026-12-25">2026.12.25</time><span>2 条更新</span></summary>
+        <article>
+          <h3>修复特展切换时的图文错位<time datetime="2026-12-25T22:33:10+08:00">22:33:10</time></h3>
+          <ul>
+            <li>提前加载特展插画，图片准备好后同步切换角色资料。连续切换时只显示最后选中的角色。</li>
+          </ul>
+        </article>
         <article>
           <h3>自动更新柯南下集预告时间<time datetime="2026-12-25T19:05:13+08:00">19:05:13</time></h3>
           <ul>
@@ -2867,6 +2873,9 @@ const stories = {
 
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "修复特展切换时的图文错位": ["Keep featured artwork and captions in sync","特集の画像と紹介文のずれを修正"],
+  "提前加载特展插画，图片准备好后同步切换角色资料。连续切换时只显示最后选中的角色。": ["Featured illustrations load ahead of time. Each portrait and caption appear together, even when switching quickly.","特集のイラストを先読みし、準備ができたら紹介文と同時に切り替えます。連続で操作しても最後に選んだキャラクターを表示します。"],
+  "特展插画加载失败，请重试": ["Couldn’t load the featured illustration. Please try again.","特集の画像を読み込めませんでした。もう一度お試しください。"],
   "新增「即将播出」页面": ["New Coming soon page","「放送・公開予定」ページを追加"],
   "TV 单集": ["TV episode","TV各話"],
   "「即将播出」按日本档期展示整季和整部作品的预告，待定档的排在最后。单集预告请在角色档案中查看。": ["Coming soon lists trailers for full seasons and standalone titles by Japanese release date, with undated titles last. Find episode previews in character profiles.","「放送・公開予定」では各シーズンや映画などの予告を日本の放送・公開順に掲載し、日程未定の作品は最後に表示します。各話の予告はキャラクターのプロフィールでご覧ください。"],
@@ -3875,6 +3884,8 @@ let favorites = new Set();
 let currentPage;
 let genre = filters[0];
 let slide = 0;
+let requestedSlide = 0;
+let slideRequest = 0;
 let viewed = [];
 let currentProfile;
 let toastTimeout;
@@ -3936,12 +3947,50 @@ function characterTheme({ themeColor }) {
   return `--theme:${themeColor};--accent:rgb(${text.join(",")});--theme-ink:${ink}`;
 }
 
-function showSlide(index) {
-  slide = (index + featured.length) % featured.length;
+// 保留已加载的图片节点，切换时不再给正在显示的图片更换 src。
+const heroImages = featured.map((c, i) => {
+  const image = i === 0 ? $("#hero-image") : new Image();
+  image.alt = "";
+  image.dataset.character = c.id;
+  if (i !== 0) image.fetchPriority = "low";
+  if (!image.hasAttribute("src")) image.src = artwork("hero-" + c.id);
+  if (i !== 0) image.decode().catch(() => {}); // 预热失败时允许点击重试
+  return image;
+});
+
+async function showSlide(index) {
+  const target = (index + featured.length) % featured.length;
+  requestedSlide = target;
+  const request = ++slideRequest;
+  const feature = $("#feature");
+  if (target === slide) {
+    feature.removeAttribute("aria-busy");
+    return;
+  }
+  const image = heroImages[target];
+  feature.setAttribute("aria-busy", "true");
+  if (image.complete && !image.naturalWidth) image.src = artwork("hero-" + featured[target].id);
+  try {
+    await image.decode();
+  } catch {
+    if (request !== slideRequest) return;
+    requestedSlide = slide;
+    feature.removeAttribute("aria-busy");
+    toast(tr("特展插画加载失败，请重试"));
+    return;
+  }
+  if (request !== slideRequest) return;
+  // 解码完成后在同一次绘制中替换插画、文案、档案和收藏目标。
+  image.id = "hero-image";
+  $("#hero-image").replaceWith(image);
+  slide = target;
+  renderSlide();
+  feature.removeAttribute("aria-busy");
+}
+
+function renderSlide() {
   const c = featured[slide];
   $("#feature").style.cssText = characterTheme(c);
-  $("#hero-image").dataset.character = c.id;
-  $("#hero-image").src = artwork("hero-" + c.id);
   $("#feature-info").innerHTML = `
     <h1>${c.name}</h1>
     <div class="roman" lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</div>
@@ -3949,10 +3998,7 @@ function showSlide(index) {
     <p>${c.feature.join(" <br>")}</p>`;
   $("#feature-heart").dataset.heart = c.id;
   $("#current-slide").textContent = pad(slide + 1);
-  $("#total-slides").textContent = pad(featured.length);
-  $("#track").innerHTML = featured.map((item, i) =>
-    `<button data-index="${i}" style="${characterTheme(item)}" aria-label="${item.name}" aria-pressed="${i === slide}"></button>`
-  ).join("");
+  $("#track").querySelectorAll("button").forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === slide)));
   syncHearts();
 }
 
@@ -4503,7 +4549,7 @@ function step(delta) {
   if (profile.open) {
     if (viewed.length > 1) showProfile(viewed[(viewed.indexOf(currentProfile) + delta + viewed.length) % viewed.length]);
   } else if (!$("#feature").hidden && $("#feature").getBoundingClientRect().bottom > 110) {
-    showSlide(slide + delta);
+    showSlide(requestedSlide + delta);
   }
 }
 
@@ -4618,7 +4664,11 @@ profile.addEventListener("close", () => {
   }
 });
 window.addEventListener("hashchange", navigate);
-showSlide(0);
+$("#total-slides").textContent = pad(featured.length);
+$("#track").innerHTML = featured.map((item, i) =>
+  `<button data-index="${i}" style="${characterTheme(item)}" aria-label="${item.name}"></button>`
+).join("");
+renderSlide();
 navigate();
 checkVersion();
 

@@ -44,6 +44,8 @@
 
 - 新增角色时在 [全馆监测配置](scripts/catalog.mjs) 注册官方新闻来源。已知版本另有 [监测配置](scripts/targets.mjs)，共用 `episodes.js` 的 `releaseData`。接入作品、处理核对 Issue、更新来源时参照 [维护说明](scripts/README.md)。三语 README 片单条目数随构建更新。提交前执行 `node --test scripts/*.test.mjs`。
 
+- 观看顺序和时间线共用预告分栏。即将播出默认展开，历史预告默认收起。按日本首日或具体播出时刻归档，只有年、季或月时等明确消息。电视台下集链接过期即隐藏，不归档轮换地址。
+
 ## 多语言和平台
 
 - 右上角地球菜单切换 `lang=zh|en|ja`。角色档案内独立选择 `region=cn|global`。优先使用 URL 参数，再用浏览器保存的偏好。首次中文默认中国大陆，英文和日文默认海外。测试交叉组合，如 `?lang=zh&region=global` 和 `?lang=ja&region=cn`。

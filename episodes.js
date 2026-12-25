@@ -1,7 +1,7 @@
 // 条目依次为片名、版本说明、日本首发年份、片长、播出或发行状态、平台编号或网址、可选平台名。
 // 数字片长表示单片分钟数，多集作品写明单集时长。未定档的作品保留空值。
 // 推荐路线按首次观看顺序排列。数字为哔哩哔哩季号，字符串为 Crunchyroll 视频号或完整网址。
-// trailers 为 [预告标题, 动画类型（TV、TV 特别篇、剧场版、OVA 等）, YouTube 视频 ID 或电视台预告页网址, 档期类型, 日本公布的日期或年份（未定档为 null，下集预告用带时区的时间）]。
+// trailers 为 [预告标题, 动画类型, YouTube 视频 ID 或电视台网址, 档期类型, 日本档期, 可选的发行状态]。
 // 由 scripts/releases.mjs 维护，保留 JSON 格式。日期支持年、季、月和日。
 const releaseData = {
   "kaguyaFinal": {
@@ -48,7 +48,7 @@ function releaseTrailer(key, title, format) {
     ? (status === "已发行" ? "日本发行" : "日本预计发行")
     : format === "剧场版" ? (date && status !== "已上映" ? "日本预计上映" : "日本上映")
     : (["已开播","连载中","已播出"].includes(status) ? "日本首播" : "日本预计播出");
-  return [title, format, video, label, date];
+  return [title, format, video, label, date, status];
 }
 
 function releaseEntry(key, title, info) {

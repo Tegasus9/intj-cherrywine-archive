@@ -1,5 +1,9 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "即将播出与历史预告分栏显示": ["Upcoming and past trailers now have separate sections","新作予告と過去の予告を分けました"],
+  "观看顺序和剧集时间线优先展示新作预告。已上映、已开播的作品移入默认收起的历史预告，空栏目自动隐藏。": ["Watch order and the episode timeline show upcoming trailers first. After a premiere, trailers move to a collapsed archive. Empty sections stay hidden.","視聴順とエピソード年表では新作の予告を先に表示します。公開・放送開始後は折りたたみ式の過去の予告に移動し、空の欄は表示しません。"],
+  "即将播出": ["Coming soon","放送・公開予定"],
+  "历史预告": ["Trailer archive","過去の予告"],
   "名侦探柯南 · 两位名侦探": ["Case Closed (Detective Conan) · Two Detectives","名探偵コナン · ふたりの名探偵"],
   "新作加入片单": ["New announcements in the viewing guide","視聴ガイドに新作を追加"],
   "日本发行": ["Japan release","日本発売"],

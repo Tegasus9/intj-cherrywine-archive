@@ -276,10 +276,41 @@ function trailerSchedule(label, date) {
   return `${tr(label)} · <time datetime="${date}">${formatted}${timed ? " JST" : ""}</time>`;
 }
 
-function trailerMenu(guide) {
-  return `<details class="supplement trailers">
-    <summary>${tr("动画预告")} · ${guide.trailers.length}<small>${tr("站外视频可能含剧透")}</small></summary>
-    ${guide.trailers.map(([title, format, video, label, date]) => {
+function trailerStart(date) {
+  if (/^\d{4}-\d\d-\d\d$/.test(date)) return Date.parse(date + "T00:00:00+09:00");
+  return date?.includes("T") ? Date.parse(date) : Infinity;
+}
+
+function groupTrailers(trailers, now) {
+  const upcoming = [], history = [];
+  let nextChange = Infinity;
+  for (const entry of trailers) {
+    const [, format, video, label, date, status] = entry;
+    if (status === "已取消" || label === "已取消") continue;
+    // 只公布年、季或月时等待明确档期，不推算首日。
+    const start = trailerStart(date);
+    const delayed = status === "已延期" || label === "已延期";
+    const released = ["已上映","已开播","已播出","已发行","连载中","已完结"].includes(status);
+    if (!delayed && (released || start <= now)) {
+      // ytv 的链接随下集轮换，并非可回看的旧视频。
+      if (video === "https://www.ytv.co.jp/conan/trailer/") continue;
+      const actual = format === "剧场版" ? "日本上映" : format === "OVA" ? "日本发行" : "日本首播";
+      history.push([entry[0], format, video, actual, date, status]);
+    } else {
+      upcoming.push(entry);
+      if (!delayed && start < nextChange) nextChange = start;
+    }
+  }
+  upcoming.sort((a,b) => trailerStart(a[4]) - trailerStart(b[4]));
+  history.sort((a,b) => (b[4] ?? "").localeCompare(a[4] ?? ""));
+  return {upcoming, history, nextChange};
+}
+
+function trailerSection(key, label, entries, open) {
+  if (!entries.length) return "";
+  return `<details class="supplement trailers" data-section="${key}"${open ? " open" : ""}>
+    <summary>${tr(label)} · ${entries.length}<small>${tr("站外视频可能含剧透")}</small></summary>
+    ${entries.map(([title, format, video, label, date]) => {
       const broadcaster = video.startsWith("https://");
       const href = broadcaster ? video : "https://www.youtube.com/watch?v=" + video;
       return `<a href="${href}" target="_blank" rel="noopener noreferrer">
@@ -294,6 +325,20 @@ function trailerMenu(guide) {
   </details>`;
 }
 
+let trailerTimer;
+function renderTrailers(container, guide) {
+  clearTimeout(trailerTimer);
+  const {upcoming, history, nextChange} = groupTrailers(guide.trailers, Date.now());
+  const opened = key => container.querySelector(`[data-section="${key}"]`)?.open;
+  container.innerHTML = trailerSection("upcoming", "即将播出", upcoming, opened("upcoming") ?? true)
+    + trailerSection("history", "历史预告", history, opened("history") ?? false);
+  if (Number.isFinite(nextChange)) {
+    // 浏览器定时器有上限。仅重绘预告，保持剧集进度和剧透开合。
+    trailerTimer = setTimeout(() => renderTrailers(container, guide),
+      Math.min(2147483647, Math.max(0, nextChange - Date.now())));
+  }
+}
+
 function showGuide(body, c) {
   const guide = guides[c.id];
   const rows = entries => `<ol class="guide-list">${entries.map(([title, info, year, duration, status, id, platform], i) => `
@@ -305,17 +350,18 @@ function showGuide(body, c) {
         ${playLink(id, c.work + " · " + tr(title), false, platform, title)}
       </li>`).join("")}</ol>`;
   const supplement = (label, entries) => entries?.length
-    ? `<details class="supplement"><summary>${label} · ${entries.length}${choose(" 项","","件")}</summary>${rows(entries)}</details>` : "";
+    ? `<details class="supplement" data-section="${label}"><summary>${label} · ${entries.length}${choose(" 项","","件")}</summary>${rows(entries)}</details>` : "";
   body.innerHTML = `
     <div class="guide-heading"><strong>${tr("推荐观看顺序")}</strong></div>
     ${formatSummary(guide)}
-    ${trailerMenu(guide)}
+    <div class="trailer-sections"></div>
     <p class="guide-note">${tr(guide.note)}</p>
     ${rows(guide.order)}
     ${supplement(tr("编号剧场版 · 按上映顺序"), guide.films)}
     ${supplement(tr("少年 Sunday OVA · 按发行顺序"), guide.ovas)}
     ${supplement(tr("补充片单与发行信息"), guide.extras)}
     <small class="watch-note">${tr("年份按日本首播或首发时间标注，时长按正片估算，各平台剪辑可能不同。▶ 前往播放平台，地区和会员限制以平台为准。↗ 查看发行或作品资料。站外可能含剧透。")}</small>`;
+  renderTrailers(body.querySelector(".trailer-sections"), guide);
 }
 
 function typeSource(url) {
@@ -387,7 +433,7 @@ function showEpisodes(body, c) {
   const seasons = stories[c.id];
   body.innerHTML = `
     <div class="format-summary"><span>${tvStatus(guides[c.id])}</span></div>
-    ${trailerMenu(guides[c.id])}
+    <div class="trailer-sections"></div>
     <div class="episode-controls">
       <div class="episode-hint">
         <span>${icon("off")}${tr("点集数单独展开")}</span>
@@ -399,6 +445,7 @@ function showEpisodes(body, c) {
       </div>
     </div>
     <div class="episode-list"></div>`;
+  renderTrailers(body.querySelector(".trailer-sections"), guides[c.id]);
   const until = body.querySelector("#until");
   const byEvent = body.querySelector("#by-event");
   const list = body.querySelector(".episode-list");
@@ -474,6 +521,7 @@ function showEpisodes(body, c) {
 
 let updateEpisodeLinks;
 function switchPanel(panel, focus = false) {
+  clearTimeout(trailerTimer);
   const body = profile.querySelector(".profile-body");
   const selected = profile.querySelector(`.profile-tabs [data-panel="${panel}"]`);
   for (const tab of profile.querySelectorAll(".profile-tabs button")) {
@@ -548,9 +596,9 @@ function showProfile(c, sequence) {
     const scroll = body.scrollTop;
     if (panel === "episodes") updateEpisodeLinks();
     else if (panel === "guide") {
-      const opened = [...body.querySelectorAll("details")].map(el => el.open);
+      const opened = new Map([...body.querySelectorAll("details")].map(el => [el.dataset.section, el.open]));
       showGuide(body, c);
-      body.querySelectorAll("details").forEach((el, i) => el.open = opened[i]);
+      body.querySelectorAll("details").forEach(el => el.open = opened.get(el.dataset.section) ?? el.open);
     } else switchPanel(panel);
     body.scrollTop = scroll;
   };
@@ -672,6 +720,7 @@ document.addEventListener("keydown", e => {
 
 profile.addEventListener("close", () => {
   if (!profile.open) {
+    clearTimeout(trailerTimer);
     updateEpisodeLinks = null;
     profile.replaceChildren();
   }

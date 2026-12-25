@@ -50,9 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-25 19:20:27 · New announcements in the viewing guide
+### 2026-12-25 19:26:09 · Upcoming and past trailers now have separate sections
 
-- Case Closed (Detective Conan) · Two Detectives
+- Watch order and the episode timeline show upcoming trailers first. After a premiere, trailers move to a collapsed archive. Empty sections stay hidden.
 
 <!-- updates:end -->
 

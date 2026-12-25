@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <script id="site-build" type="application/json">{"version":"9755f6d354a1","images":{"ai":"26010050718a","elaina":"09500ac655d5","hero-ai":"f27c20b0ed0b","hero-homura":"96506f844ba2","hero-kaguya":"6dd01d730dcb","hero-kurisu":"fd72068f1f65","homura":"4e528c328b6e","kaguya":"47ea809af4c4","kurisu":"54c6ea868463","kyoko":"c6c7743571cb","motoko":"c4c2238cd54b","reina":"99c913ee9e94","shinobu":"17a9d1a5decb","suzune":"10e52c803bd4","victorique":"591d74e07a57","yukino":"ee7ca9688a6e"}}</script>
+  <script id="site-build" type="application/json">{"version":"e510bb0f2cdd","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"5cb8c64e34c0","hero-homura":"b350bfaff037","hero-kurisu":"da74733a540f","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0b13">
   <title>樱桃酒档案馆 · INTJ 女主博览馆</title>
@@ -16,13 +16,13 @@
   <meta property="og:image:alt" content="樱桃酒档案馆首页，晓美焰特展与角色图鉴">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/hero-homura.webp?v=96506f844ba2">
-  <link rel="stylesheet" href="gallery.css?v=e812f27ff375">
+  <link rel="preload" as="image" href="assets/hero-homura.webp?v=b350bfaff037">
+  <link rel="stylesheet" href="gallery.css?v=23121a35834a">
   <script defer src="characters.js?v=7917ef10638a"></script>
   <script defer src="episodes.js?v=62d70f609ea0"></script>
-  <script defer src="translations.js?v=84c893db03d4"></script>
+  <script defer src="translations.js?v=84391908a1aa"></script>
   <script defer src="locale.js?v=81ebeab195b6"></script>
-  <script defer src="gallery.js?v=1f58afd1b54b"></script>
+  <script defer src="gallery.js?v=18aefd3b1fc5"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -78,7 +78,7 @@
 
   <main>
     <section id="feature" class="feature" aria-label="本期特展" aria-roledescription="轮播图">
-      <img id="hero-image" alt="" src="assets/hero-homura.webp?v=96506f844ba2" fetchpriority="high">
+      <img id="hero-image" alt="" src="assets/hero-homura.webp?v=b350bfaff037" fetchpriority="high">
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <div class="eyebrow">
@@ -155,6 +155,15 @@
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
+        <summary><time datetime="2026-12-26">2026.12.26</time><span>1 条更新</span></summary>
+        <article>
+          <h3>角色图鉴换上圆框肖像<time datetime="2026-12-26T00:09:23+08:00">00:09:23</time></h3>
+          <ul>
+            <li>12 位角色的头像和 3 张特展横幅已更新。「关于本馆」新增原画出处和 AI 重绘说明。</li>
+          </ul>
+        </article>
+      </details>
+      <details>
         <summary><time datetime="2026-12-25">2026.12.25</time><span>8 条更新</span></summary>
         <article>
           <h3>新增「即将播出」页面<time datetime="2026-12-25T19:32:32+08:00">19:32:32</time></h3>
@@ -346,7 +355,9 @@
     <h3>怎么查到某一集？</h3>
     <p>在角色档案中切到「剧集时间线」，按播放顺序查看精选集数。点一集只展开那一集，也能按观看进度展开。按事件找集会透露匹配的集数。发糖是对亲密互动的观众解读，不代表官方确认恋爱关系。</p>
     <h3>关于剧情和插画</h3>
-    <p>年份指所列动画的首映或首播年。结局按版本收起。插画使用 AI 绘制，为非官方同人作品，角色及原作权利归各自权利人所有。</p>
+    <p>年份指所列动画的首映或首播年。结局按版本收起。头像与特展横幅取材于动画和游戏官网。四宫辉夜、维多利加、高坂丽奈、堀北铃音和蝴蝶忍的头像经 AI 重绘，细节可能与原画不同。角色及原作权利归各自权利人所有。</p>
+    <h3>原画出处</h3>
+    <div id="art-sources"></div>
     <h3>观展提示</h3>
     <p>按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。离线版无需联网即可浏览，外部资料链接需联网，可能含有剧透。</p>
   </dialog>

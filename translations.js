@@ -1,5 +1,9 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "角色图鉴换上圆框肖像": ["New circular portraits in the gallery","人物図鑑の肖像を丸枠に変更"],
+  "12 位角色的头像和 3 张特展横幅已更新。「关于本馆」新增原画出处和 AI 重绘说明。": ["All 12 portraits and 3 featured banners have been updated. About now lists artwork sources and identifies AI redraws.","12人の肖像と特集バナー3枚を更新しました。サイト案内に原画の出典とAIで描き直した肖像を掲載しました。"],
+  "原画出处": ["Artwork sources","原画の出典"],
+  "年份指所列动画的首映或首播年。结局按版本收起。头像与特展横幅取材于动画和游戏官网。四宫辉夜、维多利加、高坂丽奈、堀北铃音和蝴蝶忍的头像经 AI 重绘，细节可能与原画不同。角色及原作权利归各自权利人所有。": ["Years refer to anime premieres. Endings are grouped by version. Portraits and banners use artwork from official anime and game sites. AI redraws of Kaguya, Victorique, Reina, Suzune and Shinobu may differ from the originals. All rights remain with their owners.","年はアニメの初公開年です。結末は版ごとに開けます。肖像と特集画像にはアニメ・ゲーム公式サイトの素材を使用しています。かぐや、ヴィクトリカ、麗奈、鈴音、しのぶの肖像はAIで描き直したため、細部が原画と異なる場合があります。原作とキャラクターの権利は各権利者に帰属します。"],
   "修复特展切换时的图文错位": ["Keep featured artwork and captions in sync","特集の画像と紹介文のずれを修正"],
   "提前加载特展插画，图片准备好后同步切换角色资料。连续切换时只显示最后选中的角色。": ["Featured illustrations load ahead of time. Each portrait and caption appear together, even when switching quickly.","特集のイラストを先読みし、準備ができたら紹介文と同時に切り替えます。連続で操作しても最後に選んだキャラクターを表示します。"],
   "特展插画加载失败，请重试": ["Couldn’t load the featured illustration. Please try again.","特集の画像を読み込めませんでした。もう一度お試しください。"],
@@ -668,7 +672,6 @@ const translations = {
   "怎么查到某一集？": ["How do I find an episode?","エピソードを探すには？"],
   "在角色档案中切到「剧集时间线」，按播放顺序查看精选集数。点一集只展开那一集，也能按观看进度展开。按事件找集会透露匹配的集数。发糖是对亲密互动的观众解读，不代表官方确认恋爱关系。": ["Open Episodes in a profile. Reveal one entry or read up to your progress. Event filters reveal matching numbers. Sweet moments reflect a viewer’s reading of intimacy and imply no official relationship.","プロフィールの各話年表では1話ずつ、または視聴済みの話まで開けます。出来事の絞り込みは該当話数がわかります。「胸キュン」は視聴者の解釈で、公式の恋愛関係を示すものではありません。"],
   "关于剧情和插画": ["Stories and art","物語とイラスト"],
-  "年份指所列动画的首映或首播年。结局按版本收起。插画使用 AI 绘制，为非官方同人作品，角色及原作权利归各自权利人所有。": ["Years refer to anime premieres. Each ending opens separately. All illustrations are unofficial AI fan art. Rights remain with the original owners.","年はアニメ初公開年です。結末は版ごとに開けます。イラストはAIによる非公式ファンアートで、原作やキャラクターの権利は各権利者に帰属します。"],
   "观展提示": ["Visitor tips","使い方"],
   "按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。离线版无需联网即可浏览，外部资料链接需联网，可能含有剧透。": ["Press / to search, arrows to browse and Esc to close. Favorites stay in this browser. The offline edition works without a connection. External links require one and may contain spoilers.","/で検索、矢印で切り替え、Escで閉じます。お気に入りはブラウザに保存。オフライン版でも外部リンクには通信が必要で、ネタバレを含む場合があります。"],
   "资料来源": ["Sources","参考資料"],

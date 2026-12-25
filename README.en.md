@@ -50,9 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-25 19:32:32 · New Coming soon page
+### 2026-12-26 00:09:23 · New circular portraits in the gallery
 
-- Coming soon lists trailers for full seasons and standalone titles by Japanese release date, with undated titles last. Find episode previews in character profiles.
+- All 12 portraits and 3 featured banners have been updated. About now lists artwork sources and identifies AI redraws.
 
 <!-- updates:end -->
 
@@ -98,4 +98,4 @@ The footer groups personality discussions by source. Each reading, episode and e
 
 Copyright © 2026 Tegasus9 · [GPL-3.0-only](LICENSE)
 
-The offline file includes source and license. Illustrations are unofficial AI fan art. Rights to characters and originals remain with their owners. [Prompts and assets](artwork.md) · [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) · [OFL](assets/OFL.txt)
+The offline file includes source and license. Portraits and banners use art from official anime and game sites. Five portraits are AI redraws. Rights to characters and originals remain with their owners. [Artwork sources and files](artwork.md) · [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) · [OFL](assets/OFL.txt)

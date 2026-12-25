@@ -1,70 +1,20 @@
-# 展馆插画
+# 展馆插画与原画出处
 
-八张静态插画由 ImageGen 生成，供「樱桃酒档案馆」同人展览使用。插画为二次创作，人物造型请以原作为准。页面使用 assets 目录内的 WebP 文件。
+角色肖像采用动画和游戏官网素材，统一裁成圆形，搭配展馆绘制的背景与边框。标有 AI 重绘的肖像可能与原画有细节差异。角色及原作权利归各自权利人所有。代码许可不涵盖这些素材。
 
-| 原图 | 网页使用的文件名（按从左到右、从上到下排列） |
-| --- | --- |
-| homura | hero-homura.webp |
-| kurisu | hero-kurisu.webp |
-| ai | hero-ai.webp |
-| kaguya | hero-kaguya.webp（保留备用） |
-| sheet1 | kurisu.webp, yukino.webp, kaguya.webp, homura.webp |
-| sheet2 | kyoko.webp, ai.webp, victorique.webp |
-| sheet3 | elaina.webp, reina.webp, motoko.webp, suzune.webp |
-| shinobu | shinobu.webp |
+| 角色 | 头像文件 | 原画出处 | 处理方式 |
+| --- | --- | --- | --- |
+| 晓美焰 | homura.webp | [作品官网](https://madokamagicausa.com/chara/) | 裁剪合成 |
+| 牧濑红莉栖 | kurisu.webp | [作品官网](https://steinsgate.jp/phenogram/story/makise.html) | 裁剪合成 |
+| 雪之下雪乃 | yukino.webp | [作品官网](https://oregairu.mages.co.jp/2nd/character/yukinoshitayukino/) | 裁剪合成 |
+| 四宫辉夜 | kaguya.webp | [作品官网](https://kaguyasama-anime.com/character/) | AI 重绘 |
+| 雾切响子 | kyoko.webp | [作品官网](https://www.nbcuni.co.jp/rondorobe/anime/danganronpa/contents/hp0007/index00040000.html) | 裁剪合成 |
+| 灰原哀 | ai.webp | [作品官网](https://www.ytv.co.jp/conan/character/haibara/) | 裁剪合成 |
+| 维多利加·德·布洛瓦 | victorique.webp | [作品官网](https://www.tv-tokyo.co.jp/anime/gosick/chara/) | AI 重绘 |
+| 伊蕾娜 | elaina.webp | [作品官网](https://majotabi.jp/) | 裁剪合成 |
+| 高坂丽奈 | reina.webp | [作品官网](https://tv2nd.anime-eupho.com/sp/character/reina/) | AI 重绘 |
+| 草薙素子 | motoko.webp | [作品官网](https://www.ghostintheshell-sac2045.jp/characters/season1.html) | 裁剪合成 |
+| 堀北铃音 | suzune.webp | [作品官网](https://you-zitsu.com/1st/character/) | AI 重绘 |
+| 蝴蝶忍 | shinobu.webp | [作品官网](https://game.kimetsu.com/hinokami/character/) | AI 重绘 |
 
-## 生成提示词
-
-### shinobu
-
-Vertical 4:5 full-bleed beautifully polished Japanese anime portrait fan art, single Shinobu Kocho from Demon Slayer. Chest up, face centered upper middle, head very slightly tilted, calm knowing closed-mouth smile, direct gaze with large detailed lavender butterfly compound eyes, distinctive black hair pinned up in bun with violet ends and parted long curling side bangs, accurate turquoise and purple butterfly hairpin visible behind her head. High collar dark Demon Slayer Corps uniform with gold button, white butterfly wing haori with delicate black vein lines, mint and pink edging at shoulders. Dreamy violet hanging wisteria at dusk, indigo bokeh and two small glowing butterflies, cool moonlit rim light, clean fine cel shading and luminous eyes, exquisite theatrical anime key visual. Clear face, hairpin fully framed, quieter darker lower quarter for a gallery caption. No words, typography, border, watermark or UI.
-
-### homura
-
-Use case: illustration-story. Create a single spectacular high-end Japanese anime key visual as the edge-to-edge background of an ultrawide museum website banner. Very wide landscape aspect ratio 3:1, ideally 3072x1024. Full bleed illustration only. ABSOLUTELY NO text, titles, letters, logos, UI, frames, labels, credit or watermark.
-Subject: recognizable Homura Akemi from Puella Magi Madoka Magica, her classic magical girl outfit, black headband, very long ink black hair, straight bangs, brilliant detailed amethyst eyes, ivory white and black collared magical girl blouse with violet neck ribbon. An exquisite medium close-up, her torso turned toward the right of the frame with one shoulder towards viewer, her face turned back to look to the left in beautiful determined three-quarter profile, quiet melancholy. Dramatic wind blows her ink black hair in gorgeous long ribbons across the far RIGHT edge, lavender rim light. No hands needed. Character focal point on the right, center of face at x=68% y=43% of the entire image. Large head occupying about 52% image height, crown fully in frame. Show down to chest. Beautiful, true anime proportions.
-Backdrop: an enormous luminous antique openwork astronomical clock in the night sky BEHIND her head and shoulders, thin intricate pale lavender-white luminous Roman numeral clock rim, multiple precise arcs, clock hands, fine filigree, partially cut off by the top; rich deep purple violet starry space and luminous lilac nebula clouds breaking behind her in a spectacular backlight, with a distant fantastical Mitakihara city skyline and spires at night far below. A few scattered black feathers and elegant tiny suspended glass shards floating through the stars. Atmospheric perspective, tiny pinpricks of starlight. Keep LEFT 38% very dark inky indigo night with restrained tiny specks and a few soft drifting feathers for negative space, no focal elements there. Transition naturally with faint clouds, avoid solid flat black. Bottom fades into blue-black night.
-Polished theatrical Japanese anime illustration with delicate clean expressive ink lines, sharp precise cel shading with subtle painterly gradients and luminous highlights, crisp beautiful facial details, sophisticated and refined beautifully detailed animation poster, strong contrast of deep black-violet, periwinkle and radiant icy lilac. No photorealism.
-
-### kurisu
-
-Use case: illustration-story. A single spectacular high-end Japanese anime key visual as an edge-to-edge ultrawide museum website banner, aspect ratio 3:1. Full bleed illustration only. ABSOLUTELY NO text, titles, logos, UI, frames, labels, credit or watermark.
-Subject: Makise Kurisu from Steins;Gate. Her silky flowing long auburn red hair blows to the right, beautiful contemplative violet-blue eyes, slightly furrowed eyebrows with an intelligent skeptical sideways gaze to the left, 3/4 view. Her signature white shirt with red necktie and khaki jacket worn low on her shoulders. Behind her in a dark Akihabara laboratory an enormous vintage Divergence meter with intricate glowing ORANGE NIXIE TUBES in glass and wire, a few bright digits, distant defocused lights of the Tokyo skyline seen through the lab window, dramatic orange golden rays of a setting sun backlighting her hair. Sparkles of dust. Restrained rich burnt orange and amber with midnight inky blue shadows.
-Art direction: A beautiful and refined hand-drawn theatrical Japanese anime illustration with delicate clean expressive ink lines, sharp precise cel shading with subtle painterly gradients and luminous highlights, crisp beautiful facial details, true 2D anime proportions with sophisticated beautiful eyes. No photorealism. Dramatic lighting. Character on the right, center of face x=68% y=43% of entire image, head occupying 50% image height, crown visible. Medium close up portrait showing to the chest. No hands needed. Natural transition into dark environment, keep LEFT 38% very dark near black negative space with only a few specks of light and absolutely no focal elements there for future text.
-
-### ai
-
-参考 ai.webp 制作 3∶1 横幅。灰原哀位于右侧，茶色短发、蓝灰色眼睛，白大褂内搭酒红色高领衫。夜晚的实验室里，玻璃仪器和屏幕透出青色微光，左侧保留暗色空间放置文案。
-
-### kaguya
-
-Use case: illustration-story. A single spectacular high-end Japanese anime key visual as an edge-to-edge ultrawide museum website banner, aspect ratio 3:1. Full bleed illustration only. ABSOLUTELY NO text, titles, logos, UI, frames, labels, credit or watermark.
-Subject: the elegant Shinomiya Kaguya from Kaguya-sama Love is War, perfect iconic design. Shiny black hair tied back with big fluttering red ribbon, long face framing side bangs. Intense ruby red eyes, cool confident calculating gaze directly towards viewer, faint knowing smile. Black Shuchiin academy school dress with broad white sailor collar and narrow red ribbon at neck. A dramatic crimson velvet student council room at dusk with tall arched windows on the right backlighting her silhouette with red light, floating chess pieces, scarlet rose petals, intricate glints of gold. Elegant visual metaphor for love as a chess match. Palette of midnight black, dark wine red, ruby and gold.
-Art direction: A beautiful and refined hand-drawn theatrical Japanese anime illustration with delicate clean expressive ink lines, sharp precise cel shading with subtle painterly gradients and luminous highlights, crisp beautiful facial details, true 2D anime proportions with sophisticated beautiful eyes. No photorealism. Dramatic lighting. Character on the right, center of face x=68% y=43% of entire image, head occupying 50% image height, crown visible. Medium close up portrait showing to the chest. No hands needed. Natural transition into dark environment, keep LEFT 38% very dark near black negative space with only a few specks of light and absolutely no focal elements there for future text.
-
-### sheet1
-
-Use case: illustration-story. Create one beautifully cohesive illustrated portrait quadriptych for an anime museum collection. Canvas PORTRAIT 4:5 aspect ratio ideally 2048 x 2560. An exact two-by-two grid, two columns and two rows, four EQUAL rectangular paintings meeting precisely at the 50% lines horizontally and vertically. The paintings touch with no border or gutters. No text, no typography, no watermarks, no emblems, no logos, no graphic overlay, no margins. Each painting is a separate full-bleed vertical anime character portrait, one subject per panel. Nothing crosses panel boundaries.
-Art direction: gorgeous richly colored premium hand-drawn Japanese anime film key art with confident very fine ink lines, clean cel shading softened with subtle luminous gradients, precise expressive gemstone eyes, sophisticated lighting with colored rims of light illuminating the edges of the hair, painterly atmospheric detailed backgrounds with glowing highlights and soft cinematic depth of field. Detailed, captivating, beautifully composed and true to each iconic character design. No photorealism. In EACH frame: carefully CENTER the character's FACE horizontally, close up head-and-shoulders portrait, top of hair near the top edge but with a bit of headroom, eyes about 37% from top, see down to upper chest. Heads large, face fills the shot. Keep top corners uncluttered. Separate color stories and distinct poses.
-TOP LEFT: Kurisu Makise from Steins;Gate. Lustrous long flowing chestnut red hair, straight fringe parted in her distinctive way, intense violet-blue eyes. Slight turn, glancing to the right with a sharp inquisitive look. Her lab coat over collared white shirt and red narrow tie. Deep burnt orange amber and glowing gold, blurred glass nixie tubes and sunbeams through laboratory blinds.
-TOP RIGHT: Yukino Yukinoshita from Oregairu, long flowing straight raven hair with thin red bows on each side, icy blue eyes, quiet dignified expression turned left, her school uniform charcoal blazer, white shirt and dark red ribbon. Sparkling pale cool blue sunlit classroom window with a few drifting white petals and light blue sky. Blue and cyan.
-BOTTOM LEFT: Kaguya Shinomiya from Kaguya-sama Love is War, sharp scarlet eyes looking forward, black hair with long side locks and her large red ribbon tied behind her head, proud slight smile, Shuchiin black dress with broad white sailor collar and thin red ribbon. Deep red roses, out-of-focus red velvet and falling rose petals. Scarlet and black.
-BOTTOM RIGHT: Homura Akemi from Puella Magi Madoka Magica, dark black hair flowing in wind, black headband, straight bangs, brilliant purple eyes looking back towards viewer, solemn and mysterious. Her magical girl outfit with white and dark violet collar and purple bow. Luminous lavender moon and magic clock gears, floating violet lights, deep purple night.
-
-### sheet2
-
-Use case: illustration-story. Create one beautifully cohesive illustrated portrait quadriptych for an anime museum collection. Canvas PORTRAIT 4:5 aspect ratio ideally 2048 x 2560. An exact two-by-two grid, two columns and two rows, four EQUAL rectangular paintings meeting precisely at the 50% lines horizontally and vertically. The paintings touch with no border or gutters. No text, no typography, no watermarks, no emblems, no logos, no graphic overlay, no margins. Each painting is a separate full-bleed vertical anime character portrait, one subject per panel. Nothing crosses panel boundaries.
-Art direction: gorgeous richly colored premium hand-drawn Japanese anime film key art with confident very fine ink lines, clean cel shading softened with subtle luminous gradients, precise expressive gemstone eyes, sophisticated lighting with colored rims of light illuminating the edges of the hair, painterly atmospheric detailed backgrounds with glowing highlights and soft cinematic depth of field. Detailed, captivating, beautifully composed and true to each iconic character design. No photorealism. In EACH frame: carefully CENTER the character's FACE horizontally, close up head-and-shoulders portrait, top of hair near the top edge but with a bit of headroom, eyes about 37% from top, see down to upper chest. Heads large, face fills the shot. Keep top corners uncluttered. Separate color stories and distinct poses.
-TOP LEFT: Kyoko Kirigiri from Danganronpa. Her distinctive long pale lavender-silver hair, a single thin braid tied by black ribbon along one cheek, violet eyes, black leather jacket over a white collared shirt with tie. Serious and cool detective, black-gloved fingers thoughtfully touching her chin. Dark mauve futuristic courtroom, ultraviolet streaks of light and a little neon magenta.
-TOP RIGHT: Ai Haibara from Detective Conan. Child prodigy, characteristic short layered fluffy light auburn bob with prominent outward flip at the sides, blue-green half-lidded eyes, aloof expression in 3/4 view, white lab coat over burgundy turtleneck. Blurred science lab of brilliant turquoise lights, blue-green monitors and glass beakers.
-BOTTOM LEFT: Victorique de Blois from Gosick. Her extremely long golden blonde hair and perfectly straight bangs, green eyes, black frilly lace bonnet adorned with white lace and small roses, elegant black and white high-collar Victorian gothic dress. A pout, slight tilt of head. Backdrop of a glass conservatory with climbing vines, stacks of ancient books and sparkling afternoon gold light. Pale warm straw gold and forest green.
-（右下角画格暂未使用，提示词另行存档。）
-
-### sheet3
-
-Use case: illustration-story. Create one beautifully cohesive illustrated portrait quadriptych for an anime museum collection. Canvas PORTRAIT 4:5 aspect ratio ideally 2048 x 2560. An exact two-by-two grid, two columns and two rows, four EQUAL rectangular paintings meeting precisely at the 50% lines horizontally and vertically. The paintings touch with no border or gutters. No text, no typography, no watermarks, no emblems, no logos, no graphic overlay, no margins. Each painting is a separate full-bleed vertical anime character portrait, one subject per panel. Nothing crosses panel boundaries.
-Art direction: gorgeous richly colored premium hand-drawn Japanese anime film key art with confident very fine ink lines, clean cel shading softened with subtle luminous gradients, precise expressive gemstone eyes, sophisticated lighting with colored rims of light illuminating the edges of the hair, painterly atmospheric detailed backgrounds with glowing highlights and soft cinematic depth of field. Detailed, captivating, beautifully composed and true to each iconic character design. No photorealism. In EACH frame: carefully CENTER the character's FACE horizontally, close up head-and-shoulders portrait, top of hair near the top edge but with a bit of headroom, eyes about 37% from top, see down to upper chest. Heads large, face fills the shot. Keep top corners uncluttered. Separate color stories and distinct poses.
-TOP LEFT: Elaina from Wandering Witch: The Journey of Elaina. Long, flowing ash-silver hair, bright turquoise-blue eyes, large black witch's hat with a pale lavender band and a pale pink fabric rose on one side, black traveling cloak over a white shirt, gold star brooch. Confident gentle smile. Bright blue sky with clouds and European fantasy town rooftops. Wind and sun.
-TOP RIGHT: Reina Kousaka from Sound! Euphonium. Her very long loose straight silky dark black hair, center parted bangs, amethyst eyes, determined soft gaze to the left, white sailor summer school uniform with a red scarf, a shiny beautiful golden brass trumpet upright beside her face. Backdrop of brilliant golden sunset over a city on a hillside with dozens of warm lights.
-BOTTOM LEFT: Major Motoko Kusanagi from Ghost in the Shell, mature strong adult woman, her iconic short spiky violet layered bob with long side locks, crimson eyes, calm commanding gaze over the shoulder, black high collared tactical armored jacket covering her neck. Backdrop of a rainy neon cyberpunk skyline, fine teal holographic lights, blue and magenta reflect in strands of hair.
-BOTTOM RIGHT: Suzune Horikita from Classroom of the Elite. Long raven-black hair with a tiny thin braid tied with a red ribbon on one side, straight bangs, sharp red eyes, strict and proud expression. Her red school uniform blazer with narrow gold edging, white collar and dark blue bow. Backdrop of glowing warm rose sakura blossoms and the school campus under pink light.
+特展横幅与相应头像取自同一来源，使用横向构图，文件为 hero-homura.webp、hero-kurisu.webp、hero-ai.webp。

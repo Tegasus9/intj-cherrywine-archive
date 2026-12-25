@@ -727,6 +727,19 @@ for (const c of characters) {
 }
 $("#type-sources").innerHTML = [...sources].map(([name, links]) =>
   `<dt>${name}</dt><dd>${links.join("")}</dd>`).join("");
+// 雪乃和蝴蝶忍的肖像与主题色取自不同页面。
+const portraitSources = {
+  yukino: "https://oregairu.mages.co.jp/2nd/character/yukinoshitayukino/",
+  shinobu: "https://game.kimetsu.com/hinokami/character/"
+};
+for (const c of characters) {
+  const link = document.createElement("a");
+  link.href = portraitSources[c.id] || c.colorSource;
+  link.textContent = c.name + " ↗";
+  link.target = "_blank";
+  link.rel = "noopener";
+  $("#art-sources").append(link);
+}
 $("#about-open").onclick = () => {
   about.showModal();
   about.scrollTop = 0;

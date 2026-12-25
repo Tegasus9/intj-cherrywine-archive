@@ -54,9 +54,9 @@
 
 <!-- updates:start -->
 
-### 2026-12-25 19:32:32 · 新增「即将播出」页面
+### 2026-12-26 00:09:23 · 角色图鉴换上圆框肖像
 
-- 「即将播出」按日本档期展示整季和整部作品的预告，待定档的排在最后。单集预告请在角色档案中查看。
+- 12 位角色的头像和 3 张特展横幅已更新。「关于本馆」新增原画出处和 AI 重绘说明。
 
 <!-- updates:end -->
 
@@ -118,4 +118,4 @@
 
 Copyright © 2026 Tegasus9。项目代码采用 [GNU 通用公共许可证第 3 版](LICENSE)（`GPL-3.0-only`）。离线版内嵌完整许可证和项目源代码。
 
-网页插画是 AI 生成的同人作品，详见[生成提示词与文件清单](artwork.md)。角色和原作权利归各自权利人所有。标题字体使用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) 子集，授权文件见 [OFL.txt](assets/OFL.txt)。
+头像和横幅取材于动画及游戏官网，五张头像经 AI 重绘。详见[原画出处与文件清单](artwork.md)。角色和原作权利归各自权利人所有。标题字体使用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) 子集，授权文件见 [OFL.txt](assets/OFL.txt)。

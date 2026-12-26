@@ -500,23 +500,19 @@ function typeSource(url) {
 function biography(c) {
   const count = stories[c.id].reduce((sum, group) => sum + group.episodes.length, 0);
   return `
-    <div class="work">
-      <span class="work-title">${icon("film")}${c.work}</span>
-      ${c.watch?.length ? `<div class="watch-links" role="group" aria-label="${tr("正版观看")}">
-        ${platforms(c).map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer"
-          aria-label="${name} · ${c.work}"><span aria-hidden="true">${url.includes("search") || url.includes("amazon.co.jp/s?") || url === shellGuide ? "↗" : "▶"}</span>${name}${icon("link")}</a>`).join("")}
-      </div>` : ""}
-    </div>
-    ${c.watch?.length ? `<small class="watch-note">${tr("播放权限因地区和会员资格而异 · 站外可能含剧透")}</small>` : ""}
-    <div class="facts">${c.year}${choose(c.id === "motoko" ? " 年上映" : " 年开播", "", "年公開")}<i></i>${choose("日语配音　","Voice (JP) · ","声　")}${c.voice}</div>
-    <button class="guide-shortcut" data-panel="guide">
-      <span class="format-title">${tr("作品构成")}<span>${tr("推荐观看顺序")} ${icon("chevron")}</span></span>
-      ${formatSummary(guides[c.id])}
-    </button>
     <h3>${tr("角色简介")}</h3>
     <p>${c.bio}</p>
     <h3 class="reading-title">${tr("INTJ 解读")} <span>${tr("参考")} ${externalLink(c.typeUrl, typeSource(c.typeUrl))} · ${tr("可能剧透")}</span></h3>
     <p>${c.reading}</p>
+    <button class="guide-shortcut" data-panel="guide">
+      <span class="format-title">${tr("作品构成")}<span>${tr("推荐观看顺序")} ${icon("chevron")}</span></span>
+      ${formatSummary(guides[c.id])}
+    </button>
+    ${c.watch?.length ? `<div class="watch-links" role="group" aria-label="${tr("正版观看")}">
+      ${platforms(c).map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer"
+        aria-label="${name} · ${c.work}"><span aria-hidden="true">${url.includes("search") || url.includes("amazon.co.jp/s?") || url === shellGuide ? "↗" : "▶"}</span>${name}${icon("link")}</a>`).join("")}
+    </div>
+    <small class="watch-note">${tr("播放权限因地区和会员资格而异 · 站外可能含剧透")}</small>` : ""}
     <button class="story-cta" data-panel="episodes">
       ${icon("path")}<span>${tr("沿时间线看她的故事")}<small>${count}${choose(" 集精选 · 剧情默认隐藏"," episodes · Spoilers hidden","話を厳選・ネタバレ非表示")}</small></span>${icon("arrow")}
     </button>`;
@@ -672,18 +668,23 @@ function showProfile(c, sequence) {
     <button class="round dismiss" aria-label="${tr("关闭档案")}" autofocus>${icon("close")}</button>
     <div class="reader">
       <div class="profile-art">
-        <img src="${artwork(c.id)}" alt="${c.name}" class="art-${c.id}">
         ${heartButton(c)}
+        <div class="medallion"><img src="${artwork(c.id)}" alt=""></div>
+        <h2 id="profile-title" class="${c.name.length > 6 ? "long" : ""}">${c.name}</h2>
+        <div class="roman" lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</div>
+        <div class="identity-meta">
+          <span class="theme-color">${tr("主题色")} <code>${c.themeColor}</code></span>
+          <span class="color-source">${externalLink(c.colorSource, tr("取色来源 · 可能剧透"))}</span>
+        </div>
       </div>
       <section class="details">
         <div class="identity">
-          <h2 id="profile-title">${c.name}</h2>
-          <div class="identity-meta">
-            <div class="roman" lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</div>
-            <span class="theme-color">${tr("主题色")} <code>${c.themeColor}</code></span>
-            <span class="color-source">${externalLink(c.colorSource, tr("取色来源 · 可能剧透"))}</span>
+          <div class="work">
+            <span class="work-title">${icon("film")}${c.work}</span>
+            <div class="facts">${c.year}${choose(c.id === "motoko" ? " 年上映" : " 年开播", "", "年公開")}<i></i>${choose("日语配音　","Voice (JP) · ","声　")}${c.voice}</div>
           </div>
-          <label class="region-control">${choose("观看平台","Streaming","配信地域")}
+          <label class="region-control">
+            <span>${choose("观看平台","Streaming","配信地域")}</span>
             <select id="region">
               <option value="cn">${choose("中国大陆","Mainland China","中国本土")}</option>
               <option value="global">${choose("海外","International","海外")}</option>
@@ -697,12 +698,12 @@ function showProfile(c, sequence) {
           </div>
         </div>
         <div class="profile-body"></div>
-        ${viewed.length > 1 ? `<div class="profile-nav">
-          <button class="prev">${icon("chevron")}${tr("上一位")}</button>
-          <span>${pad(viewed.indexOf(c) + 1)} / ${pad(viewed.length)}</span>
-          <button class="next">${tr("下一位")}${icon("chevron")}</button>
-        </div>` : ""}
       </section>
+      ${viewed.length > 1 ? `<div class="profile-nav">
+        <button class="prev">${icon("chevron")}${tr("上一位")}</button>
+        <span>${pad(viewed.indexOf(c) + 1)} / ${pad(viewed.length)}</span>
+        <button class="next">${tr("下一位")}${icon("chevron")}</button>
+      </div>` : ""}
     </div>`;
   const picker = profile.querySelector("#region");
   picker.value = region;

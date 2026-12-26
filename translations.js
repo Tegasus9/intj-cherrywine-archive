@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "调整角色档案弹窗排版": ["Updated the character profile layout","プロフィール画面のレイアウトを調整"],
+  "档案沿用首页的圆形肖像和主题色细框。桌面端分栏展示人物与正文，手机端上下排列。角色简介和 INTJ 解读移到观看入口之前。": ["Profiles now use the same circular portraits and fine colored outlines as the gallery. The portrait sits beside the text on desktop and above it on mobile. The biography and INTJ reading come before streaming links.","プロフィールにも展示室と同じ丸い肖像とテーマカラーの細い枠を使いました。パソコンでは肖像と本文を左右に、スマートフォンでは上下に配置し、人物紹介とINTJ考察を視聴リンクの前に移しました。"],
   "晓美焰特展换回初版横幅": ["Homura Akemi’s first spotlight banner returns","暁美ほむらの特集に初代バナーが復活"],
   "展览大厅重新展示晓美焰在巨钟和城市夜景前回眸的近景。": ["The gallery once again opens with a close-up of Homura looking back against a giant clock and the city lights.","大時計と街の夜景を背に振り返る暁美ほむらのアップが、展示室に戻りました。"],
   "三位特展角色换上场景横幅": ["New scenes for all three spotlights","3人の特集バナーを一新"],

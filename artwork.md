@@ -17,4 +17,12 @@
 | 堀北铃音 | suzune.webp | [作品官网](https://you-zitsu.com/1st/character/) | AI 重绘 |
 | 蝴蝶忍 | shinobu.webp | [作品官网](https://game.kimetsu.com/hinokami/character/) | AI 重绘 |
 
-特展横幅与相应头像取自同一来源，使用横向构图，文件为 hero-homura.webp、hero-kurisu.webp、hero-ai.webp。
+## 特展场景横幅
+
+三张横幅均参考旧版特展中的角色形象，由 AI 重新绘制人物和场景。角色参考来源见上表。构图为本馆设计，细节可能与原作不同。
+
+| 角色 | 横幅文件 | 场景 |
+| --- | --- | --- |
+| 晓美焰 | [hero-homura.webp](assets/hero-homura.webp) | 紫色夜空下的巨钟与城市灯火 |
+| 牧濑红莉栖 | [hero-kurisu.webp](assets/hero-kurisu.webp) | 夕阳穿过实验室百叶窗，照亮示波器和辉光管 |
+| 灰原哀 | [hero-ai.webp](assets/hero-ai.webp) | 雨后黄昏，住宅街的路面映着晚霞 |

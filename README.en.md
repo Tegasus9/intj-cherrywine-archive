@@ -50,9 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-26 00:21:00 · Light mode is here
+### 2026-12-26 17:44:43 · New scenes for all three spotlights
 
-- Use the moon or sun in the top right to switch between light and dark modes. Your browser remembers your choice.
+- Browse the spotlights to see the giant clock behind Homura Akemi, Kurisu Makise’s lab bench and the sunset on Ai Haibara’s walk home from school.
 
 <!-- updates:end -->
 
@@ -98,4 +98,4 @@ The footer groups personality discussions by source. Each reading, episode and e
 
 Copyright © 2026 Tegasus9 · [GPL-3.0-only](LICENSE)
 
-The offline file includes source and license. Portraits and banners use art from official anime and game sites. Five portraits are AI redraws. Rights to characters and originals remain with their owners. [Artwork sources and files](artwork.md) · [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) · [OFL](assets/OFL.txt)
+The offline file includes source and license. Character designs reference official anime and game artwork. Five portraits and all three spotlight scenes were redrawn using AI. Rights to characters and originals remain with their owners. [Artwork sources and files](artwork.md) · [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) · [OFL](assets/OFL.txt)

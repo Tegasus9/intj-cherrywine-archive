@@ -153,17 +153,16 @@ nav [aria-current]::after {
   z-index: -2;
 }
 #hero-image {
-  width: 124%;
-  left: -16%;
   object-fit: cover;
-  object-position: 77% top;
+  object-position: 65% top;
 }
+#hero-image[data-character="ai"] { object-position: 75% top; }
 .feature::after {
   content: "";
   z-index: -1;
   background:
-    linear-gradient(90deg, #171122ed, #23173070 36%, transparent 65%),
-    linear-gradient(0deg, #160e23a6, transparent 27%);
+    linear-gradient(90deg, #110c20a8, #17112380 31%, transparent 58%),
+    linear-gradient(0deg, #10091e85, transparent 22%);
 }
 .hero-inner {
   position: relative;
@@ -741,6 +740,14 @@ dialog p { color: var(--secondary, #c4c0d1); font-size: 14px; line-height: 1.95;
   .sorting::before { margin-right: 8px; }
   .caption span { font-size: 13px; }
 }
+/* 平板裁去横幅左侧留白后，给文字下方的钟面和晚霞压暗。 */
+@media (min-width: 681px) and (max-width: 1100px) {
+  .feature::after {
+    background:
+      linear-gradient(90deg, #100c21d9, #100c21a8 43%, transparent 65%),
+      linear-gradient(0deg, #10091e99, transparent 22%);
+  }
+}
 @media (max-width: 960px) {
   :root { --bar: 66px; }
   .bar-content { gap: 12px; }
@@ -792,16 +799,16 @@ dialog p { color: var(--secondary, #c4c0d1); font-size: 14px; line-height: 1.95;
   .medallion { width: 74%; }
   .feature { border-radius: 14px; }
   #hero-image {
-    width: 100%;
-    height: 315px;
-    left: 0;
-    object-position: 77% 6%;
-    mask-image: linear-gradient(black 55%, transparent);
+    height: clamp(235px, 62vw, 265px);
+    object-position: 77% top;
+    mask-image: linear-gradient(black 62%, transparent);
   }
+  #hero-image[data-character="kurisu"] { object-position: 71% top; }
+  #hero-image[data-character="ai"] { object-position: 84% top; }
   .feature::after {
     background:
-      linear-gradient(180deg, transparent 143px, #181122bc 222px, #181122 328px),
-      linear-gradient(75deg, #18112299, transparent 70%);
+      linear-gradient(180deg, transparent 140px, #18112288 210px, #181122 265px),
+      linear-gradient(65deg, #181122a8, transparent 65%);
   }
   .hero-inner { align-items: flex-end; min-height: 450px; }
   .hero-copy { width: 100%; max-width: none; padding-block: 178px 21px; }

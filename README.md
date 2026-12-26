@@ -54,9 +54,9 @@
 
 <!-- updates:start -->
 
-### 2026-12-26 00:21:00 · 新增亮色主题
+### 2026-12-26 17:44:43 · 三位特展角色换上场景横幅
 
-- 点击右上角的月亮或太阳，在亮色和深色之间切换。浏览器会记住你的选择。
+- 在展览大厅切换特展，看看晓美焰身后的巨钟、牧濑红莉栖的实验台和灰原哀放学路上的晚霞。
 
 <!-- updates:end -->
 
@@ -118,4 +118,4 @@
 
 Copyright © 2026 Tegasus9。项目代码采用 [GNU 通用公共许可证第 3 版](LICENSE)（`GPL-3.0-only`）。离线版内嵌完整许可证和项目源代码。
 
-头像和横幅取材于动画及游戏官网，五张头像经 AI 重绘。详见[原画出处与文件清单](artwork.md)。角色和原作权利归各自权利人所有。标题字体使用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) 子集，授权文件见 [OFL.txt](assets/OFL.txt)。
+角色形象参考动画及游戏官网，五张头像和三张特展场景横幅经 AI 重绘。详见[原画出处与文件清单](artwork.md)。角色和原作权利归各自权利人所有。标题字体使用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) 子集，授权文件见 [OFL.txt](assets/OFL.txt)。

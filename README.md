@@ -54,9 +54,9 @@
 
 <!-- updates:start -->
 
-### 2026-12-26 17:44:43 · 三位特展角色换上场景横幅
+### 2026-12-26 17:51:24 · 晓美焰特展换回初版横幅
 
-- 在展览大厅切换特展，看看晓美焰身后的巨钟、牧濑红莉栖的实验台和灰原哀放学路上的晚霞。
+- 展览大厅重新展示晓美焰在巨钟和城市夜景前回眸的近景。
 
 <!-- updates:end -->
 
@@ -118,4 +118,4 @@
 
 Copyright © 2026 Tegasus9。项目代码采用 [GNU 通用公共许可证第 3 版](LICENSE)（`GPL-3.0-only`）。离线版内嵌完整许可证和项目源代码。
 
-角色形象参考动画及游戏官网，五张头像和三张特展场景横幅经 AI 重绘。详见[原画出处与文件清单](artwork.md)。角色和原作权利归各自权利人所有。标题字体使用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) 子集，授权文件见 [OFL.txt](assets/OFL.txt)。
+角色形象参考动画及游戏官网，五张头像经 AI 重绘，三张特展场景横幅由 AI 生成或重绘。详见[原画出处与文件清单](artwork.md)。角色和原作权利归各自权利人所有。标题字体使用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) 子集，授权文件见 [OFL.txt](assets/OFL.txt)。

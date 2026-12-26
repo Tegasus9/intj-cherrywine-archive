@@ -19,10 +19,10 @@
 
 ## 特展场景横幅
 
-三张横幅均参考旧版特展中的角色形象，由 AI 重新绘制人物和场景。角色参考来源见上表。构图为本馆设计，细节可能与原作不同。
+晓美焰沿用[展馆初版](https://github.com/Tegasus9/intj-cherrywine-archive/blob/ba67b8d/artwork.md#homura)的 AI 生成插画。牧濑红莉栖和灰原哀的横幅参考旧版特展中的角色形象，由 AI 重新绘制人物和场景。三张插画的细节均可能与原作不同。
 
 | 角色 | 横幅文件 | 场景 |
 | --- | --- | --- |
-| 晓美焰 | [hero-homura.webp](assets/hero-homura.webp) | 紫色夜空下的巨钟与城市灯火 |
+| 晓美焰 | [hero-homura.webp](assets/hero-homura.webp) | 晓美焰回眸的近景，身后是紫色星空、巨钟和城市夜景 |
 | 牧濑红莉栖 | [hero-kurisu.webp](assets/hero-kurisu.webp) | 夕阳穿过实验室百叶窗，照亮示波器和辉光管 |
 | 灰原哀 | [hero-ai.webp](assets/hero-ai.webp) | 雨后黄昏，住宅街的路面映着晚霞 |

@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "晓美焰特展换回初版横幅": ["Homura Akemi’s first spotlight banner returns","暁美ほむらの特集に初代バナーが復活"],
+  "展览大厅重新展示晓美焰在巨钟和城市夜景前回眸的近景。": ["The gallery once again opens with a close-up of Homura looking back against a giant clock and the city lights.","大時計と街の夜景を背に振り返る暁美ほむらのアップが、展示室に戻りました。"],
   "三位特展角色换上场景横幅": ["New scenes for all three spotlights","3人の特集バナーを一新"],
   "在展览大厅切换特展，看看晓美焰身后的巨钟、牧濑红莉栖的实验台和灰原哀放学路上的晚霞。": ["Browse the spotlights to see the giant clock behind Homura Akemi, Kurisu Makise’s lab bench and the sunset on Ai Haibara’s walk home from school.","展示室で特集を切り替えると、暁美ほむらの背後に浮かぶ大時計、牧瀬紅莉栖の実験台、灰原哀の帰り道を彩る夕焼けが楽しめます。"],
   "调整特展与角色图鉴排版": ["Updated the spotlight and character gallery layout","特集とキャラクター図鑑のレイアウトを調整"],
@@ -9,7 +11,7 @@ const translations = {
   "角色图鉴换上圆框肖像": ["New circular portraits in the gallery","人物図鑑の肖像を丸枠に変更"],
   "12 位角色的头像和 3 张特展横幅已更新。「关于本馆」新增原画出处和 AI 重绘说明。": ["All 12 portraits and 3 featured banners have been updated. About now lists artwork sources and identifies AI redraws.","12人の肖像と特集バナー3枚を更新しました。サイト案内に原画の出典とAIで描き直した肖像を掲載しました。"],
   "原画出处": ["Artwork sources","原画の出典"],
-  "年份指所列动画的首映或首播年。结局按版本收起。角色形象参考动画和游戏官网的原画。四宫辉夜、维多利加、高坂丽奈、堀北铃音和蝴蝶忍的头像，以及三张特展场景横幅均经 AI 重绘，细节可能与原作不同。角色及原作权利归各自权利人所有。": ["Years refer to anime premieres. Endings are grouped by version. Character designs reference official anime and game artwork. The portraits of Kaguya, Victorique, Reina, Suzune and Shinobu and all three spotlight scenes were redrawn using AI. Details may differ from the originals. All rights remain with their owners.","年はアニメの初公開年です。結末は版ごとに開けます。キャラクターの姿はアニメ・ゲーム公式サイトの原画を参考にしています。かぐや、ヴィクトリカ、麗奈、鈴音、しのぶの肖像と特集バナー3枚はAIで描き直したため、細部が原作と異なる場合があります。原作とキャラクターの権利は各権利者に帰属します。"],
+  "年份指所列动画的首映或首播年。结局按版本收起。角色形象参考动画和游戏官网的原画。四宫辉夜、维多利加、高坂丽奈、堀北铃音和蝴蝶忍的头像经 AI 重绘。三张特展横幅由 AI 生成或重绘，细节可能与原作不同。角色及原作权利归各自权利人所有。": ["Years refer to anime premieres. Endings are grouped by version. Character designs reference official anime and game artwork. The portraits of Kaguya, Victorique, Reina, Suzune and Shinobu were redrawn using AI. All three spotlight scenes were generated or redrawn using AI. Details may differ from the originals. All rights remain with their owners.","年はアニメの初公開年です。結末は版ごとに開けます。キャラクターの姿はアニメ・ゲーム公式サイトの原画を参考にしています。かぐや、ヴィクトリカ、麗奈、鈴音、しのぶの肖像はAIで描き直しました。特集バナー3枚はAIで生成または再描画したため、細部が原作と異なる場合があります。原作とキャラクターの権利は各権利者に帰属します。"],
   "修复特展切换时的图文错位": ["Keep featured artwork and captions in sync","特集の画像と紹介文のずれを修正"],
   "提前加载特展插画，图片准备好后同步切换角色资料。连续切换时只显示最后选中的角色。": ["Featured illustrations load ahead of time. Each portrait and caption appear together, even when switching quickly.","特集のイラストを先読みし、準備ができたら紹介文と同時に切り替えます。連続で操作しても最後に選んだキャラクターを表示します。"],
   "特展插画加载失败，请重试": ["Couldn’t load the featured illustration. Please try again.","特集の画像を読み込めませんでした。もう一度お試しください。"],

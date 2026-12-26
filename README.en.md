@@ -50,9 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-26 17:44:43 · New scenes for all three spotlights
+### 2026-12-26 17:51:24 · Homura Akemi’s first spotlight banner returns
 
-- Browse the spotlights to see the giant clock behind Homura Akemi, Kurisu Makise’s lab bench and the sunset on Ai Haibara’s walk home from school.
+- The gallery once again opens with a close-up of Homura looking back against a giant clock and the city lights.
 
 <!-- updates:end -->
 
@@ -98,4 +98,4 @@ The footer groups personality discussions by source. Each reading, episode and e
 
 Copyright © 2026 Tegasus9 · [GPL-3.0-only](LICENSE)
 
-The offline file includes source and license. Character designs reference official anime and game artwork. Five portraits and all three spotlight scenes were redrawn using AI. Rights to characters and originals remain with their owners. [Artwork sources and files](artwork.md) · [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) · [OFL](assets/OFL.txt)
+The offline file includes source and license. Character designs reference official anime and game artwork. Five portraits were redrawn using AI. All three spotlight scenes were generated or redrawn using AI. Rights to characters and originals remain with their owners. [Artwork sources and files](artwork.md) · [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC) · [OFL](assets/OFL.txt)

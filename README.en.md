@@ -50,9 +50,11 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-26 18:27:18 · Favorites now shows release years, and source links include portraits
+### 2026-12-26 19:41:33 · Spotlight portraits, illustrated profiles and episode bookmarks
 
-- Favorites centers the portraits and lists the year each title first aired or premiered. The journal now uses a timeline. Look for portraits in About and Sources to find the original artwork and personality discussions.
+- Pick a portrait or swipe on mobile to change the spotlight. Each of the 12 profiles has its own illustration. Watch guides and timelines put titles and episode numbers first.
+- Copy a link to the current section beside the title. Use Back to return to your list. In Coming soon, a portrait opens the profile and a separate link opens the trailer.
+- Bookmark an episode or use “Reveal up to…” to save one place per character in this browser. Return from the profile or Favorites with plot details still hidden.
 
 <!-- updates:end -->
 
@@ -65,10 +67,14 @@ Open **Watch order** for TV seasons, films, OVAs and specials. Dates are Japanes
 1. In **Episodes**, select a number to reveal only that entry, including tags and sources. Streaming buttons leave the plot closed.
 2. **Reveal up to…** includes earlier seasons in list order. Only selected episodes appear, so choose the last one you finished.
 3. Event filters expose matching numbers, even with descriptions closed. Set progress first. No match only means the selection has no entry. Death refers to the featured character on that route. Unresolved fates have a separate tag. Sweet moments are fan interpretations.
-4. **Hide all** resets progress and filters. Changing tabs or characters or closing the profile also hides spoilers. Endings open individually.
+4. **Reveal up to…** saves the selected episode. You can also tap a bookmark beside an episode to save your place without opening it. Each character has one bookmark. Tap it again to remove it. **Hide all** resets the current view and filters but keeps your bookmark. Changing tabs or characters or closing the profile hides spoilers. Endings open individually.
 5. Conan uses Japanese numbering. Kaguya S3 uses the 13-episode cut. Motoko’s timeline follows S.A.C. S1, separate from the 1995 film.
 
 ## Browsing
+
+Choose a spotlight portrait or swipe the banner on mobile. In Coming soon, portraits open profiles and trailer links open videos. The link icon by a title copies the current section, such as [Homura’s episodes](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en#profile/homura/episodes). Links include language and streaming region. Bookmarks and open spoilers stay private. Back takes you to the list you came from.
+
+Bookmarks stay in this browser. **Go to bookmark** or the shortcut in Favorites takes you to the episode number with the story still hidden.
 
 Browse by anime premiere year, which can precede a character’s debut. Press `/` to search names, aliases, titles or voice actors across languages. Enter opens the first match, arrows browse, Esc closes. Favorites are saved in this browser and may be lost when clearing site data, moving files or changing devices.
 
@@ -79,6 +85,8 @@ Browse by anime premiere year, which can precede a character’s debut. Press `/
 ### Local preview and new profiles
 
 Open [index.html](index.html) directly. Building requires Node.js with no extra packages.
+
+To refresh screenshots in all three languages, run [`node scripts/previews.mjs`](scripts/previews.mjs) with Playwright and Chromium installed. Add `--edge` to use a local Edge installation. The script captures the desktop and mobile home pages and a spoiler-free timeline with the browser offline.
 
 1. Add a unique ID to [characters.js](characters.js), a profile, personality source, genres from [gallery.js](gallery.js), watch links and endings as version, text and source URL.
 2. Under the same ID in [episodes.js](episodes.js), fill guides and chronological story groups. Each episode has a number, space-separated tags, heading, summary and optional source overriding the season source. Use Bilibili season or episode numbers, Crunchyroll video IDs or full URLs. For split episodes link the first part and set platformNumbers.

@@ -1,5 +1,11 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "刷新三语展示图": ["New screenshots in all three languages","3言語のスクリーンショットを更新"],
+  "调整窄屏搜索提示，更新三语 README 的九张展示图。新增截图脚本，保存前检查页面宽度和剧情收起状态。": ["Shortened search hints on narrow screens and refreshed nine README screenshots. The new capture script checks for horizontal overflow and exposed spoilers before saving.","狭い画面の検索欄に短い案内を表示し、3言語のREADMEの画像9枚を更新しました。新しい撮影スクリプトは保存前に横幅のはみ出しとあらすじの非表示を確認します。"],
+  "特展换人、角色专属纹样与追番书签": ["Spotlight portraits, illustrated profiles and episode bookmarks","特集の切り替え、人物ごとの装飾と視聴しおり"],
+  "点击小肖像或在手机上左右滑动即可切换特展。十二位角色的档案各有一套纹样，观看顺序和剧集时间线优先展示片名与集号。": ["Pick a portrait or swipe on mobile to change the spotlight. Each of the 12 profiles has its own illustration. Watch guides and timelines put titles and episode numbers first.","小さな肖像を選ぶか、スマホで左右にスワイプして特集を切り替えられます。12人の人物紹介をそれぞれのモチーフで飾り、視聴順と各話年表では作品名と話数を読みやすくしました。"],
+  "用作品名旁的链接按钮分享当前栏目。浏览器返回键可以回到原列表。「即将播出」的肖像打开档案，预告链接单独播放。": ["Copy a link to the current section beside the title. Use Back to return to your list. In Coming soon, a portrait opens the profile and a separate link opens the trailer.","作品名の横のリンクボタンで現在の欄を共有でき、ブラウザの戻る操作で元の一覧に戻れます。放送・公開予定では肖像から人物紹介へ、予告リンクから動画へ移動できます。"],
+  "点击集号旁的书签或按进度展开，可在当前浏览器为每位角色记录一集。从档案或收藏回到书签，剧情默认收起。": ["Bookmark an episode or use “Reveal up to…” to save one place per character in this browser. Return from the profile or Favorites with plot details still hidden.","話数の横のしおりか「進み具合で開く」で、人物ごとに1話ずつブラウザに記録できます。人物紹介やお気に入りから戻ってもあらすじは閉じたままです。"],
   "收藏页标出作品年份，来源目录配上角色肖像": ["Favorites now shows release years, and source links include portraits","お気に入りに初放送・公開年を、出典一覧にキャラクターの肖像を追加"],
   "「我的收藏」居中展示角色，作品名旁标出首播或首映年份。馆藏日志按时间线排版，在「关于本馆」和「资料来源」中可以按肖像查找原画与人格讨论。": ["Favorites centers the portraits and lists the year each title first aired or premiered. The journal now uses a timeline. Look for portraits in About and Sources to find the original artwork and personality discussions.","お気に入りでは肖像を中央に並べ、作品名の横に初放送・公開年を表示します。更新記録は時系列で読みやすく整理しました。当館案内と参考資料では、肖像を目印に原画や性格タイプの考察を探せます。"],
   "作品年表按年份分组，即将播出页突出档期": ["Titles grouped by year and release dates highlighted in Coming soon","年表を年ごとに整理し、放送・公開予定の日程を見やすくしました"],
@@ -687,7 +693,9 @@ const translations = {
   "在角色档案中切到「剧集时间线」，按播放顺序查看精选集数。点一集只展开那一集，也能按观看进度展开。按事件找集会透露匹配的集数。发糖是对亲密互动的观众解读，不代表官方确认恋爱关系。": ["Open Episodes in a profile. Reveal one entry or read up to your progress. Event filters reveal matching numbers. Sweet moments reflect a viewer’s reading of intimacy and imply no official relationship.","プロフィールの各話年表では1話ずつ、または視聴済みの話まで開けます。出来事の絞り込みは該当話数がわかります。「胸キュン」は視聴者の解釈で、公式の恋愛関係を示すものではありません。"],
   "关于剧情和插画": ["Stories and art","物語とイラスト"],
   "观展提示": ["Visitor tips","使い方"],
-  "按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。离线版无需联网即可浏览，外部资料链接需联网，可能含有剧透。": ["Press / to search, arrows to browse and Esc to close. Favorites stay in this browser. The offline edition works without a connection. External links require one and may contain spoilers.","/で検索、矢印で切り替え、Escで閉じます。お気に入りはブラウザに保存。オフライン版でも外部リンクには通信が必要で、ネタバレを含む場合があります。"],
+  "怎么接着看？": ["How do I pick up where I left off?","続きから見るには？"],
+  "点集号旁的书签，或用「按进度展开」记下看到哪一集。每位角色保留一个书签，点「回到书签」只定位到集号，剧情仍由你展开。作品名旁的链接按钮可分享当前栏目，不含个人进度。": ["Tap the bookmark beside an episode or use “Reveal up to…” to save one place per character. “Go to bookmark” takes you to the episode without opening the plot. The link button by the title shares the current section and keeps your progress private.","話数の横のしおり、または「進み具合で開く」で、人物ごとに1か所ずつ視聴位置を記録できます。「しおりへ移動」は話数までの移動のみで、あらすじは開きません。作品名の横のリンクボタンで現在の欄を共有できます。視聴位置は含まれません。"],
+  "按 / 搜索，方向键切换特展或档案，Esc 关闭。手机可左右滑动特展。收藏和书签保存在当前浏览器。离线版无需联网即可浏览，外部资料链接需联网，可能含有剧透。": ["Press / to search, arrows to browse and Esc to close. Swipe the spotlight on mobile. Favorites and bookmarks stay in this browser. The offline edition works without a connection. External links require one and may contain spoilers.","/で検索、矢印で切り替え、Escで閉じます。スマホでは特集を左右にスワイプできます。お気に入りとしおりはブラウザに保存されます。オフライン版でも外部リンクには通信が必要で、ネタバレを含む場合があります。"],
   "资料来源": ["Sources","参考資料"],
   "INTJ 分类参考社区投票与评论文章，解读文字由本馆撰写。投票结果可能变化。": ["We write our own readings using community votes and essays as references. Poll results can change.","投票や評論を参考に当館が執筆しました。投票結果は変動します。"],
   "点击角色名查看对应的人格讨论。站外内容可能含剧透。": ["Select a character to read the discussion. External links may contain spoilers.","名前から議論を開けます。リンク先はネタバレ注意。"],

@@ -92,7 +92,7 @@ const metadata = JSON.stringify({version, images}).replaceAll("<", "\\u003c");
 const index = page.replace("<!-- site-build -->", () => `<script id="site-build" type="application/json">${metadata}</script>`);
 
 const css = read("gallery.css").replace("assets/serif-sc.ttf", asData("serif-sc.ttf", "font/ttf"));
-const script = [`window.inlineArt = ${JSON.stringify(art)};`, read("characters.js"), read("episodes.js"), read("translations.js"), read("locale.js"), read("gallery.js")].join("\n");
+const script = [`window.inlineArt = ${JSON.stringify(art)};`, read("characters.js"), read("episodes.js"), read("translations.js"), read("locale.js"), read("vignettes.js"), read("gallery.js")].join("\n");
 const output = template
   .replace(/\s*<!-- site-build -->/, "")
   .replace("</head>", () => `<!-- Project code © 2026 Tegasus9 · SPDX-License-Identifier: GPL-3.0-only\n${read("LICENSE")}-->\n</head>`)

@@ -62,6 +62,8 @@ const infoDialogs = [about, journal, sourceDialog];
 const query = $("#query");
 const sort = $("#sort-by");
 const storageKey = "intj-gallery.favorites.v1";
+const bookmarkKey = id => "intj-gallery.bookmark.v1." + id;
+const bookmarks = new Map();
 let favorites = new Set();
 let currentPage;
 let genre = filters[0];
@@ -70,6 +72,7 @@ let requestedSlide = 0;
 let slideRequest = 0;
 let viewed = [];
 let currentProfile;
+let regionChanged = false;
 let toastTimeout;
 let shown = [];
 
@@ -78,8 +81,49 @@ try {
   if (Array.isArray(ids)) favorites = new Set(ids);
 } catch { /* 收藏仍可在本次浏览中使用。 */ }
 
+function episodeLabel(ep) {
+  return choose("第 " + ep + " 集", "Ep. " + ep, "第" + ep + "話");
+}
+
+// 只用季和原版集号定位，不保存剧情、筛选条件或分集外链。数据增删后仍只认原来的集数。
+function episodeMark(c, group, ep) {
+  const episode = episodeLabel(ep);
+  return {
+    key: JSON.stringify([group.seasonKey, ep]),
+    label: stories[c.id].length > 1 ? group.season + " · " + episode : episode
+  };
+}
+for (const c of characters) {
+  let saved;
+  try { saved = localStorage.getItem(bookmarkKey(c.id)); } catch { continue; }
+  if (!saved) continue;
+  for (const group of stories[c.id]) {
+    for (const [ep] of group.episodes) {
+      const mark = episodeMark(c, group, ep);
+      if (mark.key === saved) bookmarks.set(c.id, mark);
+    }
+  }
+}
+
+function saveBookmark(c, mark) {
+  if (mark) bookmarks.set(c.id, mark);
+  else bookmarks.delete(c.id);
+  let message = mark
+    ? choose("已保存追番书签", "Episode bookmarked", "しおりを保存しました")
+    : choose("已移除追番书签", "Bookmark removed", "しおりを削除しました");
+  try {
+    if (mark) localStorage.setItem(bookmarkKey(c.id), mark.key);
+    else localStorage.removeItem(bookmarkKey(c.id));
+  } catch {
+    message += tr("，仅本次浏览有效");
+  }
+  if (currentPage === "favorites") renderCollection();
+  toast(message);
+}
+
 function toast(message) {
-  const el = $("#toast");
+  const el = profile.open ? profile.querySelector(".profile-toast") : $("#toast");
+  $(".visible[role=status]")?.classList.remove("visible");
   el.textContent = message;
   el.classList.add("visible");
   clearTimeout(toastTimeout);
@@ -133,14 +177,16 @@ function characterTheme({ themeColor }) {
   return `--deep:rgb(${deep.join(",")});--theme:${themeColor};--bright:rgb(${text.join(",")});--theme-ink:${ink}`;
 }
 
-// 保留已加载的图片节点，切换时不再给正在显示的图片更换 src。
+// 复用三张插画，淡入新横幅期间保留原图。
+const feature = $("#feature");
 const heroImages = featured.map((c, i) => {
   const image = i === 0 ? $("#hero-image") : new Image();
+  image.className = "hero-art";
   image.alt = "";
   image.dataset.character = c.id;
   if (i !== 0) image.fetchPriority = "low";
   if (!image.hasAttribute("src")) image.src = artwork("hero-" + c.id);
-  if (i !== 0) image.decode().catch(() => {}); // 预热失败时允许点击重试
+  if (i !== 0) feature.insertBefore(image, feature.querySelector(".hero-inner"));
   return image;
 });
 
@@ -148,7 +194,6 @@ async function showSlide(index) {
   const target = (index + featured.length) % featured.length;
   requestedSlide = target;
   const request = ++slideRequest;
-  const feature = $("#feature");
   if (target === slide) {
     feature.removeAttribute("aria-busy");
     return;
@@ -166,9 +211,8 @@ async function showSlide(index) {
     return;
   }
   if (request !== slideRequest) return;
-  // 解码完成后在同一次绘制中替换插画、文案、档案和收藏目标。
+  heroImages[slide].removeAttribute("id");
   image.id = "hero-image";
-  $("#hero-image").replaceWith(image);
   slide = target;
   renderSlide();
   feature.removeAttribute("aria-busy");
@@ -176,17 +220,34 @@ async function showSlide(index) {
 
 function renderSlide() {
   const c = featured[slide];
-  $("#feature").style.cssText = characterTheme(c);
+  feature.style.cssText = characterTheme(c);
   $("#feature-info").innerHTML = `
     <h1>${c.name}</h1>
     <div class="roman" lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</div>
     <div class="work">${icon("film")}${c.work}<i></i>${c.year}</div>
     <p>${c.feature.join(" <br>")}</p>`;
   $("#feature-heart").dataset.heart = c.id;
+  $("#feature-open").href = profileHash(c);
+  $("#feature-open").dataset.id = c.id;
   $("#current-slide").textContent = pad(slide + 1);
   $("#track").querySelectorAll("button").forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === slide)));
   syncHearts();
 }
+
+// 只接管横幅空白处的单指横滑，保留纵向滚动、双指缩放和按钮点击。
+let swipeStart;
+feature.addEventListener("pointerdown", event => {
+  swipeStart = event.isPrimary && event.pointerType === "touch" && !event.target.closest("button, a")
+    ? {x: event.clientX, y: event.clientY, id: event.pointerId} : null;
+});
+feature.addEventListener("pointercancel", () => { swipeStart = null; });
+feature.addEventListener("pointerup", event => {
+  if (swipeStart?.id !== event.pointerId) return;
+  const dx = event.clientX - swipeStart.x;
+  const dy = event.clientY - swipeStart.y;
+  swipeStart = null;
+  if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 1.6)) step(dx < 0 ? 1 : -1);
+});
 
 function normalize(text) {
   return text.normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
@@ -253,17 +314,19 @@ function medallion(c) {
 }
 
 function card(c) {
+  const mark = currentPage === "favorites" && bookmarks.get(c.id);
   return `
     <article class="card" style="${characterTheme(c)}">
-      <button class="portrait" data-id="${c.id}" aria-label="${c.name} · ${c.work}">
+      <a class="portrait" href="${profileHash(c)}" data-id="${c.id}" aria-haspopup="dialog" aria-label="${c.name} · ${c.work}">
         ${medallion(c)}
         <span class="caption">
           <strong class="${c.name.length > 6 ? "long" : ""}">${c.name}</strong>
           ${currentPage === "favorites" ? `<small lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</small>
           <span>${c.work} · ${c.year}</span>` : `<span>${c.work}</span>`}
         </span>
-      </button>
+      </a>
       ${heartButton(c)}
+      ${mark ? `<a class="saved-episode" href="${profileHash(c, "episodes")}" data-id="${c.id}" data-section="episodes" data-resume aria-haspopup="dialog" aria-label="${c.name} · ${mark.label}">${icon("bookmark")}${mark.label}</a>` : ""}
     </article>`;
 }
 
@@ -271,7 +334,7 @@ function timelineEntry(c, index, entries) {
   const sameYear = entries[index - 1]?.year === c.year;
   return `
     <article class="year-entry${sameYear ? " same-year" : ""}" style="${characterTheme(c)}">
-      <button class="year-work" data-id="${c.id}">
+      <a class="year-work" href="${profileHash(c)}" data-id="${c.id}" aria-haspopup="dialog">
         <time>${c.year}</time>
         ${medallion(c)}
         <span class="year-copy">
@@ -280,7 +343,7 @@ function timelineEntry(c, index, entries) {
         </span>
         <small>${c.genres.map(tr).join(" · ")}</small>
         ${icon("chevron")}
-      </button>
+      </a>
       ${heartButton(c)}
     </article>`;
 }
@@ -291,9 +354,17 @@ function resetSearch() {
   renderCollection();
 }
 
-function navigate() {
-  const hash = location.hash.slice(1);
-  currentPage = ["years", "upcoming", "favorites"].includes(hash) ? hash : "home";
+// 给窄屏留出输入空间，读屏软件仍会读出完整的搜索范围。
+function fitSearchHint() {
+  if (query.clientWidth < 120) query.placeholder = choose("搜索", "Search", "検索");
+  else if (currentPage === "upcoming") query.placeholder = choose("搜索预告", "Search trailers", "予告を検索");
+  else if (lang === "en" && currentPage !== "favorites" && query.clientWidth < 160) query.placeholder = "Title or name";
+  else query.placeholder = query.getAttribute("aria-label");
+}
+new ResizeObserver(fitSearchHint).observe(query);
+
+function showPage(page) {
+  currentPage = page;
   document.querySelectorAll("nav a").forEach(a => {
     if (a.dataset.page === currentPage) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -302,9 +373,79 @@ function navigate() {
   const timeline = currentPage === "years";
   for (const opt of sort.options) opt.hidden = timeline && ["curated", "name"].includes(opt.value);
   sort.value = timeline ? "oldest" : "curated";
-  query.placeholder = currentPage === "upcoming" ? tr("搜索预告、角色或作品") : currentPage === "favorites" ? tr("搜索我的收藏") : tr("搜索角色或作品");
+  query.setAttribute("aria-label", currentPage === "upcoming" ? tr("搜索预告、角色或作品") : currentPage === "favorites" ? tr("搜索我的收藏") : tr("搜索角色或作品"));
+  fitSearchHint();
   resetSearch();
   window.scrollTo(0, 0);
+}
+
+// 打开档案只新增一条历史记录。切换角色、栏目直接更新该条，返回即回到原列表。
+const galleryTitle = document.title;
+function profileHash(c, panel = "bio") {
+  return "#profile/" + c.id + (panel === "bio" ? "" : "/" + panel);
+}
+
+function readProfile() {
+  const route = /^#profile\/([a-z0-9-]+)(?:\/(bio|guide|episodes|endings))?$/.exec(location.hash);
+  const character = route && characters.find(c => c.id === route[1]);
+  return character ? {character, panel: route[2] || "bio"} : null;
+}
+
+function openProfile(c, panel = "bio") {
+  history.pushState({fromGallery: currentPage}, "", profileHash(c, panel));
+  showProfile(c, shown.includes(c) ? shown : characters, panel);
+}
+
+function closeProfile() {
+  if (history.state?.fromGallery && readProfile()) {
+    history.back();
+  } else {
+    // 从分享链接直接进入时没有站内前一页，关闭留在展馆。
+    history.replaceState(null, "", "#" + currentPage);
+    profile.close();
+  }
+}
+
+function syncRegionUrl() {
+  if (!regionChanged) return;
+  const url = new URL(location.href);
+  if (url.searchParams.get("region") === region) return;
+  url.searchParams.set("region", region);
+  try { history.replaceState(history.state, "", url); } catch {}
+}
+
+function navigate() {
+  syncRegionUrl();
+  const route = readProfile();
+  const hash = route ? history.state?.fromGallery : location.hash.slice(1);
+  const page = ["years", "upcoming", "favorites"].includes(hash) ? hash : "home";
+  if (currentPage !== page) showPage(page);
+  if (route) {
+    if (!profile.open || currentProfile !== route.character || $(".reader").dataset.panel !== route.panel) {
+      showProfile(route.character, shown.includes(route.character) ? shown : characters, route.panel);
+    }
+  } else if (profile.open) {
+    profile.close();
+  }
+}
+
+async function copyProfileLink() {
+  // 离线阅读也只分享公网地址，不传本地路径、进度和筛选条件。
+  const url = new URL($('meta[property="og:url"]').content);
+  url.searchParams.set("lang", lang);
+  url.searchParams.set("region", region);
+  url.hash = profileHash(currentProfile, $(".reader").dataset.panel);
+  const box = profile.querySelector(".link-fallback");
+  try {
+    await navigator.clipboard.writeText(url.href);
+    toast(choose("已复制当前档案链接", "Profile link copied", "リンクをコピーしました"));
+  } catch {
+    if (!box.isConnected) return;
+    box.hidden = false;
+    box.value = url.href;
+    box.select();
+    box.onblur = () => { box.hidden = true; };
+  }
 }
 
 function externalLink(url, text) {
@@ -323,12 +464,20 @@ function tvStatus(guide) {
   return tr(guide.order.some(row => row[4] === "连载中") ? "TV 正篇连载中" : "收录的 TV 季均已完结");
 }
 
-function formatSummary(guide) {
+function formatSummary(guide, includeStatus = true) {
   const labels = guide.count === "TV 长篇连载" ? guide.formats : [guide.count, ...guide.formats];
   const summary = labels.map(label => label === "编号剧场版"
     ? choose(`编号剧场版 ${guide.films.length} 部`, `${guide.films.length} numbered films`, `劇場版${guide.films.length}作`)
     : tr(label));
-  return `<span class="format-summary"><span>${tvStatus(guide)}</span>${summary.map(label => `<span>${label}</span>`).join("")}</span>`;
+  if (includeStatus) summary.unshift(tvStatus(guide));
+  return `<span class="format-summary">${summary.map(label => `<span>${label}</span>`).join("")}</span>`;
+}
+
+function listHeading(label, count, guide) {
+  return `<div class="guide-heading">
+    <h3>${label} <span>${count}</span></h3>
+    <small>${tvStatus(guide)}</small>
+  </div>`;
 }
 
 function trailerSchedule(label, date) {
@@ -410,6 +559,7 @@ function renderUpcoming() {
     }
   }
   const {upcoming, nextChange} = groupTrailers(owners.keys(), Date.now());
+  shown = [...new Set(upcoming.map(row => owners.get(row)))];
   $("#upcoming-count").textContent = upcoming.length;
 
   upcomingList.innerHTML = upcoming.map(row => {
@@ -421,16 +571,14 @@ function renderUpcoming() {
     // 仅在译名以完整作品名开头时，才把季数或副标题另起一行。
     const subtitle = fullTitle.startsWith(c.work + " ")
       ? fullTitle.slice(c.work.length).replace(/^ (?:· )?/, "") : "";
-    return `<li style="${characterTheme(c)}">
-      <a href="${href}" target="_blank" rel="noopener noreferrer">
+    return `<li class="upcoming-item" style="${characterTheme(c)}">
         <span class="upcoming-date">${delayed ? tr("已延期") : trailerSchedule("", date)}</span>
-        ${medallion(c)}
+        <a class="upcoming-profile" href="${profileHash(c)}" data-id="${c.id}" aria-haspopup="dialog" aria-label="${tr("查看档案")} · ${c.name}" title="${tr("查看档案")} · ${c.name}">${medallion(c)}</a>
         <strong>${subtitle ? `${c.work} <span>${subtitle}</span>` : fullTitle}</strong>
         <small>${c.name} · ${tr(format)}</small>
-        <span class="trailer-link">
+        <a class="trailer-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${choose("观看预告", "Watch trailer", "予告を見る")} · ${fullTitle} · ${platform} · ${tr("站外视频可能含剧透")}">
           <span aria-hidden="true">▶</span> ${choose("观看预告", "Watch trailer", "予告を見る")} · ${platform} ${icon("link")}
-        </span>
-      </a>
+        </a>
     </li>`;
   }).join("");
   if (!upcoming.length) {
@@ -445,7 +593,7 @@ function renderUpcoming() {
 function trailerSection(key, label, entries, open) {
   if (!entries.length) return "";
   return `<details class="supplement trailers" data-section="${key}"${open ? " open" : ""}>
-    <summary>${tr(label)} · ${entries.length}<small>${tr("站外视频可能含剧透")}</small></summary>
+    <summary><span>${tr(label)} · ${entries.length}</span><small>${tr("站外视频可能含剧透")}</small>${icon("chevron")}</summary>
     ${entries.map(([title, format, video, label, date]) => {
       const [href, platform] = trailerLink(video);
       return `<a href="${href}" target="_blank" rel="noopener noreferrer">
@@ -485,13 +633,13 @@ function showGuide(body, c) {
         ${playLink(id, c.work + " · " + tr(title), false, platform, title)}
       </li>`).join("")}</ol>`;
   const supplement = (label, entries) => entries?.length
-    ? `<details class="supplement" data-section="${label}"><summary>${label} · ${entries.length}${choose(" 项","","件")}</summary>${rows(entries)}</details>` : "";
+    ? `<details class="supplement" data-section="${label}"><summary>${label} · ${entries.length}${choose(" 项","","件")}${icon("chevron")}</summary>${rows(entries)}</details>` : "";
   body.innerHTML = `
-    <div class="guide-heading"><strong>${tr("推荐观看顺序")}</strong></div>
-    ${formatSummary(guide)}
-    <div class="trailer-sections"></div>
+    ${listHeading(tr("推荐观看顺序"), guide.order.length, guide)}
+    ${formatSummary(guide, false)}
     <p class="guide-note">${tr(guide.note)}</p>
     ${rows(guide.order)}
+    <div class="trailer-sections"></div>
     ${supplement(tr("编号剧场版 · 按上映顺序"), guide.films)}
     ${supplement(tr("少年 Sunday OVA · 按发行顺序"), guide.ovas)}
     ${supplement(tr("补充片单与发行信息"), guide.extras)}
@@ -512,6 +660,7 @@ function typeSource(url) {
 
 function biography(c) {
   const count = stories[c.id].reduce((sum, group) => sum + group.episodes.length, 0);
+  const mark = bookmarks.get(c.id);
   return `
     <h3>${tr("角色简介")}</h3>
     <p>${c.bio}</p>
@@ -526,8 +675,8 @@ function biography(c) {
         aria-label="${name} · ${c.work}"><span aria-hidden="true">${url.includes("search") || url.includes("amazon.co.jp/s?") || url === shellGuide ? "↗" : "▶"}</span>${name}${icon("link")}</a>`).join("")}
     </div>
     <small class="watch-note">${tr("播放权限因地区和会员资格而异 · 站外可能含剧透")}</small>` : ""}
-    <button class="story-cta" data-panel="episodes">
-      ${icon("path")}<span>${tr("沿时间线看她的故事")}<small>${count}${choose(" 集精选 · 剧情默认隐藏"," episodes · Spoilers hidden","話を厳選・ネタバレ非表示")}</small></span>${icon("arrow")}
+    <button class="story-cta" data-panel="episodes"${mark ? " data-resume" : ""}>
+      ${icon(mark ? "bookmark" : "path")}<span>${mark ? choose("回到书签", "Go to bookmark", "しおりへ移動") : tr("沿时间线看她的故事")}<small>${mark ? mark.label : count + choose(" 集精选 · 剧情默认隐藏"," episodes · Spoilers hidden","話を厳選・ネタバレ非表示")}</small></span>${icon("arrow")}
     </button>`;
 }
 
@@ -562,9 +711,15 @@ function showEndings(body, c) {
 
 function showEpisodes(body, c) {
   const seasons = stories[c.id];
+  const count = seasons.reduce((sum, group) => sum + group.episodes.length, 0);
+  const removeLabel = choose("移除书签", "Remove bookmark", "しおりを削除");
+  const markLabel = choose("看到这里", "Bookmark this episode", "ここにしおりを付ける");
   body.innerHTML = `
-    <div class="format-summary"><span>${tvStatus(guides[c.id])}</span></div>
-    <div class="trailer-sections"></div>
+    ${listHeading(choose("精选剧集", "Selected episodes", "厳選エピソード"), count, guides[c.id])}
+    <div class="bookmark-row" hidden>
+      <button class="jump-to-mark">${icon("bookmark")}<span></span>${icon("arrow")}</button>
+      <button class="clear-mark" title="${removeLabel}" aria-label="${removeLabel}">${icon("close")}</button>
+    </div>
     <div class="episode-controls">
       <div class="episode-hint">
         <span>${icon("off")}${tr("点集数单独展开")}</span>
@@ -575,18 +730,20 @@ function showEpisodes(body, c) {
         <label><select id="by-event" aria-label="${tr("按事件找集，含剧透")}"><option value="">${tr("按事件找集 · 剧透")}</option></select>${icon("chevron", "down")}</label>
       </div>
     </div>
-    <div class="episode-list"></div>`;
+    <div class="episode-list"></div>
+    <div class="trailer-sections"></div>`;
   renderTrailers(body.querySelector(".trailer-sections"), guides[c.id]);
   const until = body.querySelector("#until");
   const byEvent = body.querySelector("#by-event");
   const list = body.querySelector(".episode-list");
-  let order = 0;
-  for (const {season, episodes} of seasons) {
+  const marks = [];
+  for (const section of seasons) {
     const group = document.createElement("optgroup");
-    group.label = season;
-    for (const [ep] of episodes) {
-      const prefix = seasons.length > 1 ? season.split(" · ")[0] + " " : "";
-      group.append(new Option(`${prefix}${choose("第 " + ep + " 集","Ep. " + ep,"第" + ep + "話")}`, String(++order)));
+    group.label = section.season;
+    for (const [ep] of section.episodes) {
+      const mark = episodeMark(c, section, ep);
+      marks.push(mark);
+      group.append(new Option(mark.label, String(marks.length)));
     }
     until.append(group);
   }
@@ -594,6 +751,47 @@ function showEpisodes(body, c) {
   for (const tag of storyTags) byEvent.add(new Option(tr(tag), tag));
 
   const destinations = [];
+  const savedRow = body.querySelector(".bookmark-row");
+  const jump = savedRow.querySelector(".jump-to-mark");
+  function syncMarks() {
+    const saved = bookmarks.get(c.id);
+    savedRow.hidden = !saved;
+    jump.querySelector("span").textContent = saved
+      ? choose("回到书签", "Go to bookmark", "しおりへ移動") + " · " + saved.label : "";
+    for (const button of list.querySelectorAll(".mark-episode")) {
+      const mark = marks[button.dataset.order];
+      const active = saved?.key === mark.key;
+      button.setAttribute("aria-pressed", String(active));
+      button.title = (active ? removeLabel : markLabel) + " · " + mark.label;
+      button.setAttribute("aria-label", button.title);
+    }
+  }
+  function setMark(mark) {
+    saveBookmark(c, mark);
+    syncMarks();
+  }
+  savedRow.querySelector(".clear-mark").onclick = () => {
+    setMark(null);
+    until.focus({preventScroll: true});
+  };
+  jump.onclick = () => {
+    // 定位只滚动，不恢复上一次展开过的剧情。
+    if (byEvent.value) {
+      until.value = byEvent.value = "";
+      refresh();
+    }
+    const row = list.querySelector('.mark-episode[aria-pressed="true"]')?.closest(".disclosure");
+    if (!row) return;
+    const button = row.querySelector(".reveal");
+    button.focus({preventScroll: true});
+    const bounds = button.getBoundingClientRect();
+    const controls = body.querySelector(".episode-controls").getBoundingClientRect();
+    const header = profile.querySelector(".identity").getBoundingClientRect();
+    const bottom = Math.min(body.getBoundingClientRect().bottom, profile.getBoundingClientRect().bottom);
+    if (bounds.top < Math.max(header.bottom, controls.bottom) || bounds.bottom > bottom) {
+      row.scrollIntoView({block: "center"});
+    }
+  };
   function refresh() {
     destinations.length = 0;
     list.replaceChildren();
@@ -606,17 +804,23 @@ function showEpisodes(body, c) {
         index++;
         const tags = types.split(" ");
         if (byEvent.value && (!tags.includes(byEvent.value) || (until.value && index > Number(until.value)))) continue;
-        const label = `${choose("第 " + ep + " 集","Ep. " + ep,"第" + ep + "話")}`;
+        const label = episodeLabel(ep);
         const entry = disclosure(label, () => `
           <div class="scene-title">
-            ${tags.map(t => `<span>${tr(t)}</span>`).join("")}<strong>${title}</strong>
+            <strong>${title}</strong>${tags.map(t => `<span>${tr(t)}</span>`).join("")}
           </div>
           <p>${description}</p>${externalLink(url || source, tr("分集资料 · 站外含剧透"))}`,
           !byEvent.value && index <= Number(until.value));
         const number = platformNumbers?.[ep];
         const header = document.createElement("div");
         header.className = "episode-row";
-        header.append(entry.querySelector(".reveal"));
+        const bookmark = document.createElement("button");
+        const mark = marks[index - 1];
+        bookmark.className = "mark-episode";
+        bookmark.dataset.order = index - 1;
+        bookmark.innerHTML = icon("bookmark");
+        bookmark.onclick = () => setMark(bookmarks.get(c.id)?.key === mark.key ? null : mark);
+        header.append(entry.querySelector(".reveal"), bookmark);
         entry.prepend(header);
         const work = c.id === "kyoko" && season !== seasons[0].season ? "弹丸论破 3"
           : c.id === "kurisu" && season === seasons[2].season ? "命运石之门 0" : c.originalWork;
@@ -635,12 +839,16 @@ function showEpisodes(body, c) {
     if (!list.childElementCount) {
       list.innerHTML = `<p class="no-events">${tr("当前范围内没有匹配的记录。")}<br>${tr("换个事件，或点「全部隐藏」返回完整时间线。")}</p>`;
     }
+    syncMarks();
     body.scrollTop = 0;
     body.querySelector(".episode-hint span").innerHTML = byEvent.value
       ? `${icon("path")}${until.value ? tr("仅查进度内的集数") : tr("仅列匹配集数")}`
       : until.value ? `${icon("path")}${tr("已展开至所选集数")}` : `${icon("off")}${tr("点集数单独展开")}`;
   }
-  until.onchange = refresh;
+  until.onchange = () => {
+    if (until.value) saveBookmark(c, marks[Number(until.value) - 1]);
+    refresh();
+  };
   byEvent.onchange = refresh;
   body.querySelector(".hide-all").onclick = () => {
     until.value = byEvent.value = "";
@@ -654,7 +862,11 @@ let updateEpisodeLinks;
 function switchPanel(panel, focus = false) {
   clearTimeout(trailerTimer);
   const body = profile.querySelector(".profile-body");
+  const reader = profile.querySelector(".reader");
+  reader.dataset.panel = panel;
   const selected = profile.querySelector(`.profile-tabs [data-panel="${panel}"]`);
+  document.title = `${currentProfile.name} · ${selected.textContent} | ${galleryTitle}`;
+  profile.querySelector(".link-fallback").hidden = true;
   for (const tab of profile.querySelectorAll(".profile-tabs button")) {
     tab.setAttribute("aria-pressed", String(tab === selected));
   }
@@ -666,23 +878,26 @@ function switchPanel(panel, focus = false) {
   body.scrollTop = 0;
   if (focus) {
     selected.focus({preventScroll: true});
-    const reader = profile.querySelector(".reader");
     if (reader.scrollHeight > reader.clientHeight) {
-      reader.scrollTop = profile.querySelector(".profile-art").offsetHeight;
+      const offset = profile.querySelector(".profile-art").offsetHeight;
+      reader.scrollTop = reader.scrollHeight - reader.clientHeight >= offset - 1 ? offset : 0;
     }
   }
 }
 
-function showProfile(c, sequence) {
+function showProfile(c, sequence, panel = "bio") {
   if (sequence) viewed = [...sequence];
   currentProfile = c;
+  const motif = profileBackdrop(c.id);
+  const copyLabel = choose("复制当前档案链接", "Copy link to this section", "この欄のリンクをコピー");
   profile.style.cssText = characterTheme(c);
   profile.innerHTML = `
     <button class="round dismiss" aria-label="${tr("关闭档案")}" autofocus>${icon("close")}</button>
     <div class="reader">
       <div class="profile-art">
+        ${motif.base}
         ${heartButton(c)}
-        <div class="medallion"><img src="${artwork(c.id)}" alt=""></div>
+        <div class="profile-frame">${motif.top}${medallion(c)}</div>
         <h2 id="profile-title" class="${c.name.length > 6 ? "long" : ""}">${c.name}</h2>
         <div class="roman" lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</div>
         <div class="identity-meta">
@@ -693,8 +908,14 @@ function showProfile(c, sequence) {
       <section class="details">
         <div class="identity">
           <div class="work">
-            <span class="work-title">${icon("film")}${c.work}</span>
-            <div class="facts">${c.year}${choose(c.id === "motoko" ? " 年上映" : " 年开播", "", "年公開")}<i></i>${choose("日语配音　","Voice (JP) · ","声　")}${c.voice}</div>
+            <div class="work-title">${icon("film")}${c.work}
+              <button class="copy-link" title="${copyLabel}" aria-label="${copyLabel}">${icon("chain")}</button>
+            </div>
+            <div class="facts">
+              <span class="mobile-name">${c.name}</span>
+              <span>${c.year}${choose(c.id === "motoko" ? " 年上映" : " 年开播", "", "年公開")}</span>
+              <span class="cast">${choose("日语配音　","Voice (JP) · ","声　")}${c.voice}</span>
+            </div>
           </div>
           <label class="region-control">
             <span>${choose("观看平台","Streaming","配信地域")}</span>
@@ -703,6 +924,7 @@ function showProfile(c, sequence) {
               <option value="global">${choose("海外","International","海外")}</option>
             </select>
           </label>
+          <input class="link-fallback" type="text" readonly hidden aria-label="${copyLabel}">
           <div class="profile-tabs" role="group" aria-label="${tr("档案栏目")}">
             <button data-panel="bio">${tr("角色档案")}</button>
             <button data-panel="guide">${tr("观看顺序")}</button>
@@ -717,15 +939,16 @@ function showProfile(c, sequence) {
         <span>${pad(viewed.indexOf(c) + 1)} / ${pad(viewed.length)}</span>
         <button class="next">${tr("下一位")}${icon("chevron")}</button>
       </div>` : ""}
-    </div>`;
+    </div>
+    <div class="profile-toast" role="status"></div>`;
+  profile.querySelector(".copy-link").onclick = copyProfileLink;
   const picker = profile.querySelector("#region");
   picker.value = region;
   picker.onchange = () => {
     region = picker.value;
     remember("region", region);
-    const url = new URL(location.href);
-    url.searchParams.set("region", region);
-    try { history.replaceState(history.state, "", url); } catch {}
+    regionChanged = true;
+    syncRegionUrl();
     const panel = profile.querySelector(".profile-tabs [aria-pressed=true]").dataset.panel;
     if (panel === "endings") return;
     const body = profile.querySelector(".profile-body");
@@ -738,24 +961,27 @@ function showProfile(c, sequence) {
     } else switchPanel(panel);
     body.scrollTop = scroll;
   };
-  switchPanel("bio");
   syncHearts();
   if (!profile.open) profile.showModal();
   else profile.querySelector(".dismiss").focus({preventScroll: true});
+  switchPanel(panel, panel !== "bio");
   profile.scrollTop = 0;
 }
 
 function step(delta) {
   if (infoDialogs.some(dialog => dialog.open)) return;
   if (profile.open) {
-    if (viewed.length > 1) showProfile(viewed[(viewed.indexOf(currentProfile) + delta + viewed.length) % viewed.length]);
+    if (viewed.length > 1) {
+      const next = viewed[(viewed.indexOf(currentProfile) + delta + viewed.length) % viewed.length];
+      history.replaceState(history.state, "", profileHash(next));
+      showProfile(next);
+    }
   } else if (!$("#feature").hidden && $("#feature").getBoundingClientRect().bottom > 110) {
     showSlide(requestedSlide + delta);
   }
 }
 
 $("#genres").innerHTML = filters.map(g => `<button data-genre="${g}">${tr(g)}</button>`).join("");
-$("#feature-open").onclick = () => showProfile(featured[slide], featured);
 function sourceLink(c, url) {
   return `<span class="source-entry" style="${characterTheme(c)}">${externalLink(url, medallion(c) + `<span>${c.name}</span>`)}</span>`;
 }
@@ -817,13 +1043,21 @@ sort.onchange = renderCollection;
 document.addEventListener("click", event => {
   const btn = event.target.closest("button, a");
   if (!btn) return;
+  if (btn.matches("a") && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
   const data = btn.dataset;
   if (data.page && data.page === currentPage) {
     event.preventDefault();
-    navigate();
+    showPage(currentPage);
   }
-  if (data.id) showProfile(characters.find(c => c.id === data.id), shown);
-  if (data.panel) switchPanel(data.panel, true);
+  if (data.id) {
+    event.preventDefault();
+    openProfile(characters.find(c => c.id === data.id), data.section);
+  }
+  if (data.panel) {
+    history.replaceState(history.state, "", profileHash(currentProfile, data.panel));
+    switchPanel(data.panel, true);
+  }
+  if (data.resume !== undefined) profile.querySelector(".jump-to-mark").click();
   if (data.heart) toggleFavorite(data.heart);
   if (data.index !== undefined) showSlide(Number(data.index));
   if (data.genre) {
@@ -832,14 +1066,23 @@ document.addEventListener("click", event => {
   }
   if (btn.classList.contains("prev")) step(-1);
   if (btn.classList.contains("next")) step(1);
-  if (btn.classList.contains("dismiss")) btn.closest("dialog").close();
+  if (btn.classList.contains("dismiss")) dismiss(btn.closest("dialog"));
 });
 
+function dismiss(modal) {
+  if (modal === profile) closeProfile();
+  else modal.close();
+}
+
+profile.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeProfile();
+});
 for (const modal of [...infoDialogs, profile]) {
   modal.addEventListener("click", e => {
     if (e.target !== modal) return;
     const rect = modal.getBoundingClientRect();
-    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) modal.close();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dismiss(modal);
   });
 }
 
@@ -853,12 +1096,12 @@ document.addEventListener("keydown", e => {
       query.blur();
     }
     if (e.key === "Enter") {
-      if (currentPage === "upcoming") upcomingList.querySelector("a")?.focus();
-      else if (shown.length) showProfile(shown[0], shown);
+      if (currentPage === "upcoming") upcomingList.querySelector(".trailer-link")?.focus();
+      else if (shown.length) openProfile(shown[0]);
     }
     return;
   }
-  if (e.target.matches("select")) return;
+  if (e.target.matches("select, input")) return;
   if (e.key === "/" && !profile.open && !infoDialogs.some(dialog => dialog.open)) {
     e.preventDefault();
     query.focus();
@@ -870,15 +1113,17 @@ document.addEventListener("keydown", e => {
 
 profile.addEventListener("close", () => {
   if (!profile.open) {
+    document.title = galleryTitle;
     clearTimeout(trailerTimer);
     updateEpisodeLinks = null;
     profile.replaceChildren();
   }
 });
+window.addEventListener("popstate", navigate);
 window.addEventListener("hashchange", navigate);
 $("#total-slides").textContent = pad(featured.length);
 $("#track").innerHTML = featured.map((item, i) =>
-  `<button data-index="${i}" style="${characterTheme(item)}" aria-label="${item.name}"></button>`
+  `<button data-index="${i}" style="${characterTheme(item)}" aria-label="${item.name}" title="${item.name}" aria-controls="feature-info">${medallion(item)}</button>`
 ).join("");
 renderSlide();
 navigate();

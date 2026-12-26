@@ -64,7 +64,7 @@ function localizePage() {
   for (const attr of ["aria-label", "aria-roledescription", "placeholder"]) {
     document.querySelectorAll("[" + attr + "]").forEach(el => el.setAttribute(attr, tr(el.getAttribute(attr))));
   }
-  const compact = matchMedia("(max-width: 520px), (min-width: 801px) and (max-width: 925px)");
+  const compact = matchMedia("(max-width: 520px), (min-width: 801px) and (max-width: 1040px)");
   const shortLabels = {
     home: choose("展厅","Home","展示室"),
     years: choose("年表","Years","年表"),
@@ -91,6 +91,7 @@ function localizePage() {
     if (c.feature) c.feature = c.feature.map(tr);
     c.endings = c.endings.map(([label, text, url]) => [tr(label), tr(text), url]);
     for (const group of stories[c.id]) {
+      group.seasonKey = group.season; // 书签以原始季名区分不同版本，切换语言后仍有效。
       group.season = tr(group.season);
       group.episodes = group.episodes.map(([ep, tags, title, summary, url]) => [ep, tags, tr(title), tr(summary), url]);
     }

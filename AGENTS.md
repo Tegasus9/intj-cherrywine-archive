@@ -23,14 +23,16 @@
 | 文件 | 用途与注意事项 |
 | --- | --- |
 | [index.html](index.html)、[gallery.css](gallery.css)、[gallery.js](gallery.js) | 页面结构、样式、搜索收藏、档案及剧透交互。首页同时是构建输入，保留日志标记和 `site-build`。 |
+| [vignettes.js](vignettes.js) | 按角色 ID 绘制档案肖像周围和底部的 SVG 纹样。由 CSS 调整手机布局和亮暗配色，图案记录在 [artwork.md](artwork.md)。 |
 | [characters.js](characters.js) | 角色资料、别名、作品、配音、特展、人格解读与出处、观看入口、分版本结局。稳定的 `id` 关联插画、时间线和收藏，避免改名。 |
 | [episodes.js](episodes.js) | `guides` 管片单，`stories` 管精选时间线，`storyTags` 管统一事件选项。文件内有字段顺序说明。 |
 | [translations.js](translations.js)、[locale.js](locale.js) | 中文原文对应英文和日文的词典，以及语言、地区、平台路由。动态界面也使用 `tr` 和 `choose`。 |
 | [updates.json](updates.json) | 观众与开发者日志共用的数据源。 |
 | [build.mjs](build.mjs) | 更新首页资源版本、三份 README 最新动态、完整日志和单文件离线版。 |
 
-- 不手改 `dist/INTJ.html`、`version.json`、`CHANGELOG.md` 或首页和 README 的自动生成区。README 其余正文需分别维护 [中文](README.md)、[英文](README.en.md)、[日文](README.ja.md)。`dist/*.png` 预览图不会自动刷新。
-- 新增脚本时同时更新首页和构建脚本的内嵌列表，保持加载顺序。当前依次为 characters、episodes、translations、locale、gallery。构建还依赖特定 HTML 标签和路径做替换，改动后检查离线版没有遗漏本地依赖。
+- 不手改 `dist/INTJ.html`、`version.json`、`CHANGELOG.md` 或首页和 README 的自动生成区。README 其余正文需分别维护 [中文](README.md)、[英文](README.en.md)、[日文](README.ja.md)。常规构建不刷新 `dist/*.png`。需要刷新三语预览图时，在有 Playwright 和 Chromium 的环境运行 `node scripts/previews.mjs`，使用本机 Edge 时加 `--edge`。
+- 新增脚本时同时更新首页和构建脚本的内嵌列表，保持加载顺序。当前依次为 characters、episodes、translations、locale、vignettes、gallery。构建还依赖特定 HTML 标签和路径做替换，改动后检查离线版没有遗漏本地依赖。
+- 档案地址使用 `#profile/<id>`，其他栏目追加 `/guide`、`/episodes` 或 `/endings`。切换栏目与角色只替换当前历史记录，返回保留原列表筛选及滚动位置。分享链接不包含个人进度。每位角色的书签用未翻译的季名和原版集号定位，改季名时注意旧书签。回到书签只定位，不能自动展开剧情。
 - CSS、JS、WebP 按内容生成版本。在线首页检查 `version.json`，发现变化时保留查询参数和栏目并重载一次。本地文件跳过检查。不要手填版本号或为每次访问强制清空缓存。
 
 ## 内容和剧透边界

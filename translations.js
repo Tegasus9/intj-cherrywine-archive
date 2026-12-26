@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "收藏页标出作品年份，来源目录配上角色肖像": ["Favorites now shows release years, and source links include portraits","お気に入りに初放送・公開年を、出典一覧にキャラクターの肖像を追加"],
+  "「我的收藏」居中展示角色，作品名旁标出首播或首映年份。馆藏日志按时间线排版，在「关于本馆」和「资料来源」中可以按肖像查找原画与人格讨论。": ["Favorites centers the portraits and lists the year each title first aired or premiered. The journal now uses a timeline. Look for portraits in About and Sources to find the original artwork and personality discussions.","お気に入りでは肖像を中央に並べ、作品名の横に初放送・公開年を表示します。更新記録は時系列で読みやすく整理しました。当館案内と参考資料では、肖像を目印に原画や性格タイプの考察を探せます。"],
   "作品年表按年份分组，即将播出页突出档期": ["Titles grouped by year and release dates highlighted in Coming soon","年表を年ごとに整理し、放送・公開予定の日程を見やすくしました"],
   "年表用圆形肖像和时间线串起同年作品。即将播出页按日本档期排列，在片名下方标出角色、作品类型和预告入口。": ["The timeline connects circular portraits and groups titles from the same year. Coming soon lists titles by Japanese release date, with the character, format and trailer link below each title.","年表では丸い肖像を線でつなぎ、同じ年の作品をまとめました。放送・公開予定では日本の日程順に作品を並べ、タイトルの下にキャラクター名、作品の種類、予告へのリンクを表示します。"],
   "调整角色档案弹窗排版": ["Updated the character profile layout","プロフィール画面のレイアウトを調整"],

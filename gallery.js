@@ -211,6 +211,8 @@ function renderCollection() {
   const isTimeline = currentPage === "years";
   const isFavorites = currentPage === "favorites";
   const scoped = characters.filter(c => !isFavorites || favorites.has(c.id));
+  const emptyShelf = isFavorites && !scoped.length;
+  $("#genres").hidden = $(".sorting").hidden = emptyShelf;
   const terms = keyword.split(/\s+/).map(normalize);
   shown = scoped.filter(c => (genre === "全部" || c.genres.includes(genre))
     && terms.every(term => searchIndex.get(c.id).includes(term)));
@@ -226,17 +228,16 @@ function renderCollection() {
     btn.setAttribute("aria-pressed", String(genre === btn.dataset.genre));
   });
   const collection = $("#collection");
-  collection.className = isTimeline ? "timeline" : "wall";
+  collection.className = isTimeline ? "timeline" : isFavorites ? "wall favorites" : "wall";
   if (!shown.length) {
-    const empty = isFavorites && !scoped.length;
     collection.innerHTML = `
       <div class="empty">
-        ${icon(empty ? "heart" : "search")}
-        <h3>${empty ? tr("还没有收藏的角色") : tr("没有找到匹配的角色")}</h3>
-        <p>${empty ? tr("在角色画像上点亮爱心，就能在这里再见到她。") : tr("试试别的名字，或切换作品类型。")}</p>
-        <button class="primary" id="reset">${empty ? tr("前往展览大厅") : tr("清除搜索与筛选")}</button>
+        ${emptyShelf ? `<div class="empty-portraits" aria-hidden="true">${featured.slice(0, 3).map(medallion).join("")}${icon("heart")}</div>` : icon("search")}
+        <h3>${emptyShelf ? tr("还没有收藏的角色") : tr("没有找到匹配的角色")}</h3>
+        <p>${emptyShelf ? tr("在角色画像上点亮爱心，就能在这里再见到她。") : tr("试试别的名字，或切换作品类型。")}</p>
+        <button id="reset">${emptyShelf ? tr("前往展览大厅") : tr("清除搜索与筛选")}${icon("arrow")}</button>
       </div>`;
-    $("#reset").onclick = () => empty ? location.hash = "home" : resetSearch();
+    $("#reset").onclick = () => emptyShelf ? location.hash = "home" : resetSearch();
     return;
   }
   collection.innerHTML = shown.map(isTimeline ? timelineEntry : card).join("");
@@ -258,7 +259,8 @@ function card(c) {
         ${medallion(c)}
         <span class="caption">
           <strong class="${c.name.length > 6 ? "long" : ""}">${c.name}</strong>
-          <span>${c.work}</span>
+          ${currentPage === "favorites" ? `<small lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</small>
+          <span>${c.work} · ${c.year}</span>` : `<span>${c.work}</span>`}
         </span>
       </button>
       ${heartButton(c)}
@@ -754,30 +756,28 @@ function step(delta) {
 
 $("#genres").innerHTML = filters.map(g => `<button data-genre="${g}">${tr(g)}</button>`).join("");
 $("#feature-open").onclick = () => showProfile(featured[slide], featured);
+function sourceLink(c, url) {
+  return `<span class="source-entry" style="${characterTheme(c)}">${externalLink(url, medallion(c) + `<span>${c.name}</span>`)}</span>`;
+}
+
 const sources = new Map();
 for (const c of characters) {
   const name = typeSource(c.typeUrl);
   if (!sources.has(name)) sources.set(name, []);
-  sources.get(name).push(`<span style="${characterTheme(c)}">${externalLink(c.typeUrl, c.name)}</span>`);
+  sources.get(name).push(sourceLink(c, c.typeUrl));
 }
 $("#type-sources").innerHTML = [...sources].map(([name, links]) =>
-  `<dt>${name}</dt><dd>${links.join("")}</dd>`).join("");
+  `<div><dt>${name}</dt><dd class="source-links">${links.join("")}</dd></div>`).join("");
 // 雪乃和蝴蝶忍的肖像与主题色取自不同页面。
 const portraitSources = {
   yukino: "https://oregairu.mages.co.jp/2nd/character/yukinoshitayukino/",
   shinobu: "https://game.kimetsu.com/hinokami/character/"
 };
-for (const c of characters) {
-  const link = document.createElement("a");
-  link.href = portraitSources[c.id] || c.colorSource;
-  link.textContent = c.name + " ↗";
-  link.target = "_blank";
-  link.rel = "noopener";
-  $("#art-sources").append(link);
-}
+$("#art-sources").innerHTML = characters.map(c => sourceLink(c, portraitSources[c.id] || c.colorSource)).join("");
+$(".about-sky").src = artwork("hero-homura");
 $("#about-open").onclick = () => {
   about.showModal();
-  about.scrollTop = 0;
+  $(".about-reader").scrollTop = 0;
 };
 $("#sources-open").onclick = () => {
   sourceDialog.showModal();

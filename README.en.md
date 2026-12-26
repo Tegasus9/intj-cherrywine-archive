@@ -50,9 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-26 18:17:35 · Titles grouped by year and release dates highlighted in Coming soon
+### 2026-12-26 18:27:18 · Favorites now shows release years, and source links include portraits
 
-- The timeline connects circular portraits and groups titles from the same year. Coming soon lists titles by Japanese release date, with the character, format and trailer link below each title.
+- Favorites centers the portraits and lists the year each title first aired or premiered. The journal now uses a timeline. Look for portraits in About and Sources to find the original artwork and personality discussions.
 
 <!-- updates:end -->
 

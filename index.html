@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <script id="site-build" type="application/json">{"version":"e6710e2661aa","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"fa9cc90e5f68","hero-homura":"96506f844ba2","hero-kurisu":"bff3ad83350a","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
+  <script id="site-build" type="application/json">{"version":"4439609a0e8a","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"fa9cc90e5f68","hero-homura":"96506f844ba2","hero-kurisu":"bff3ad83350a","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0b13">
   <script>
@@ -23,12 +23,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/hero-homura.webp?v=96506f844ba2">
-  <link rel="stylesheet" href="gallery.css?v=fbac6d522327">
+  <link rel="stylesheet" href="gallery.css?v=f34239d1e45b">
   <script defer src="characters.js?v=7917ef10638a"></script>
   <script defer src="episodes.js?v=62d70f609ea0"></script>
-  <script defer src="translations.js?v=f711c84e1689"></script>
+  <script defer src="translations.js?v=4574fa5002c2"></script>
   <script defer src="locale.js?v=81ebeab195b6"></script>
-  <script defer src="gallery.js?v=e5b2c0bc4707"></script>
+  <script defer src="gallery.js?v=b5b735221eb9"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -57,7 +57,7 @@
         <a href="#upcoming" data-page="upcoming">即将播出</a>
         <a href="#favorites" data-page="favorites">我的收藏</a>
         <button id="journal-open" aria-haspopup="dialog">馆藏日志</button>
-        <button id="about-open">关于本馆</button>
+        <button id="about-open" aria-haspopup="dialog">关于本馆</button>
       </nav>
       <div class="searchbox" role="search">
         <label for="query"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></label>
@@ -157,13 +157,19 @@
   </footer>
 
   <dialog id="profile" aria-labelledby="profile-title"></dialog>
-  <dialog id="journal" aria-labelledby="journal-title">
+  <dialog id="journal" class="info" aria-labelledby="journal-title">
     <button class="round dismiss" aria-label="关闭日志"><svg class="icon"><use href="#close"/></svg></button>
-    <h2 id="journal-title" tabindex="-1"><span>馆藏日志</span> <small>北京时间</small></h2>
+    <h2 class="info-title" id="journal-title" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><span>馆藏日志</span> <small>北京时间</small></h2>
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
-        <summary><time datetime="2026-12-26">2026.12.26</time><span>5 条更新</span></summary>
+        <summary><time datetime="2026-12-26">2026.12.26</time><span>6 条更新</span></summary>
+        <article>
+          <h3>收藏页标出作品年份，来源目录配上角色肖像<time datetime="2026-12-26T18:27:18+08:00">18:27:18</time></h3>
+          <ul>
+            <li>「我的收藏」居中展示角色，作品名旁标出首播或首映年份。馆藏日志按时间线排版，在「关于本馆」和「资料来源」中可以按肖像查找原画与人格讨论。</li>
+          </ul>
+        </article>
         <article>
           <h3>作品年表按年份分组，即将播出页突出档期<time datetime="2026-12-26T18:17:35+08:00">18:17:35</time></h3>
           <ul>
@@ -392,26 +398,34 @@
     <!-- updates:end -->
     <button id="journal-switch" aria-controls="visitor-log developer-log">开发者日志</button>
   </dialog>
-  <dialog id="about" aria-labelledby="about-title">
+  <dialog id="about" class="info" aria-labelledby="about-title">
     <button class="round dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
-    <img width="54" height="54" src="assets/mark.svg" alt="">
-    <h2 id="about-title">樱桃酒档案馆</h2>
-    <p>「樱桃酒」是本馆对 INTJ 的昵称。魔法少女、脑科学研究者、想吹好小号的高中生……她们各自看见了怎样的未来，又愿意为它走多远？这是我们想收藏的故事。</p>
-    <h3>为什么是 INTJ？</h3>
-    <p>本馆收录被观众解读为 INTJ 的动画女主角和群像作品中的主要女性角色。人格分类参考社区投票与评论文章，解读文字由本馆撰写。不同观众的判断可能有分歧，投票结果也会变化。</p>
-    <h3>怎么查到某一集？</h3>
-    <p>在角色档案中切到「剧集时间线」，按播放顺序查看精选集数。点一集只展开那一集，也能按观看进度展开。按事件找集会透露匹配的集数。发糖是对亲密互动的观众解读，不代表官方确认恋爱关系。</p>
-    <h3>关于剧情和插画</h3>
-    <p>年份指所列动画的首映或首播年。结局按版本收起。角色形象参考动画和游戏官网的原画。四宫辉夜、维多利加、高坂丽奈、堀北铃音和蝴蝶忍的头像经 AI 重绘。三张特展横幅由 AI 生成或重绘，细节可能与原作不同。角色及原作权利归各自权利人所有。</p>
-    <h3>原画出处</h3>
-    <div id="art-sources"></div>
-    <h3>观展提示</h3>
-    <p>按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。离线版无需联网即可浏览，外部资料链接需联网，可能含有剧透。</p>
+    <div class="info-title" aria-hidden="true"><svg class="icon"><use href="#spark"/></svg>关于本馆</div>
+    <div class="about-reader">
+      <div class="about-intro">
+        <img class="about-sky" alt="" loading="lazy">
+        <img width="76" height="76" src="assets/mark.svg" alt="">
+        <h2 id="about-title">樱桃酒档案馆</h2>
+        <p>「樱桃酒」是本馆对 INTJ 的昵称。魔法少女、脑科学研究者、想吹好小号的高中生……她们各自看见了怎样的未来，又愿意为它走多远？这是我们想收藏的故事。</p>
+      </div>
+      <div class="about-notes">
+        <h3>为什么是 INTJ？</h3>
+        <p>本馆收录被观众解读为 INTJ 的动画女主角和群像作品中的主要女性角色。人格分类参考社区投票与评论文章，解读文字由本馆撰写。不同观众的判断可能有分歧，投票结果也会变化。</p>
+        <h3>怎么查到某一集？</h3>
+        <p>在角色档案中切到「剧集时间线」，按播放顺序查看精选集数。点一集只展开那一集，也能按观看进度展开。按事件找集会透露匹配的集数。发糖是对亲密互动的观众解读，不代表官方确认恋爱关系。</p>
+        <h3>关于剧情和插画</h3>
+        <p>年份指所列动画的首映或首播年。结局按版本收起。角色形象参考动画和游戏官网的原画。四宫辉夜、维多利加、高坂丽奈、堀北铃音和蝴蝶忍的头像经 AI 重绘。三张特展横幅由 AI 生成或重绘，细节可能与原作不同。角色及原作权利归各自权利人所有。</p>
+        <h3>原画出处</h3>
+        <div class="source-links" id="art-sources"></div>
+        <h3>观展提示</h3>
+        <p>按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。离线版无需联网即可浏览，外部资料链接需联网，可能含有剧透。</p>
+      </div>
+    </div>
   </dialog>
-  <dialog id="sources" aria-labelledby="sources-title">
+  <dialog id="sources" class="info" aria-labelledby="sources-title">
     <button class="round dismiss" aria-label="关闭资料来源"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 class="info-title" id="sources-title"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>资料来源</h2>
     <section>
-      <h2 id="sources-title">资料来源</h2>
       <p>INTJ 分类参考社区投票与评论文章，解读文字由本馆撰写。投票结果可能变化。</p>
       <p>点击角色名查看对应的人格讨论。站外内容可能含剧透。</p>
       <dl id="type-sources"></dl>

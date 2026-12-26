@@ -242,12 +242,12 @@ nav [aria-current]::after {
   border-radius: 5px;
 }
 
-.feature, #track button, .card, .year-entry, #profile, #upcoming-list li, #type-sources span {
+.feature, #track button, .card, .year-entry, #profile, #upcoming-list li, .source-entry {
   --accent: var(--bright, #c9adff);
 }
 /* 特展 */
 /* 在角色容器上计算透明色，随当前角色切换。 */
-.feature, #track button, .card, .year-entry, #upcoming-list li, #profile {
+.feature, #track button, .card, .year-entry, #upcoming-list li, #profile, .source-entry {
   --glow: color-mix(in srgb, var(--accent) 52%, transparent);
   --tint-line: color-mix(in srgb, var(--accent) 26%, transparent);
   --tint: color-mix(in srgb, var(--theme) 12%, transparent);
@@ -384,9 +384,11 @@ h1 {
 .sorting:focus-within, .sorting:hover { color: var(--accent); }
 .sorting:has(:focus-visible) { outline: 1px solid var(--accent); outline-offset: 5px; }
 .wall {
+  --columns: 4;
+  --space: clamp(16px, 1.8vw, 28px);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(36px, 3.9vw, 58px) clamp(16px, 1.8vw, 28px);
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: clamp(36px, 3.9vw, 58px) var(--space);
 }
 .card { position: relative; }
 .portrait {
@@ -451,15 +453,6 @@ h1 {
 }
 :is(.card, .year-entry) .heart:is(:hover, [aria-pressed="true"]) { color: var(--accent); }
 :is(.card, .year-entry) .heart .icon { width: 19px; height: 19px; stroke-width: 1.45; }
-.dismiss {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  height: 36px;
-  border-color: #ffffff33;
-  background: #0e0a1b70;
-}
-.dismiss:hover { background: #140e22d9; }
 
 /* 年表：每个年份只标一次，同年的其余作品以小圆点衔接。 */
 .timeline {
@@ -620,10 +613,73 @@ h1 {
   #upcoming-list small { padding: 0; margin: 0; font-size: 12px; }
   .trailer-link { justify-self: start; margin: 0; padding-block: 3px; font-size: 12px; }
 }
-.empty { grid-column: 1/-1; text-align: center; padding: 10vh 0; }
-.empty > .icon { color: var(--accent); width: 42px; height: 42px; stroke-width: 1; }
-.empty h3 { margin: 20px 0 10px; font-weight: 500; font-size: 23px; }
-.empty p { margin-bottom: 24px; color: var(--faint); }
+/* 少量收藏居中陈列，仍沿用图鉴的肖像尺寸。 */
+.favorites {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-block: clamp(12px, 4vh, 48px);
+}
+.favorites .card { width: calc((100% + var(--space)) / var(--columns) - var(--space)); }
+.favorites .caption small {
+  display: block;
+  color: var(--accent);
+  font: 12px/1.5 Georgia, serif;
+  letter-spacing: .13em;
+  margin: 5px 0 9px;
+  text-wrap: balance;
+}
+@media (max-width: 680px) {
+  .favorites .caption small { font-size: 10px; letter-spacing: .06em; margin: 4px 0 6px; }
+}
+.empty { grid-column: 1/-1; text-align: center; padding: clamp(36px, 9vh, 110px) 0; }
+.empty > .icon {
+  color: var(--accent);
+  width: 78px;
+  height: 78px;
+  stroke-width: 1;
+  padding: 19px;
+  border-radius: 50%;
+  outline: 1px solid var(--line);
+}
+.empty-portraits {
+  --ring-gap: 3px;
+  --glow: color-mix(in srgb, var(--accent) 50%, transparent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin: 0 auto 36px;
+  width: min(72vw, 312px);
+}
+.empty-portraits .medallion { width: 31%; box-shadow: 0 0 0 6px var(--bg); }
+.empty-portraits .medallion:first-child { width: 42%; margin-inline: -4%; z-index: 1; }
+.empty-portraits .medallion:nth-child(2) { order: -1; }
+.empty-portraits .icon {
+  position: absolute;
+  z-index: 1;
+  bottom: -20px;
+  background: var(--bg);
+  color: var(--accent);
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  padding: 7px;
+}
+.empty h3 { margin: 20px 0 8px; font: 600 clamp(22px, 2vw, 28px)/1.45 var(--serif); letter-spacing: .04em; }
+.empty p { color: var(--faint); font-size: 14px; }
+#reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+#reset:hover { background: var(--accent); color: var(--bg); }
 footer { display: flex; align-items: center; justify-content: space-between; color: var(--faint); border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; }
 footer div { display: flex; align-items: center; gap: 10px; color: var(--secondary, #c9c5d7); }
 .footer-links { gap: 18px; }
@@ -631,19 +687,12 @@ footer div { display: flex; align-items: center; gap: 10px; color: var(--seconda
 #sources-open { color: var(--secondary, #c3b4dc); font-size: 12px; padding-top: 4px; }
 #sources-open:hover { color: var(--strong, white); }
 #sources-open .icon { width: 13px; height: 13px; }
-#sources[open] { width: min(92%, 550px); display: flex; overflow: hidden; }
-#sources section { overflow-y: auto; padding: 28px clamp(22px, 4vw, 40px); scrollbar-width: thin; }
-#sources-title { font-size: 24px; margin-bottom: 14px; }
-#sources dl { border-block: 1px solid var(--line); padding: 2px 0 14px; }
-#type-sources dt { font-size: 14px; margin-top: 12px; color: var(--highlight, #e2d9f3); }
-#type-sources dd { margin: 2px 0; display: flex; flex-wrap: wrap; gap: 0 14px; }
-#type-sources a { font-size: 13px; padding: 4px 0; }
-#type-sources a, .details .reading-title a { color: var(--accent); }
-#type-sources a:hover, .details .reading-title a:hover { text-decoration: underline; }
+.details .reading-title a { color: var(--accent); }
+.details .reading-title a:hover { text-decoration: underline; }
 .reading-title { flex-wrap: wrap; gap: 4px 12px; }
 .reading-title span { font-size: 12px; letter-spacing: 0; font-weight: 400; color: var(--secondary, #aaa5bd); }
 .reading-title a { white-space: nowrap; }
-#type-sources .icon, .reading-title .icon { width: 12px; height: 12px; margin-left: 2px; }
+.reading-title .icon { width: 12px; height: 12px; margin-left: 2px; }
 @media (min-width: 801px) { footer p { text-align: center; } }
 
 /* 档案阅读 */
@@ -724,8 +773,8 @@ dialog::backdrop { background: #05040cbc; backdrop-filter: blur(12px); }
 .color-source a:hover { color: var(--accent); text-decoration: underline; }
 .color-source .icon { width: 12px; height: 12px; }
 .theme-color code { color: var(--accent); font: 12px monospace; user-select: all; }
-.dismiss { z-index: 2; background: #201c2ddd; }
-#profile .dismiss, #profile .heart {
+.dismiss { z-index: 2; right: 14px; }
+dialog .dismiss, #profile .heart {
   position: absolute;
   top: 12px;
   height: 38px;
@@ -735,7 +784,7 @@ dialog::backdrop { background: #05040cbc; backdrop-filter: blur(12px); }
   backdrop-filter: none;
 }
 #profile .heart { left: 13px; }
-#profile .dismiss:hover, #profile .heart:is(:hover, [aria-pressed="true"]) { color: var(--accent); background: var(--tint); }
+dialog .dismiss:hover, #profile .heart:is(:hover, [aria-pressed="true"]) { color: var(--accent); background: var(--tint, var(--wash)); }
 .details {
   grid-column: 2;
   grid-row: 1 / 3;
@@ -954,37 +1003,212 @@ html:lang(en) .profile-body p { text-align: left; }
 .profile-nav span { font: 15px Georgia, serif; letter-spacing: .07em; }
 .profile-nav button { display: flex; align-items: center; gap: 5px; color: var(--accent); padding: 3px 0; }
 .profile-nav button:hover { text-decoration: underline; }
-#about, #journal { width: min(92%, 550px); padding: clamp(22px, 3.6vw, 45px); }
-#journal[open] { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
-#journal h2 { font: 600 26px var(--serif); margin: 0 36px 18px 0; outline: none; }
-.journal-list { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #585167 transparent; padding-right: 5px; }
-.journal-list details { margin-bottom: 12px; }
-.journal-list summary { display: flex; align-items: center; gap: 12px; background: #bc99ff10; border: 1px solid #bc99ff26; border-radius: 10px; padding: 11px 15px; cursor: pointer; }
+/* 日志、资料来源与本馆介绍 */
+.info {
+  --inset: clamp(24px, 3.2vw, 42px);
+  --edge: color-mix(in srgb, var(--accent) 30%, transparent);
+  --wash: color-mix(in srgb, var(--accent) 7%, transparent);
+  width: min(760px, 92%);
+  overflow: hidden;
+  border-color: var(--edge);
+}
+.info[open] { display: flex; flex-direction: column; }
+.info .dismiss { top: 20px; right: 18px; }
+.info-title {
+  font: 600 28px/1.4 var(--serif);
+  letter-spacing: .05em;
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 14px;
+  margin: 0 var(--inset);
+  padding: 24px 38px 21px 0;
+  border-bottom: 1px solid var(--line);
+  outline: none;
+}
+.info-title .icon { width: 19px; height: 19px; color: var(--accent); }
+.info-title small { font: 12px/1.4 system-ui, sans-serif; color: var(--faint); letter-spacing: normal; }
+.journal-list, #sources section, .about-reader {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+  overscroll-behavior: contain;
+}
+.journal-list, #sources section { padding-inline: var(--inset); }
+.journal-list details + details { border-top: 1px solid var(--line); }
+.journal-list summary {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 4px 17px 0;
+  cursor: pointer;
+  color: var(--ink);
+}
 .journal-list summary::-webkit-details-marker { display: none; }
-.journal-list summary:hover { background: #bc99ff1c; }
+.journal-list summary:hover, .journal-list details[open] summary { color: var(--accent); }
 .journal-list summary:focus-visible { outline-offset: -2px; }
-.journal-list summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: rotate(-45deg); }
+.journal-list summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
 .journal-list details[open] summary::after { transform: translateY(-2px) rotate(45deg); }
-.journal-list summary time { color: var(--highlight, #e4d5ff); font: 600 15px monospace; letter-spacing: .04em; }
-.journal-list summary span { margin-left: auto; font-size: 12px; color: var(--secondary, #b8abc9); }
-#journal article { position: relative; margin-left: 8px; padding: 0 0 22px 18px; border-left: 1px solid #c9adff44; }
-#journal summary + article { margin-top: 19px; }
-#journal article:last-child { padding-bottom: 0; border-color: transparent; }
-#journal article::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg); }
-#journal article time { color: var(--faint); font: 400 11px system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: normal; }
-#journal-switch { flex: none; width: 100%; border-top: 1px solid var(--line); padding: 16px 0 19px; color: var(--accent); font-size: 13px; }
-#journal-switch:hover { color: var(--strong, white); }
+.journal-list summary time { font: 20px/1.4 Georgia, serif; letter-spacing: .05em; }
+.journal-list summary span { margin-left: auto; font-size: 13px; color: var(--faint); }
+#journal article {
+  position: relative;
+  margin-left: 80px;
+  padding: 0 0 23px 24px;
+  border-left: 1px solid var(--edge);
+}
+#journal article:last-child { border-color: transparent; }
+#journal article::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--panel, #161420);
+  transform: rotate(45deg);
+}
+#journal h3 {
+  display: block;
+  margin: 0 0 5px;
+  font: 600 18px/1.5 var(--serif);
+  color: var(--ink);
+}
+#journal article time {
+  position: absolute;
+  left: -80px;
+  top: 4px;
+  color: var(--faint);
+  font: 400 12px/1.6 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+}
+#journal ul { margin: 0; padding: 0; list-style: none; color: var(--secondary, #c4c0d1); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+#journal li + li { margin-top: 6px; }
+#journal-switch { flex: none; margin-inline: var(--inset); border-top: 1px solid var(--line); padding: 16px 0 19px; color: var(--accent); font-size: 14px; }
+#journal-switch:hover { color: var(--ink); }
 #journal-switch:focus-visible { outline-offset: -4px; }
-#journal-title small { font: 12px sans-serif; color: var(--faint); letter-spacing: normal; }
-#journal h3 { margin: 0 0 6px; flex-wrap: wrap; gap: 3px 10px; font-size: 15px; }
-#journal ul { margin: 0; padding-left: 1.2em; color: var(--secondary, #ccc7da); font-size: 14px; line-height: 1.8; }
-#journal li + li { margin-top: 5px; }
-#journal li::marker { color: var(--accent); }
-#art-sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; font-size: 14px; }
-#art-sources a { color: var(--highlight, #d5bcff); }
-#art-sources a:hover { text-decoration: underline; }
-#about > img { display: block; margin: auto; }
-#about h2 { text-align: center; font-size: 28px; margin: 12px 0 18px; }
+
+/* 两份出处目录共用小肖像与外链。 */
+#sources section { padding-block: 18px 25px; }
+#type-sources { margin: 18px 0; border-bottom: 1px solid var(--line); }
+#type-sources > div {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  border-top: 1px solid var(--line);
+  padding-block: 11px;
+}
+#type-sources dt { font: 600 16px/1.5 var(--serif); color: var(--accent); padding: 8px 14px 0 0; }
+.source-links {
+  --ring-gap: 2px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 18px;
+  margin: 0;
+}
+.source-entry a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14px;
+  line-height: 1.4;
+  min-height: 42px;
+  padding: 5px 3px;
+}
+.source-entry .medallion { width: 31px; flex: none; }
+.source-entry a span + span { text-wrap: balance; overflow-wrap: anywhere; }
+.source-entry:only-child { grid-column: 1/-1; justify-self: start; }
+.source-entry .icon { width: 12px; height: 12px; color: var(--accent); margin-left: -6px; }
+.source-entry a:is(:hover,:focus-visible) { color: var(--accent); }
+.source-entry a:hover .medallion { outline-color: var(--accent); }
+
+/* 关于本馆 */
+#about { width: min(960px, 94%); }
+#about .info-title { display: none; }
+#about .dismiss { right: 10px; }
+.about-reader {
+  --height: min(710px, calc(88dvh - 2px));
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  height: var(--height);
+}
+.about-intro {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  justify-items: center;
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  padding-top: clamp(34px, 6vh, 70px);
+  height: var(--height);
+  text-align: center;
+  background: var(--wash);
+}
+.about-sky {
+  grid-row: 4;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  max-height: 300px;
+  align-self: end;
+  object-fit: cover;
+  object-position: 35% bottom;
+  mask-image: linear-gradient(transparent, black 90%);
+}
+#about-title { margin: 16px 18px 22px; font-size: 28px; text-wrap: balance; }
+.about-intro p { padding-inline: 10%; font-size: 15px; }
+.about-notes { padding: 35px 54px 38px var(--inset); }
+.about-notes h3, #type-sources dt { overflow-wrap: anywhere; }
+.about-notes h3 {
+  justify-content: flex-start;
+  gap: 12px;
+  font: 600 19px/1.55 var(--serif);
+  color: var(--ink);
+  margin: 24px 0 8px;
+}
+.about-notes h3:first-child { margin: 0 28px 8px 0; }
+.about-notes h3::before { content: ""; width: 7px; height: 7px; flex: none; background: var(--accent); transform: rotate(45deg); }
+.about-notes h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.info p { text-align: start; }
+@media (max-width: 800px), (max-height: 630px) {
+  #about .info-title { display: flex; }
+  .about-reader { display: block; height: auto; }
+  .about-intro { display: block; position: relative; padding: 22px var(--inset) 24px; height: auto; }
+  .about-intro img:not(.about-sky) { width: 52px; height: auto; }
+  .about-sky { position: absolute; inset: 0; z-index: -1; opacity: .14; mask-image: linear-gradient(black, transparent 85%); }
+  #about-title { font-size: 24px; margin: 6px auto 12px; }
+  .about-intro p { font-size: 14px; padding: 0; }
+  .about-notes { padding: 24px var(--inset); }
+}
+@media (max-width: 680px) {
+  .info { --inset: 20px; width: 94%; }
+  .info .dismiss { right: 7px; top: 10px; }
+  .info-title { font-size: 22px; gap: 9px; padding: 15px 26px 14px 0; }
+  .info-title .icon { width: 15px; }
+  .info-title small { font-size: 11px; }
+  .journal-list summary { padding-block: 13px; }
+  .journal-list summary time { font-size: 18px; }
+  #journal article { margin-left: 5px; padding: 0 0 19px 17px; }
+  #journal h3 { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 3px; font-size: 17px; }
+  #journal article time { position: static; font-size: 11px; }
+  #journal article::before { top: 5px; }
+  #journal-switch { padding: 13px 0; }
+  #type-sources > div { display: block; }
+  #type-sources dt { padding: 0 0 5px; }
+  .source-links { gap: 4px 12px; }
+  .source-entry a { font-size: 13px; gap: 8px; }
+  .source-entry .medallion { width: 27px; }
+  .source-entry .icon { margin-left: -5px; }
+  .about-notes h3 { font-size: 18px; }
+}
 #toast {
   position: fixed;
   bottom: 40px;
@@ -1040,7 +1264,7 @@ html:lang(en) .profile-body p { text-align: left; }
   .hero-copy p { font-size: 14px; letter-spacing: 0; }
   .hero-copy .work { margin-top: 17px; }
   .hero-inner { min-height: 390px; }
-  .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wall { --columns: 3; }
   .section-heading { gap: 10px; }
   .section-heading h2 { font-size: 25px; }
   #genres { gap: 2px; }
@@ -1068,7 +1292,7 @@ html:lang(en) .profile-body p { text-align: left; }
 }
 @media (max-width: 680px) {
   .wrap { width: 92%; }
-  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 14px; }
+  .wall { --columns: 2; --space: 14px; row-gap: 27px; }
   .portrait { --ring-gap: 4px; }
   .medallion { width: 74%; }
   .feature { border-radius: 14px; }
@@ -1124,7 +1348,6 @@ html:lang(en) .profile-body p { text-align: left; }
   #profile-title::before { width: 7px; height: 7px; }
   .profile-art .roman { margin-top: 2px; font-size: 11px; }
   .identity-meta { flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 9px; gap: 3px 14px; }
-  .dismiss { right: 12px; }
   #profile .dismiss { top: 5px; right: 7px; }
   .details { display: block; padding: 0; border: none; }
   .identity, .profile-body { padding-inline: 21px; }
@@ -1319,7 +1542,7 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   --highlight: var(--accent);
   --line: #4b286c26;
 }
-[data-theme="light"] :is(.card, .year-entry, #profile, #upcoming-list li, #type-sources span) {
+[data-theme="light"] :is(.card, .year-entry, #profile, #upcoming-list li, .source-entry) {
   --accent: var(--deep, #75496c);
 }
 [data-theme="light"] .topbar { background: #fcfbfaf5; }
@@ -1333,8 +1556,8 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 [data-theme="light"] .language-list { box-shadow: 0 10px 30px #44265721; }
 [data-theme="light"] :is(.language-list button:hover, .disclosure:not(:has([aria-expanded=true]))) { background: #7640a409; }
 [data-theme="light"] :is(.facts i, .details .work i) { background: var(--line); }
-[data-theme="light"] dialog .round { background: #fffdffed; border-color: #51326535; }
-[data-theme="light"] dialog .round:is(:hover, [aria-pressed="true"]) {
+[data-theme="light"] dialog .round:not(.dismiss) { background: #fffdffed; border-color: #51326535; }
+[data-theme="light"] dialog .round:not(.dismiss):is(:hover, [aria-pressed="true"]) {
   color: var(--accent);
   background: #fff;
   border-color: var(--accent);
@@ -2049,7 +2272,7 @@ Public License instead of this License.  But first, please read
         <a href="#upcoming" data-page="upcoming">即将播出</a>
         <a href="#favorites" data-page="favorites">我的收藏</a>
         <button id="journal-open" aria-haspopup="dialog">馆藏日志</button>
-        <button id="about-open">关于本馆</button>
+        <button id="about-open" aria-haspopup="dialog">关于本馆</button>
       </nav>
       <div class="searchbox" role="search">
         <label for="query"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></label>
@@ -2149,13 +2372,19 @@ Public License instead of this License.  But first, please read
   </footer>
 
   <dialog id="profile" aria-labelledby="profile-title"></dialog>
-  <dialog id="journal" aria-labelledby="journal-title">
+  <dialog id="journal" class="info" aria-labelledby="journal-title">
     <button class="round dismiss" aria-label="关闭日志"><svg class="icon"><use href="#close"/></svg></button>
-    <h2 id="journal-title" tabindex="-1"><span>馆藏日志</span> <small>北京时间</small></h2>
+    <h2 class="info-title" id="journal-title" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><span>馆藏日志</span> <small>北京时间</small></h2>
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
-        <summary><time datetime="2026-12-26">2026.12.26</time><span>5 条更新</span></summary>
+        <summary><time datetime="2026-12-26">2026.12.26</time><span>6 条更新</span></summary>
+        <article>
+          <h3>收藏页标出作品年份，来源目录配上角色肖像<time datetime="2026-12-26T18:27:18+08:00">18:27:18</time></h3>
+          <ul>
+            <li>「我的收藏」居中展示角色，作品名旁标出首播或首映年份。馆藏日志按时间线排版，在「关于本馆」和「资料来源」中可以按肖像查找原画与人格讨论。</li>
+          </ul>
+        </article>
         <article>
           <h3>作品年表按年份分组，即将播出页突出档期<time datetime="2026-12-26T18:17:35+08:00">18:17:35</time></h3>
           <ul>
@@ -2384,26 +2613,34 @@ Public License instead of this License.  But first, please read
     <!-- updates:end -->
     <button id="journal-switch" aria-controls="visitor-log developer-log">开发者日志</button>
   </dialog>
-  <dialog id="about" aria-labelledby="about-title">
+  <dialog id="about" class="info" aria-labelledby="about-title">
     <button class="round dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
-    <img width="54" height="54" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSI+CiAgPGcgc3Ryb2tlPSIjYmQ5YmZmIj4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjYiIHI9IjE5IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPHBhdGggZD0iTTEyIDEyIDI2IDIwIDQwIDEyIDMyIDI2IDQwIDQwIDI2IDMyIDEyIDQwIDIwIDI2WiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2JkOWJmZiIgZmlsbC1vcGFjaXR5PSIuMzIiLz4KICAgIDxwYXRoIGQ9Ik0yNiAxQzI5IDIwIDMyIDIzIDUxIDI2IDMyIDI5IDI5IDMyIDI2IDUxIDIzIDMyIDIwIDI5IDEgMjYgMjAgMjMgMjMgMjAgMjYgMVoiIGZpbGw9IiNjYmIxZmYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0iIzNhMjM1ZSIgZD0ibTI2IDE2IDQgMTAtNCAxMC00LTEwWiIvPgogIDxwYXRoIGZpbGw9IiNmN2VmZmYiIGQ9Im0yNiAyMSAyIDUtMiA1LTItNVoiLz4KPC9zdmc+Cg==" alt="">
-    <h2 id="about-title">樱桃酒档案馆</h2>
-    <p>「樱桃酒」是本馆对 INTJ 的昵称。魔法少女、脑科学研究者、想吹好小号的高中生……她们各自看见了怎样的未来，又愿意为它走多远？这是我们想收藏的故事。</p>
-    <h3>为什么是 INTJ？</h3>
-    <p>本馆收录被观众解读为 INTJ 的动画女主角和群像作品中的主要女性角色。人格分类参考社区投票与评论文章，解读文字由本馆撰写。不同观众的判断可能有分歧，投票结果也会变化。</p>
-    <h3>怎么查到某一集？</h3>
-    <p>在角色档案中切到「剧集时间线」，按播放顺序查看精选集数。点一集只展开那一集，也能按观看进度展开。按事件找集会透露匹配的集数。发糖是对亲密互动的观众解读，不代表官方确认恋爱关系。</p>
-    <h3>关于剧情和插画</h3>
-    <p>年份指所列动画的首映或首播年。结局按版本收起。角色形象参考动画和游戏官网的原画。四宫辉夜、维多利加、高坂丽奈、堀北铃音和蝴蝶忍的头像经 AI 重绘。三张特展横幅由 AI 生成或重绘，细节可能与原作不同。角色及原作权利归各自权利人所有。</p>
-    <h3>原画出处</h3>
-    <div id="art-sources"></div>
-    <h3>观展提示</h3>
-    <p>按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。离线版无需联网即可浏览，外部资料链接需联网，可能含有剧透。</p>
+    <div class="info-title" aria-hidden="true"><svg class="icon"><use href="#spark"/></svg>关于本馆</div>
+    <div class="about-reader">
+      <div class="about-intro">
+        <img class="about-sky" alt="" loading="lazy">
+        <img width="76" height="76" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSI+CiAgPGcgc3Ryb2tlPSIjYmQ5YmZmIj4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjYiIHI9IjE5IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPHBhdGggZD0iTTEyIDEyIDI2IDIwIDQwIDEyIDMyIDI2IDQwIDQwIDI2IDMyIDEyIDQwIDIwIDI2WiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2JkOWJmZiIgZmlsbC1vcGFjaXR5PSIuMzIiLz4KICAgIDxwYXRoIGQ9Ik0yNiAxQzI5IDIwIDMyIDIzIDUxIDI2IDMyIDI5IDI5IDMyIDI2IDUxIDIzIDMyIDIwIDI5IDEgMjYgMjAgMjMgMjMgMjAgMjYgMVoiIGZpbGw9IiNjYmIxZmYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0iIzNhMjM1ZSIgZD0ibTI2IDE2IDQgMTAtNCAxMC00LTEwWiIvPgogIDxwYXRoIGZpbGw9IiNmN2VmZmYiIGQ9Im0yNiAyMSAyIDUtMiA1LTItNVoiLz4KPC9zdmc+Cg==" alt="">
+        <h2 id="about-title">樱桃酒档案馆</h2>
+        <p>「樱桃酒」是本馆对 INTJ 的昵称。魔法少女、脑科学研究者、想吹好小号的高中生……她们各自看见了怎样的未来，又愿意为它走多远？这是我们想收藏的故事。</p>
+      </div>
+      <div class="about-notes">
+        <h3>为什么是 INTJ？</h3>
+        <p>本馆收录被观众解读为 INTJ 的动画女主角和群像作品中的主要女性角色。人格分类参考社区投票与评论文章，解读文字由本馆撰写。不同观众的判断可能有分歧，投票结果也会变化。</p>
+        <h3>怎么查到某一集？</h3>
+        <p>在角色档案中切到「剧集时间线」，按播放顺序查看精选集数。点一集只展开那一集，也能按观看进度展开。按事件找集会透露匹配的集数。发糖是对亲密互动的观众解读，不代表官方确认恋爱关系。</p>
+        <h3>关于剧情和插画</h3>
+        <p>年份指所列动画的首映或首播年。结局按版本收起。角色形象参考动画和游戏官网的原画。四宫辉夜、维多利加、高坂丽奈、堀北铃音和蝴蝶忍的头像经 AI 重绘。三张特展横幅由 AI 生成或重绘，细节可能与原作不同。角色及原作权利归各自权利人所有。</p>
+        <h3>原画出处</h3>
+        <div class="source-links" id="art-sources"></div>
+        <h3>观展提示</h3>
+        <p>按 / 搜索，方向键切换特展或档案，Esc 关闭。收藏保存在当前浏览器。离线版无需联网即可浏览，外部资料链接需联网，可能含有剧透。</p>
+      </div>
+    </div>
   </dialog>
-  <dialog id="sources" aria-labelledby="sources-title">
+  <dialog id="sources" class="info" aria-labelledby="sources-title">
     <button class="round dismiss" aria-label="关闭资料来源"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 class="info-title" id="sources-title"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>资料来源</h2>
     <section>
-      <h2 id="sources-title">资料来源</h2>
       <p>INTJ 分类参考社区投票与评论文章，解读文字由本馆撰写。投票结果可能变化。</p>
       <p>点击角色名查看对应的人格讨论。站外内容可能含剧透。</p>
       <dl id="type-sources"></dl>
@@ -3164,6 +3401,8 @@ const stories = {
 
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "收藏页标出作品年份，来源目录配上角色肖像": ["Favorites now shows release years, and source links include portraits","お気に入りに初放送・公開年を、出典一覧にキャラクターの肖像を追加"],
+  "「我的收藏」居中展示角色，作品名旁标出首播或首映年份。馆藏日志按时间线排版，在「关于本馆」和「资料来源」中可以按肖像查找原画与人格讨论。": ["Favorites centers the portraits and lists the year each title first aired or premiered. The journal now uses a timeline. Look for portraits in About and Sources to find the original artwork and personality discussions.","お気に入りでは肖像を中央に並べ、作品名の横に初放送・公開年を表示します。更新記録は時系列で読みやすく整理しました。当館案内と参考資料では、肖像を目印に原画や性格タイプの考察を探せます。"],
   "作品年表按年份分组，即将播出页突出档期": ["Titles grouped by year and release dates highlighted in Coming soon","年表を年ごとに整理し、放送・公開予定の日程を見やすくしました"],
   "年表用圆形肖像和时间线串起同年作品。即将播出页按日本档期排列，在片名下方标出角色、作品类型和预告入口。": ["The timeline connects circular portraits and groups titles from the same year. Coming soon lists titles by Japanese release date, with the character, format and trailer link below each title.","年表では丸い肖像を線でつなぎ、同じ年の作品をまとめました。放送・公開予定では日本の日程順に作品を並べ、タイトルの下にキャラクター名、作品の種類、予告へのリンクを表示します。"],
   "调整角色档案弹窗排版": ["Updated the character profile layout","プロフィール画面のレイアウトを調整"],
@@ -4353,6 +4592,8 @@ function renderCollection() {
   const isTimeline = currentPage === "years";
   const isFavorites = currentPage === "favorites";
   const scoped = characters.filter(c => !isFavorites || favorites.has(c.id));
+  const emptyShelf = isFavorites && !scoped.length;
+  $("#genres").hidden = $(".sorting").hidden = emptyShelf;
   const terms = keyword.split(/\s+/).map(normalize);
   shown = scoped.filter(c => (genre === "全部" || c.genres.includes(genre))
     && terms.every(term => searchIndex.get(c.id).includes(term)));
@@ -4368,17 +4609,16 @@ function renderCollection() {
     btn.setAttribute("aria-pressed", String(genre === btn.dataset.genre));
   });
   const collection = $("#collection");
-  collection.className = isTimeline ? "timeline" : "wall";
+  collection.className = isTimeline ? "timeline" : isFavorites ? "wall favorites" : "wall";
   if (!shown.length) {
-    const empty = isFavorites && !scoped.length;
     collection.innerHTML = `
       <div class="empty">
-        ${icon(empty ? "heart" : "search")}
-        <h3>${empty ? tr("还没有收藏的角色") : tr("没有找到匹配的角色")}</h3>
-        <p>${empty ? tr("在角色画像上点亮爱心，就能在这里再见到她。") : tr("试试别的名字，或切换作品类型。")}</p>
-        <button class="primary" id="reset">${empty ? tr("前往展览大厅") : tr("清除搜索与筛选")}</button>
+        ${emptyShelf ? `<div class="empty-portraits" aria-hidden="true">${featured.slice(0, 3).map(medallion).join("")}${icon("heart")}</div>` : icon("search")}
+        <h3>${emptyShelf ? tr("还没有收藏的角色") : tr("没有找到匹配的角色")}</h3>
+        <p>${emptyShelf ? tr("在角色画像上点亮爱心，就能在这里再见到她。") : tr("试试别的名字，或切换作品类型。")}</p>
+        <button id="reset">${emptyShelf ? tr("前往展览大厅") : tr("清除搜索与筛选")}${icon("arrow")}</button>
       </div>`;
-    $("#reset").onclick = () => empty ? location.hash = "home" : resetSearch();
+    $("#reset").onclick = () => emptyShelf ? location.hash = "home" : resetSearch();
     return;
   }
   collection.innerHTML = shown.map(isTimeline ? timelineEntry : card).join("");
@@ -4400,7 +4640,8 @@ function card(c) {
         ${medallion(c)}
         <span class="caption">
           <strong class="${c.name.length > 6 ? "long" : ""}">${c.name}</strong>
-          <span>${c.work}</span>
+          ${currentPage === "favorites" ? `<small lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</small>
+          <span>${c.work} · ${c.year}</span>` : `<span>${c.work}</span>`}
         </span>
       </button>
       ${heartButton(c)}
@@ -4896,30 +5137,28 @@ function step(delta) {
 
 $("#genres").innerHTML = filters.map(g => `<button data-genre="${g}">${tr(g)}</button>`).join("");
 $("#feature-open").onclick = () => showProfile(featured[slide], featured);
+function sourceLink(c, url) {
+  return `<span class="source-entry" style="${characterTheme(c)}">${externalLink(url, medallion(c) + `<span>${c.name}</span>`)}</span>`;
+}
+
 const sources = new Map();
 for (const c of characters) {
   const name = typeSource(c.typeUrl);
   if (!sources.has(name)) sources.set(name, []);
-  sources.get(name).push(`<span style="${characterTheme(c)}">${externalLink(c.typeUrl, c.name)}</span>`);
+  sources.get(name).push(sourceLink(c, c.typeUrl));
 }
 $("#type-sources").innerHTML = [...sources].map(([name, links]) =>
-  `<dt>${name}</dt><dd>${links.join("")}</dd>`).join("");
+  `<div><dt>${name}</dt><dd class="source-links">${links.join("")}</dd></div>`).join("");
 // 雪乃和蝴蝶忍的肖像与主题色取自不同页面。
 const portraitSources = {
   yukino: "https://oregairu.mages.co.jp/2nd/character/yukinoshitayukino/",
   shinobu: "https://game.kimetsu.com/hinokami/character/"
 };
-for (const c of characters) {
-  const link = document.createElement("a");
-  link.href = portraitSources[c.id] || c.colorSource;
-  link.textContent = c.name + " ↗";
-  link.target = "_blank";
-  link.rel = "noopener";
-  $("#art-sources").append(link);
-}
+$("#art-sources").innerHTML = characters.map(c => sourceLink(c, portraitSources[c.id] || c.colorSource)).join("");
+$(".about-sky").src = artwork("hero-homura");
 $("#about-open").onclick = () => {
   about.showModal();
-  about.scrollTop = 0;
+  $(".about-reader").scrollTop = 0;
 };
 $("#sources-open").onclick = () => {
   sourceDialog.showModal();

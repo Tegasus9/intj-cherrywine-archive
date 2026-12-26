@@ -220,7 +220,7 @@ function renderCollection() {
 
   $("#gallery-title").textContent = isTimeline ? tr("作品年表") : isFavorites ? tr("我的收藏") : keyword ? tr("搜索结果") : tr("角色图鉴");
   $("#count").textContent = shown.length;
-  $("#count").setAttribute("aria-label", `${shown.length} ${tr("角色图鉴")}`);
+  $("#count").setAttribute("aria-label", `${shown.length} ${$("#gallery-title").textContent}`);
   $("#sort-label").textContent = sort.selectedOptions[0].text;
   document.querySelectorAll("[data-genre]").forEach(btn => {
     btn.setAttribute("aria-pressed", String(genre === btn.dataset.genre));
@@ -239,7 +239,7 @@ function renderCollection() {
     $("#reset").onclick = () => empty ? location.hash = "home" : resetSearch();
     return;
   }
-  collection.innerHTML = shown.map(c => isTimeline ? timelineEntry(c) : card(c)).join("");
+  collection.innerHTML = shown.map(isTimeline ? timelineEntry : card).join("");
   syncHearts();
 }
 
@@ -247,13 +247,15 @@ function heartButton(c) {
   return `<button class="round heart" data-heart="${c.id}">${icon("heart")}</button>`;
 }
 
+function medallion(c) {
+  return `<span class="medallion"><img src="${artwork(c.id)}" alt="" loading="lazy" width="555" height="693"></span>`;
+}
+
 function card(c) {
   return `
     <article class="card" style="${characterTheme(c)}">
       <button class="portrait" data-id="${c.id}" aria-label="${c.name} · ${c.work}">
-        <span class="medallion">
-          <img src="${artwork(c.id)}" alt="" loading="lazy" width="555" height="693">
-        </span>
+        ${medallion(c)}
         <span class="caption">
           <strong class="${c.name.length > 6 ? "long" : ""}">${c.name}</strong>
           <span>${c.work}</span>
@@ -263,13 +265,17 @@ function card(c) {
     </article>`;
 }
 
-function timelineEntry(c) {
+function timelineEntry(c, index, entries) {
+  const sameYear = entries[index - 1]?.year === c.year;
   return `
-    <article class="year-entry" style="${characterTheme(c)}">
-      <button data-id="${c.id}">
+    <article class="year-entry${sameYear ? " same-year" : ""}" style="${characterTheme(c)}">
+      <button class="year-work" data-id="${c.id}">
         <time>${c.year}</time>
-        <img src="${artwork(c.id)}" alt="" loading="lazy">
-        <span><strong>${c.work}</strong><span><b>${c.name}</b> · ${tr(guides[c.id].count)}</span></span>
+        ${medallion(c)}
+        <span class="year-copy">
+          <strong>${c.work}</strong>
+          <span><b>${c.name}</b> · ${tr(guides[c.id].count)}</span>
+        </span>
         <small>${c.genres.map(tr).join(" · ")}</small>
         ${icon("chevron")}
       </button>
@@ -409,13 +415,18 @@ function renderUpcoming() {
     const [title, format, video, label, date, status] = row;
     const [href, platform] = trailerLink(video);
     const delayed = label === "已延期" || status === "已延期";
+    const fullTitle = tr(title);
+    // 仅在译名以完整作品名开头时，才把季数或副标题另起一行。
+    const subtitle = fullTitle.startsWith(c.work + " ")
+      ? fullTitle.slice(c.work.length).replace(/^ (?:· )?/, "") : "";
     return `<li style="${characterTheme(c)}">
       <a href="${href}" target="_blank" rel="noopener noreferrer">
-        <span class="upcoming-art"><img src="${artwork(c.id)}" alt=""></span>
-        <span class="upcoming-copy">
-          <span class="upcoming-date">${delayed ? tr("已延期") : trailerSchedule("", date)}</span>
-          <strong>${tr(title)}</strong>
-          <small>${tr(format)} · ${platform} ${icon("link")}</small>
+        <span class="upcoming-date">${delayed ? tr("已延期") : trailerSchedule("", date)}</span>
+        ${medallion(c)}
+        <strong>${subtitle ? `${c.work} <span>${subtitle}</span>` : fullTitle}</strong>
+        <small>${c.name} · ${tr(format)}</small>
+        <span class="trailer-link">
+          <span aria-hidden="true">▶</span> ${choose("观看预告", "Watch trailer", "予告を見る")} · ${platform} ${icon("link")}
         </span>
       </a>
     </li>`;

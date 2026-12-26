@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "作品年表按年份分组，即将播出页突出档期": ["Titles grouped by year and release dates highlighted in Coming soon","年表を年ごとに整理し、放送・公開予定の日程を見やすくしました"],
+  "年表用圆形肖像和时间线串起同年作品。即将播出页按日本档期排列，在片名下方标出角色、作品类型和预告入口。": ["The timeline connects circular portraits and groups titles from the same year. Coming soon lists titles by Japanese release date, with the character, format and trailer link below each title.","年表では丸い肖像を線でつなぎ、同じ年の作品をまとめました。放送・公開予定では日本の日程順に作品を並べ、タイトルの下にキャラクター名、作品の種類、予告へのリンクを表示します。"],
   "调整角色档案弹窗排版": ["Updated the character profile layout","プロフィール画面のレイアウトを調整"],
   "档案沿用首页的圆形肖像和主题色细框。桌面端分栏展示人物与正文，手机端上下排列。角色简介和 INTJ 解读移到观看入口之前。": ["Profiles now use the same circular portraits and fine colored outlines as the gallery. The portrait sits beside the text on desktop and above it on mobile. The biography and INTJ reading come before streaming links.","プロフィールにも展示室と同じ丸い肖像とテーマカラーの細い枠を使いました。パソコンでは肖像と本文を左右に、スマートフォンでは上下に配置し、人物紹介とINTJ考察を視聴リンクの前に移しました。"],
   "晓美焰特展换回初版横幅": ["Homura Akemi’s first spotlight banner returns","暁美ほむらの特集に初代バナーが復活"],

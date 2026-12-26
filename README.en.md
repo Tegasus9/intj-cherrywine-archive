@@ -50,9 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-26 17:51:24 · Homura Akemi’s first spotlight banner returns
+### 2026-12-26 18:17:35 · Titles grouped by year and release dates highlighted in Coming soon
 
-- The gallery once again opens with a close-up of Homura looking back against a giant clock and the city lights.
+- The timeline connects circular portraits and groups titles from the same year. Coming soon lists titles by Japanese release date, with the character, format and trailer link below each title.
 
 <!-- updates:end -->
 

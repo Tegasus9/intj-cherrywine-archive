@@ -251,12 +251,13 @@ function card(c) {
   return `
     <article class="card" style="${characterTheme(c)}">
       <button class="portrait" data-id="${c.id}" aria-label="${c.name} · ${c.work}">
-        <img src="${artwork(c.id)}" alt="" loading="lazy" width="555" height="693">
+        <span class="medallion">
+          <img src="${artwork(c.id)}" alt="" loading="lazy" width="555" height="693">
+        </span>
         <span class="caption">
           <strong class="${c.name.length > 6 ? "long" : ""}">${c.name}</strong>
           <span>${c.work}</span>
         </span>
-        ${icon("arrow", "card-arrow")}
       </button>
       ${heartButton(c)}
     </article>`;

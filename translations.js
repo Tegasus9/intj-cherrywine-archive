@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "调整特展与角色图鉴排版": ["Updated the spotlight and character gallery layout","特集とキャラクター図鑑のレイアウトを調整"],
+  "特展在深浅两种主题下都保留深色画框。图鉴改用独立圆形肖像，姓名和作品名居中排列，当前分类以下划线标记。": ["The spotlight keeps a dark frame in both themes. Circular portraits now stand on their own, with names and titles centered below. An underline marks the selected genre.","どちらのテーマでも特集は暗い色の額縁で表示します。図鑑は丸い肖像の下に名前と作品名を中央揃えで並べ、選択中のジャンルに下線を引きました。"],
   "新增亮色主题": ["Light mode is here","ライトモードを追加"],
   "点击右上角的月亮或太阳，在亮色和深色之间切换。浏览器会记住你的选择。": ["Use the moon or sun in the top right to switch between light and dark modes. Your browser remembers your choice.","右上の月や太陽のアイコンでライトモードとダークモードを切り替えられます。設定はブラウザに保存されます。"],
   "角色图鉴换上圆框肖像": ["New circular portraits in the gallery","人物図鑑の肖像を丸枠に変更"],

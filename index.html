@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <script id="site-build" type="application/json">{"version":"4a778498d0d1","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"5cb8c64e34c0","hero-homura":"b350bfaff037","hero-kurisu":"da74733a540f","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
+  <script id="site-build" type="application/json">{"version":"fc6d96e05c89","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"5cb8c64e34c0","hero-homura":"b350bfaff037","hero-kurisu":"da74733a540f","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0b13">
   <script>
@@ -23,12 +23,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/hero-homura.webp?v=b350bfaff037">
-  <link rel="stylesheet" href="gallery.css?v=c528397e6b5c">
+  <link rel="stylesheet" href="gallery.css?v=c2cc30db1eda">
   <script defer src="characters.js?v=7917ef10638a"></script>
   <script defer src="episodes.js?v=62d70f609ea0"></script>
-  <script defer src="translations.js?v=46ca5c3b77fe"></script>
+  <script defer src="translations.js?v=a71c06f84cf2"></script>
   <script defer src="locale.js?v=81ebeab195b6"></script>
-  <script defer src="gallery.js?v=871f79061974"></script>
+  <script defer src="gallery.js?v=a7e642edc92e"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -87,9 +87,9 @@
   </header>
 
   <main>
-    <section id="feature" class="feature" aria-label="本期特展" aria-roledescription="轮播图">
+    <section id="feature" class="wrap feature" aria-label="本期特展" aria-roledescription="轮播图">
       <img id="hero-image" alt="" src="assets/hero-homura.webp?v=b350bfaff037" fetchpriority="high">
-      <div class="wrap hero-inner">
+      <div class="hero-inner">
         <div class="hero-copy">
           <div class="eyebrow">
             <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
@@ -124,7 +124,6 @@
     <section class="wrap archive" aria-labelledby="gallery-title">
       <div class="toolbar">
         <div class="section-heading">
-          <span class="ornament" aria-hidden="true"><svg class="icon"><use href="#spark"/></svg></span>
           <h2 id="gallery-title">角色图鉴</h2>
           <span id="count" aria-live="polite"></span>
         </div>
@@ -289,6 +288,15 @@
     </div>
     <div id="developer-log" class="journal-list" hidden>
       <details open>
+        <summary><time datetime="2026-12-26">2026.12.26</time><span>1 条更新</span></summary>
+        <article>
+          <h3>调整特展与角色图鉴排版<time datetime="2026-12-26T17:04:16+08:00">17:04:16</time></h3>
+          <ul>
+            <li>特展在深浅两种主题下都保留深色画框。图鉴改用独立圆形肖像，姓名和作品名居中排列，当前分类以下划线标记。</li>
+          </ul>
+        </article>
+      </details>
+      <details>
         <summary><time datetime="2026-12-25">2026.12.25</time><span>2 条更新</span></summary>
         <article>
           <h3>修复特展切换时的图文错位<time datetime="2026-12-25T22:33:10+08:00">22:33:10</time></h3>

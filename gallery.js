@@ -486,6 +486,17 @@ function externalLink(url, text, label) {
   return `<a href="${url}" target="_blank" rel="noopener noreferrer"${hint}>${text}${icon("link")}</a>`;
 }
 
+function referenceLink(url, text, source) {
+  const notice = choose("新标签页，可能剧透", "New tab, possible spoilers", "新しいタブ・ネタバレ注意");
+  return externalLink(url, text, `${text} · ${source} · ${notice}`);
+}
+
+function wikipediaLink(c, field) {
+  const title = choose(...c.wikipedia[field]).replaceAll(" ", "_");
+  return referenceLink(`https://${lang}.wikipedia.org/wiki/${encodeURI(title)}`, c[field],
+    choose("维基百科", "Wikipedia", "ウィキペディア"));
+}
+
 function playLink(id, label, isEpisode = false, platform, title = "", character) {
   const [href, text, info, site] = watchTarget(character ?? currentProfile, id, platform, isEpisode, title);
   const hint = [site, text, label, choose("新标签页，站外可能含剧透", "New tab, possible spoilers", "新しいタブ・ネタバレ注意")].filter(Boolean).join(" · ");
@@ -851,7 +862,12 @@ function biography(c) {
   const count = stories[c.id].reduce((sum, group) => sum + group.episodes.length, 0);
   const mark = bookmarks.get(c.id);
   return `
-    <h3>${tr("角色简介")}</h3>
+    <h3 class="reading-title">${tr("角色简介")}
+      <span class="bangumi-links">Bangumi
+        ${referenceLink(`https://bgm.tv/subject/${c.bangumi.subject}`, choose("作品档案", "Anime", "作品情報"), `Bangumi · ${c.work}`)}
+        ${referenceLink(`https://bgm.tv/person/${c.bangumi.person}`, choose("声优档案", "Voice actor", "声優情報"), `Bangumi · ${c.voice}`)}
+      </span>
+    </h3>
     <p>${c.bio}</p>
     <h3 class="reading-title">${tr("INTJ 解读")} <span>${tr("参考")} ${externalLink(c.typeUrl, typeSource(c.typeUrl))} · ${tr("可能剧透")}</span></h3>
     <p>${c.reading}</p>
@@ -1099,13 +1115,13 @@ function showProfile(c, sequence, panel = "bio") {
       <section class="details">
         <div class="identity">
           <div class="work">
-            <div class="work-title">${icon("film")}${c.work}
+            <div class="work-title">${icon("film")}${wikipediaLink(c, "work")}
               <button class="copy-link" title="${copyLabel}" aria-label="${copyLabel}">${icon("chain")}</button>
             </div>
             <div class="facts">
               <span class="mobile-name">${c.name}</span>
               <span>${c.year}${choose(c.id === "motoko" ? " 年上映" : " 年开播", "", "年公開")}</span>
-              <span class="cast">${choose("日语配音　","Voice (JP) · ","声　")}${c.voice}</span>
+              <span class="cast">${choose("日语配音　","Voice (JP) · ","声　")}${wikipediaLink(c, "voice")}</span>
             </div>
           </div>
           ${regionControl("region")}

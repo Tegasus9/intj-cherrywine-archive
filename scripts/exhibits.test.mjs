@@ -13,6 +13,23 @@ function translated(key) {
   assert(translations[key]?.length === 2 && translations[key].every(Boolean), key);
 }
 
+test("角色档案有三语维基百科词条和 Bangumi 编号，同一位声优共用档案", () => {
+  const voices = new Map();
+  for (const {id, voice, bangumi, wikipedia} of roster) {
+    for (const key of ["work", "voice"]) {
+      const titles = wikipedia[key];
+      assert.equal(titles.length, 3, id + " " + key);
+      assert(titles.every(title => title.trim() && !/[?#]/.test(title)), id + " " + key);
+    }
+    for (const key of ["subject", "person"]) {
+      assert(Number.isSafeInteger(bangumi[key]) && bangumi[key] > 0, id + " " + key);
+    }
+    const profile = [bangumi.person, ...wikipedia.voice];
+    if (voices.has(voice)) assert.deepEqual(profile, voices.get(voice), voice);
+    voices.set(voice, profile);
+  }
+});
+
 test("生日按月日排序，有可核对的来源与三语寄语，未确认的不填日期", () => {
   const {months, unknown} = calendar(roster, new Date(2026, 11, 27));
   assert.equal(months.length, 12);

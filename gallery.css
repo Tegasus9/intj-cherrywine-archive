@@ -622,6 +622,8 @@ footer div { display: flex; align-items: center; gap: 10px; color: var(--seconda
 .reading-title span { font-size: 12px; letter-spacing: 0; font-weight: 400; color: var(--secondary, #aaa5bd); }
 .reading-title a { white-space: nowrap; }
 .reading-title .icon { width: 12px; height: 12px; margin-left: 2px; }
+.bangumi-links { display: inline-flex; align-items: center; gap: 12px; }
+.bangumi-links a { padding-block: 4px; }
 @media (min-width: 801px) { footer p { text-align: center; } }
 
 /* 档案阅读 */
@@ -758,7 +760,7 @@ dialog .dismiss:hover, #profile .heart:is(:hover, [aria-pressed="true"]) { color
 .profile-body { overflow-y: auto; flex: 1; padding-bottom: 28px; scrollbar-color: var(--glow) transparent; scrollbar-width: thin; }
 dialog h2 { font-size: 34px; line-height: 1.4; letter-spacing: .05em; margin-right: 26px; }
 .identity .work { display: block; margin: 0; }
-.work-title { font: 600 21px/1.45 var(--serif); text-wrap: pretty; }
+.work-title { font: 600 21px/1.45 var(--serif); text-wrap: balance; }
 .work-title, .watch-links, .watch-links a { display: inline-flex; align-items: center; gap: 8px; }
 .work-title .icon { flex-shrink: 0; }
 .copy-link {
@@ -803,6 +805,15 @@ dialog p { color: var(--secondary, #c4c0d1); font-size: 14px; line-height: 1.95;
 html:lang(en) .profile-body p { text-align: left; }
 .details a { font-size: 12px; letter-spacing: 0; color: var(--secondary, #afaabd); font-weight: 400; }
 .details a:hover { color: var(--accent); }
+.identity .work a { font: inherit; color: inherit; overflow-wrap: anywhere; }
+.identity .work a .icon { width: .78em; height: .78em; margin-left: .18em; vertical-align: baseline; }
+.identity .work a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  outline-offset: 1px;
+}
+.cast a { display: inline-block; }
 .profile-tabs {
   grid-column: 1 / -1;
   display: flex;

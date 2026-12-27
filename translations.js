@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "从角色档案查阅作品和声优资料": ["Explore anime and voice actors from a character profile","人物紹介から作品と声優の情報へ"],
+  "点击作品名或日语配音姓名，打开当前语言的维基百科词条。「角色简介」旁还可查阅 Bangumi 的作品和声优档案。站外页面可能含剧透。": ["Select the title or Japanese voice actor’s name to open Wikipedia in the current language. The links beside Biography open the anime and voice actor profiles on Bangumi. These pages may contain spoilers.","作品名や声優名を押すと、表示言語に合わせてウィキペディアが開きます。「人物紹介」の横からは Bangumi の作品情報と声優プロフィールを開けます。リンク先はネタバレにご注意ください。"],
   "居中大厅的「今天看什么？」按钮": ["Centered the lobby’s “What to watch?” button","展示室の「今日は何を見る？」ボタンを中央に配置"],
   "两侧入口等宽排列，切换语言时中间按钮保持居中。中文和日文按钮收紧了全角问号右侧的留白。": ["Equal space on either side keeps the button centered in all three languages. The Chinese and Japanese labels now have less space after the question mark.","左右の枠を同じ幅にし、言語を切り替えてもボタンが中央に並ぶようにしました。中国語と日本語では全角の疑問符の右側の余白を詰めました。"],
   "调整年表和收藏页的快捷入口": ["Shortcuts on By year and Favorites","作品年表とお気に入りのショートカットを調整"],

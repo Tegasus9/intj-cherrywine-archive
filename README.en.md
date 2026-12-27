@@ -50,11 +50,9 @@ Use the header to change language and the **Streaming** menu in a profile or the
 
 <!-- updates:start -->
 
-### 2026-12-27 18:18:31 · Birthdays, the color gallery and a random watch pick
+### 2026-12-27 20:32:54 · Explore anime and voice actors from a character profile
 
-- Browse nine birthdays by month and check their sources. On each birthday, the lobby features a portrait and a personal message.
-- Explore 12 colors, see exactly where each was sampled in the official artwork and copy or select its HEX code.
-- Pick a title at random from your list or finder results. See the runtime, why to try it and where to start. Pick again for a different title whenever there’s another match.
+- Select the title or Japanese voice actor’s name to open Wikipedia in the current language. The links beside Biography open the anime and voice actor profiles on Bangumi. These pages may contain spoilers.
 
 <!-- updates:end -->
 
@@ -82,7 +80,7 @@ Use **Anime finder** to filter by genre, starting length, available time and moo
 - **Birthdays** lists confirmed dates and sources by month. On each birthday, the lobby features a portrait and a message from the archive, following your local calendar.
 - **Color gallery** arranges character colors from dark to light. Choose a swatch or use the arrow keys to see the [source image and pixel coordinates](colors.md). Tap the name or portrait for the profile. If clipboard access is blocked, copy the selected HEX code manually, even offline.
 
-Choose a spotlight portrait or swipe the banner on mobile. In Coming soon, portraits open profiles and trailer links open videos. The link icon by a title copies the current section, such as [Homura’s episodes](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en#profile/homura/episodes). Links include language and streaming region. Bookmarks and open spoilers stay private. Back takes you to the list you came from.
+Choose a spotlight portrait or swipe the banner on mobile. In Coming soon, portraits open profiles and trailer links open videos. Select the title or Japanese voice actor’s name to open Wikipedia in the current language. The links beside Biography open the anime and voice actor profiles on Bangumi. These pages may contain spoilers. The chain icon beside the title copies the current section, such as [Homura’s episodes](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en#profile/homura/episodes). Links include language and streaming region. Bookmarks and open spoilers stay private. Back takes you to the list you came from.
 
 Bookmarks stay in this browser. **Go to bookmark** or the shortcut in Favorites takes you to the episode number with the story still hidden.
 

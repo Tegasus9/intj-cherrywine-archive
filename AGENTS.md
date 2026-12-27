@@ -25,7 +25,8 @@
 | --- | --- |
 | [index.html](index.html)、[gallery.css](gallery.css)、[gallery.js](gallery.js) | 页面结构、样式、搜索收藏、档案及剧透交互。首页同时是构建输入，保留日志标记和 `site-build`。 |
 | [vignettes.js](vignettes.js) | 按角色 ID 绘制档案肖像周围和底部的 SVG 纹样。由 CSS 调整手机布局和亮暗配色，图案记录在 [artwork.md](artwork.md)。 |
-| [resonance.js](resonance.js)、[souvenirs.js](souvenirs.js) | 夜展测试的题目、六维分值与寄语，以及答题、对照和纪念票导出。答案和昵称只在当前页面使用。 |
+| [resonance.js](resonance.js)、[souvenirs.js](souvenirs.js) | 12 题夜展与 24 题巡展共用前 12 题。每个选项绑定分值，六项分别取平均。答题、对照、纪念票和共鸣分享卡在本页完成，答案和昵称不持久化。 |
+| [picks.js](picks.js) | 今日寄语按设备本地日期轮换。选番助手用角色 ID 和原始片名关联片单，只展示无剧透的入门资料，按单集时长上限或整片分钟数筛选。 |
 | [characters.js](characters.js) | 角色资料、别名、作品、配音、特展、人格解读与出处、观看入口、分版本结局。稳定的 `id` 关联插画、时间线和收藏，避免改名。 |
 | [episodes.js](episodes.js) | `guides` 管片单，`stories` 管精选时间线，`storyTags` 管统一事件选项。文件内有字段顺序说明。 |
 | [translations.js](translations.js)、[locale.js](locale.js) | 中文原文对应英文和日文的词典，以及语言、地区、平台路由。动态界面也使用 `tr` 和 `choose`。 |
@@ -34,7 +35,7 @@
 
 - 不手改 `dist/INTJ.html`、`version.json`、`CHANGELOG.md` 或首页和 README 的自动生成区。README 其余正文需分别维护 [中文](README.md)、[英文](README.en.md)、[日文](README.ja.md)。常规构建不刷新 `dist/*.png`。需要刷新三语预览图时，在有 Playwright 和 Chromium 的环境运行 `node scripts/previews.mjs`，使用本机 Edge 时加 `--edge`。
 - 构建按首页 `<script defer src="文件名.js"></script>` 的顺序自动内嵌本地脚本。改动后检查离线版没有遗漏本地依赖。构建生成的 `dist/portraits.js` 仅供直接打开本地 index.html 导出票根时加载，不手改。
-- 增删角色时同步更新 resonance.js 的 profiles 和寄语翻译。增删角色或迁移线上地址时，用装有 zxing-cpp 3 的 Python 运行 `python scripts/ticket-codes.py` 更新 ticket-codes.js，复查票面二维码只包含公开档案地址。常规构建不依赖 Python。
+- 增删角色时同步更新 resonance.js 的 profiles、picks.js 的寄语和入门路线以及相应翻译。增删角色或迁移线上地址时，用装有 zxing-cpp 3 的 Python 运行 `python scripts/ticket-codes.py` 更新 ticket-codes.js。纪念票二维码只指向公开档案，分享卡只指向公开测试 `#quiz`。常规构建不依赖 Python。
 - 档案地址使用 `#profile/<id>`，其他栏目追加 `/guide`、`/episodes` 或 `/endings`。切换栏目与角色只替换当前历史记录，返回保留原列表筛选及滚动位置。分享链接不包含个人进度。每位角色的书签用未翻译的季名和原版集号定位，改季名时注意旧书签。回到书签只定位，不能自动展开剧情。
 - CSS、JS、WebP 按内容生成版本。在线首页检查 `version.json`，发现变化时保留查询参数和栏目并重载一次。本地文件跳过检查。不要手填版本号或为每次访问强制清空缓存。
 
@@ -53,7 +54,7 @@
 
 ## 多语言和平台
 
-- 右上角地球菜单切换 `lang=zh|en|ja`。角色档案内独立选择 `region=cn|global`。优先使用 URL 参数，再用浏览器保存的偏好。首次中文默认中国大陆，英文和日文默认海外。测试交叉组合，如 `?lang=zh&region=global` 和 `?lang=ja&region=cn`。
+- 右上角地球菜单切换 `lang=zh|en|ja`。角色档案和选番助手共用独立的地区选择 `region=cn|global`。优先使用 URL 参数，再用浏览器保存的偏好。首次中文默认中国大陆，英文和日文默认海外。测试交叉组合，如 `?lang=zh&region=global` 和 `?lang=ja&region=cn`。
 - 改中文时同步修改词典的完整键和 `[英文, 日文]`，包括两类日志、剧情和片单。漏译会回退到中文。构建会解析 `const translations = ` 后的 JSON 对象，请保留双引号、末尾分号，对象内不要加注释或尾逗号。
 - 国内优先哔哩哔哩，可用腾讯视频搜索。海外提供 Crunchyroll、Netflix 等入口，日文另有 Prime 搜索。检查角色档案、片单、分集三处。B 站数字在片单中是季号，在分集中是 ep 号。Crunchyroll 作品 ID 和视频 ID 用途不同。
 - 优先核实直链。只有作品页、平台搜索或发行信息时，明确标注实际去向，避免写成「看本集」。海外模式不应把观众引向 B 站分集或显示其拆分编号。不要保证所有地区都能播放。

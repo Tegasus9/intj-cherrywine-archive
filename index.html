@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <script id="site-build" type="application/json">{"version":"1724cd8dca0f","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"fa9cc90e5f68","hero-homura":"96506f844ba2","hero-kurisu":"bff3ad83350a","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
+  <script id="site-build" type="application/json">{"version":"f468d4b4f540","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"fa9cc90e5f68","hero-homura":"96506f844ba2","hero-kurisu":"bff3ad83350a","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0b13">
   <script>
@@ -23,19 +23,21 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/hero-homura.webp?v=96506f844ba2">
-  <link rel="stylesheet" href="gallery.css?v=7e90c7ef5289">
+  <link rel="stylesheet" href="gallery.css?v=fac14ab68cf7">
   <script defer src="characters.js?v=7917ef10638a"></script>
   <script defer src="episodes.js?v=61a55c59ed84"></script>
-  <script defer src="translations.js?v=ad656cc77535"></script>
+  <script defer src="translations.js?v=77eba49ed7b9"></script>
   <script defer src="locale.js?v=3b5bb9241323"></script>
   <script defer src="vignettes.js?v=8e50dec84a7d"></script>
-  <script defer src="resonance.js?v=ae51f24c7700"></script>
-  <script defer src="ticket-codes.js?v=dd33b88ef638"></script>
-  <script defer src="gallery.js?v=42c127dacda0"></script>
-  <script defer src="souvenirs.js?v=30785aa3e4d2"></script>
+  <script defer src="resonance.js?v=06d510a1b54f"></script>
+  <script defer src="picks.js?v=bea574b607cf"></script>
+  <script defer src="ticket-codes.js?v=246517c96883"></script>
+  <script defer src="gallery.js?v=0282b0e235f0"></script>
+  <script defer src="souvenirs.js?v=ae18ef5517d5"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="share-icon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
     <symbol id="ticket-icon" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2M6 12h6m-3-3v6"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
     <symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.7a5.47 5.47 0 0 0-7.8 0l-.7.8-.8-.8a5.45 5.45 0 0 0-7.8 0c-2.2 2.3-2.1 5.7.2 8.1l7.4 7c.54.52 1.44.52 2 0l7.3-7c2.4-2.4 2.4-5.8.2-8.1Z"/></symbol>
@@ -117,18 +119,22 @@
       </div>
     </section>
 
-    <div class="wrap quiz-entry">
+    <div class="wrap discoveries">
       <button id="quiz-open" aria-haspopup="dialog">
         <svg class="compass" viewBox="0 0 52 52" fill="none" stroke="currentColor" aria-hidden="true">
           <circle cx="26" cy="26" r="18"/><ellipse cx="26" cy="26" rx="26" ry="9" transform="rotate(-38 26 26)"/>
           <path d="M26 3Q28 24 40 26Q28 28 26 49Q24 28 12 26Q24 24 26 3" fill="currentColor"/>
           <circle cx="43" cy="11" r="2.5" fill="currentColor"/>
         </svg>
-        <strong>灵魂共鸣测试</strong>
-        <span>12 道选择，看看你和谁最合拍</span>
-        <small><svg class="icon"><use href="#ticket-icon"/></svg>答题领票</small>
-        <svg class="icon"><use href="#arrow"/></svg>
+        <span><strong>灵魂共鸣测试</strong><small>12 或 24 题 · 答题领票</small></span>
+        <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
       </button>
+      <button id="finder-open" aria-haspopup="dialog">
+        <svg class="icon finder-icon" aria-hidden="true"><use href="#film"/></svg>
+        <span><strong>无剧透选番助手</strong><small>按时间和喜好挑一部</small></span>
+        <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+      </button>
+      <a id="daily" aria-haspopup="dialog"></a>
     </div>
 
     <section id="upcoming-page" class="wrap" aria-labelledby="upcoming-title" hidden>
@@ -180,6 +186,21 @@
 
   <dialog id="quiz" aria-labelledby="quiz-title"></dialog>
   <dialog id="ticket" aria-labelledby="ticket-title"></dialog>
+  <dialog id="finder" aria-labelledby="finder-title">
+    <button class="round dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    <div class="finder-head">
+      <h2 id="finder-title" tabindex="-1">无剧透选番助手</h2>
+      <div id="finder-market"></div>
+    </div>
+    <p>按入门季或首部电影筛选。时间按常规一集或整部电影估算，区间取上限。</p>
+    <div id="finder-controls"></div>
+    <div class="finder-count">
+      <strong id="finder-count" role="status"></strong>
+      <button id="finder-reset">重置筛选</button>
+    </div>
+    <div id="finder-results" tabindex="0" aria-label="入门路线"></div>
+    <p class="finder-note">外部平台可能含剧透，播放受地区与会员限制。</p>
+  </dialog>
   <dialog id="profile" aria-labelledby="profile-title"></dialog>
   <dialog id="journal" class="info" aria-labelledby="journal-title">
     <button class="round dismiss" aria-label="关闭日志"><svg class="icon"><use href="#close"/></svg></button>
@@ -187,7 +208,16 @@
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
-        <summary><time datetime="2026-12-27">2026.12.27</time><span>2 条更新</span></summary>
+        <summary><time datetime="2026-12-27">2026.12.27</time><span>3 条更新</span></summary>
+        <article>
+          <h3>夜展测试新增 24 题版、共鸣分享卡与两项大厅推荐<time datetime="2026-12-27T17:05:13+08:00">17:05:13</time></h3>
+          <ul>
+            <li>修正连续选同一位置总匹配到红莉栖的问题。可选 12 题轻量版或 24 题深入版，也能从轻量版结果接着答。</li>
+            <li>前三位都能生成带一句匹配解读的分享卡。可以隐藏共鸣度，扫码只打开测试。</li>
+            <li>无剧透选番助手提供 16 条入门路线。按题材、篇幅、时间和偏好筛选，查看推荐理由、观看顺序和地区平台。</li>
+            <li>今日樱桃酒每天送上一位角色和一句原创寄语。按设备本地日期轮换，离线也能点进档案。</li>
+          </ul>
+        </article>
         <article>
           <h3>灵魂共鸣测试新增答题前说明<time datetime="2026-12-27T16:30:11+08:00">16:30:11</time></h3>
           <ul>

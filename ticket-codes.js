@@ -1,4 +1,4 @@
-// 由 scripts/ticket-codes.py 生成 · https://tegasus9.github.io/intj-cherrywine-archive/#profile/<id>
+// 由 scripts/ticket-codes.py 生成 · https://tegasus9.github.io/intj-cherrywine-archive/#profile/<id> 或 #quiz
 const ticketCodes = {
   "homura": [
     41,
@@ -47,5 +47,9 @@ const ticketCodes = {
   "shinobu": [
     41,
     "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/iw5P4BBU9YQQC6C48ugF13qddALpCka6AQW61EEA/qqqv4AAOdaAAD71kPVAAAWX7nADeh5i0AegSOaQAhm5TjAAC4nyQwAaeSjhAFSZUpEAJu3UckASjZ80sAjseuzQAAxE/5ABOLkrJAGTiTpLALsfSCUAWMkTKwAl1fa/IAAVFzHQD+5QWrAEEUisfALrv6vgAXWF+bwAuvvGZwBBaQsnAD+2WuBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "quiz": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/k6fP4BBJ5AQQC6hIWugF1BbRdALrxHS6AQWnHEEA/qqqv4AAYItAAC+J0I+AFDMX5tAKIJgEsAQJmHd8A72hCzABqXdqQwDj0mhjAFBkXz8AFPqediAXG59u0APtWsOwBESkKvgC2fNLNgE51qNNALK7zF8AWoKXCwAuitA/IAAQDxFQD+W+2qAEFNX8dALrqIvyAXWf95cAuvYjsABBME43AD+mEO1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
   ]
 };

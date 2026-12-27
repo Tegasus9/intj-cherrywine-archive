@@ -58,7 +58,8 @@ const profile = $("#profile");
 const about = $("#about");
 const journal = $("#journal");
 const sourceDialog = $("#sources");
-const infoDialogs = [about, journal, sourceDialog, $("#quiz"), $("#ticket")];
+const finder = $("#finder");
+const infoDialogs = [about, journal, sourceDialog, $("#quiz"), $("#ticket"), finder];
 const query = $("#query");
 const sort = $("#sort-by");
 const storageKey = "intj-gallery.favorites.v1";
@@ -414,6 +415,23 @@ function syncRegionUrl() {
   try { history.replaceState(history.state, "", url); } catch {}
 }
 
+function regionControl(id) {
+  return `<label class="region-control">
+    <span>${choose("观看平台","Streaming","配信地域")}</span>
+    <select id="${id}">
+      <option value="cn">${choose("中国大陆","Mainland China","中国本土")}</option>
+      <option value="global">${choose("海外","International","海外")}</option>
+    </select>
+  </label>`;
+}
+
+function setRegion(value) {
+  region = value;
+  remember("region", region);
+  regionChanged = true;
+  syncRegionUrl();
+}
+
 function navigate() {
   syncRegionUrl();
   const route = readProfile();
@@ -452,11 +470,124 @@ function externalLink(url, text) {
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}${icon("link")}</a>`;
 }
 
-function playLink(id, label, isEpisode = false, platform, title = "") {
-  const [href, text, info, site] = watchTarget(currentProfile, id, platform, isEpisode, title);
+function playLink(id, label, isEpisode = false, platform, title = "", character) {
+  const [href, text, info, site] = watchTarget(character ?? currentProfile, id, platform, isEpisode, title);
   const hint = [site, text, label, choose("新标签页，站外可能含剧透", "New tab, possible spoilers", "新しいタブ・ネタバレ注意")].filter(Boolean).join(" · ");
-  return `<a class="play-link${info ? " info-link" : ""}" href="${href}" target="_blank" rel="noopener noreferrer" title="${hint}" aria-label="${hint}"><span aria-hidden="true">${info ? "↗" : "▶"}</span>${text}</a>`;
+  const destination = character && info && site === "Crunchyroll" ? site + " · " + text : text;
+  return `<a class="play-link${info ? " info-link" : ""}" href="${href}" target="_blank" rel="noopener noreferrer" title="${hint}" aria-label="${hint}"><span aria-hidden="true">${info ? "↗" : "▶"}</span>${destination}</a>`;
 }
+
+let dailyTimer;
+function renderDaily() {
+  clearTimeout(dailyTimer);
+  const now = new Date();
+  const { character: c, wish } = picks.today(characters, now);
+  const daily = $("#daily");
+  const date = [now.getFullYear(), pad(now.getMonth() + 1), pad(now.getDate())].join("-");
+  if (daily.querySelector("time")?.dateTime !== date) {
+    daily.href = profileHash(c);
+    daily.dataset.id = c.id;
+    daily.style.cssText = characterTheme(c);
+    daily.innerHTML = `${medallion(c)}<span>
+      <small>${tr("今日樱桃酒")} <time datetime="${date}">${date.slice(5).replace("-", ".")}</time></small>
+      <strong>${c.name}</strong><span>${tr(wish)}</span>
+    </span>${icon("chevron")}`;
+  }
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  dailyTimer = setTimeout(renderDaily, midnight - now);
+}
+renderDaily();
+window.addEventListener("pageshow", renderDaily);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) renderDaily(); });
+
+const starters = picks.catalog(characters, guides);
+const finderControls = [
+  ["genre", "题材", filters.slice(1).map(g => [g, tr(g)])],
+  ["length", "入门篇幅", Object.entries(picks.lengths).map(([key, label]) => [key, tr(label)])],
+  ["time", "可用时间", [5, 15, 25, 30, 60, 90, 120, 150].map(n => [n, n + choose(" 分钟", " min", "分")])],
+  ["taste", "观看偏好", picks.tastes.map(t => [t, tr(t)])]
+];
+$("#finder-market").innerHTML = regionControl("finder-region");
+$("#finder-controls").innerHTML = finderControls.map(([key, label, options]) => `
+  <label>${tr(label)}<select id="finder-${key}">
+    <option value="">${tr("不限")}</option>
+    ${options.map(([value, name]) => `<option value="${value}">${name}</option>`).join("")}
+  </select></label>`).join("");
+
+function starterLink({character, row: [title, , , , , id, platform]}) {
+  return playLink(id, character.work + " · " + tr(title), false, platform, title, character);
+}
+
+function starterItem(entry, time) {
+  const { character: c, reason, start, row: [title, info, year, duration] } = entry;
+  const runtime = typeof duration === "number" ? choose("整片约 ", "~", "全編約") + duration + choose(" 分钟", " min total", "分") : tr(duration);
+  const edition = title === c.originalWork ? tr(info) : tr(title) + " · " + tr(info);
+  const n = picks.fits(entry, time);
+  const session = n > 1 ? choose(` · 这次约看 ${n} 集`, ` · Time for ~${n} episodes`, `・今回は約${n}話`) : "";
+  return `<article style="${characterTheme(c)}">
+    ${medallion(c)}
+    <div class="starter-copy">
+      <h3>${c.work}</h3>
+      <small>${year} · ${edition} · ${runtime}${session}</small>
+      <p>${tr(reason)}</p>
+      <p class="starter-order"><b>${tr("入门顺序")}</b> ${tr(start)}</p>
+      <div class="starter-links">
+        <a href="${profileHash(c, "guide")}" data-id="${c.id}" data-section="guide" aria-haspopup="dialog">${tr("观看顺序")} ${icon("arrow")}</a>
+        ${starterLink(entry)}
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderFinder(linksOnly = false) {
+  $("#finder-region").value = region;
+  const filters = Object.fromEntries(finderControls.map(([key]) => [key, $("#finder-" + key).value]));
+  const results = $("#finder-results");
+  const entries = picks.select(starters, filters);
+  if (linksOnly) {
+    results.querySelectorAll(".play-link").forEach((link, i) => link.outerHTML = starterLink(entries[i]));
+    return;
+  }
+  $("#finder-count").textContent = tr("入门路线") + " · " + entries.length;
+  results.scrollTop = 0;
+  if (entries.length) {
+    results.innerHTML = entries.map(entry => starterItem(entry, filters.time)).join("");
+    return;
+  }
+  const alternatives = finderControls.filter(([key]) =>
+    filters[key] && picks.select(starters, {...filters, [key]: ""}).length);
+  results.innerHTML = `<div class="finder-empty">
+    <p>${tr("暂时没有符合条件的入门路线。")}</p>
+    ${alternatives.map(([key, label]) => `<button data-relax="${key}">${tr(label)} · ${tr("不限")}</button>`).join("")}
+    <button data-relax="">${tr("重置筛选")}</button>
+  </div>`;
+  for (const btn of results.querySelectorAll("button")) {
+    btn.onclick = () => {
+      const key = btn.dataset.relax;
+      if (!key) return $("#finder-reset").click();
+      const input = $("#finder-" + key);
+      input.value = "";
+      input.focus();
+      renderFinder();
+    };
+  }
+}
+$("#finder-reset").onclick = () => {
+  for (const [key] of finderControls) $("#finder-" + key).value = "";
+  $("#finder-genre").focus();
+  renderFinder();
+};
+$("#finder-controls").onchange = () => renderFinder();
+$("#finder-region").onchange = event => {
+  setRegion(event.target.value);
+  renderFinder(true);
+};
+$("#finder-open").onclick = () => {
+  renderFinder();
+  finder.showModal();
+  finder.scrollTop = 0;
+  $("#finder-title").focus({preventScroll: true});
+};
 
 function tvStatus(guide) {
   if (guide.extras?.some(row => row[4] === "连载中")) return tr("新一季连载中");
@@ -918,13 +1049,7 @@ function showProfile(c, sequence, panel = "bio") {
               <span class="cast">${choose("日语配音　","Voice (JP) · ","声　")}${c.voice}</span>
             </div>
           </div>
-          <label class="region-control">
-            <span>${choose("观看平台","Streaming","配信地域")}</span>
-            <select id="region">
-              <option value="cn">${choose("中国大陆","Mainland China","中国本土")}</option>
-              <option value="global">${choose("海外","International","海外")}</option>
-            </select>
-          </label>
+          ${regionControl("region")}
           <input class="link-fallback" type="text" readonly hidden aria-label="${copyLabel}">
           <div class="profile-tabs" role="group" aria-label="${tr("档案栏目")}">
             <button data-panel="bio">${tr("角色档案")}</button>
@@ -946,10 +1071,8 @@ function showProfile(c, sequence, panel = "bio") {
   const picker = profile.querySelector("#region");
   picker.value = region;
   picker.onchange = () => {
-    region = picker.value;
-    remember("region", region);
-    regionChanged = true;
-    syncRegionUrl();
+    setRegion(picker.value);
+    if (finder.open) renderFinder(true);
     const panel = profile.querySelector(".profile-tabs [aria-pressed=true]").dataset.panel;
     if (panel === "endings") return;
     const body = profile.querySelector(".profile-body");

@@ -1781,31 +1781,48 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 [data-theme="light"] dialog { box-shadow: 0 24px 96px #33194338; }
 [data-theme="light"] dialog::backdrop { background: #31204166; }
 
-/* 夜展问答与观展纪念票 */
-#feature[hidden] + .quiz-entry { display: none; }
-.quiz-entry, #quiz, #ticket {
+/* 大厅推荐、夜展问答与观展纪念票 */
+#feature[hidden] + .discoveries { display: none; }
+.discoveries, #quiz, #ticket, #finder {
   --veil: color-mix(in srgb, var(--accent) 7%, transparent);
   --quiet: var(--secondary, #c4c0d1);
 }
-#quiz-open {
-  display: flex;
-  width: 100%;
+.discoveries {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.48fr;
   margin-top: 16px;
+  gap: 12px;
+}
+.discoveries > * {
+  display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 12px 2.6%;
+  gap: clamp(10px, 1.1vw, 17px);
+  padding: 12px clamp(12px, 1.6vw, 26px);
   text-align: left;
   border: 1px solid var(--line);
   border-radius: 13px;
   color: var(--accent);
-  background: linear-gradient(108deg, var(--veil), transparent 65%, var(--veil));
+  background: linear-gradient(108deg, var(--veil), transparent);
 }
-#quiz-open:hover, .quiz-options button:hover, #profile-ticket:hover { border-color: var(--accent); }
-#quiz-open .compass { width: 40px; flex: none; }
-#quiz-open strong { font: 600 21px/1.35 var(--serif); letter-spacing: .05em; }
-#quiz-open span { color: var(--quiet); font-size: 14px; }
-#quiz-open small { margin-left: auto; font-size: 14px; }
-#quiz-open small, #profile-ticket, .souvenir-primary, .match-actions button {
+.discoveries > :hover, .quiz-options button:hover, #profile-ticket:hover { border-color: var(--accent); }
+.discoveries :is(.compass, .finder-icon) { flex: none; width: 36px; height: 36px; }
+.discoveries .finder-icon { padding: 2px; stroke-width: 1.3; }
+.discoveries > * > .icon:last-child { margin-left: auto; }
+.discoveries strong { display: block; font: 600 clamp(17px, 1.5vw, 21px)/1.4 var(--serif); }
+.discoveries small, #daily span span { display: block; font-size: 13px; line-height: 1.45; color: var(--quiet); }
+.discoveries button small { margin-top: 3px; }
+#daily { background: linear-gradient(110deg, color-mix(in srgb, var(--theme) 10%, transparent), transparent); }
+#daily small { color: var(--accent); font-weight: 600; }
+#daily time { font: 13px Georgia, serif; margin-left: 5px; }
+#daily strong { font-size: 17px; margin-block: 2px; color: var(--ink); }
+#daily .medallion, #finder-results .medallion {
+  width: 54px;
+  flex: none;
+  outline: 1px solid var(--theme);
+  outline-offset: 3px;
+  margin: 4px;
+}
+#profile-ticket, .souvenir-primary, .match-actions button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -1821,12 +1838,12 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   border-radius: 24px;
   color: var(--accent);
 }
-#quiz, #ticket {
+#quiz, #ticket, #finder {
   padding: 32px 38px;
   width: min(610px, 94%);
   background: radial-gradient(ellipse at top left, var(--veil), transparent 65%), var(--panel, #161420);
 }
-#quiz-title, #ticket-title {
+#quiz-title, #ticket-title, #finder-title {
   font-size: clamp(21px, 3vw, 27px);
   line-height: 1.45;
   letter-spacing: .02em;
@@ -1855,7 +1872,12 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 #quiz .quiz-welcome p { text-align: center; text-wrap: balance; margin-top: 7px; }
 #quiz #quiz-intro { font-size: 15px; }
 #quiz .quiz-welcome p:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
-#quiz-privacy { margin: 23px 0; padding: 17px 20px; background: var(--veil); border-radius: 12px; }
+.quiz-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.quiz-modes label { cursor: pointer; border: 1px solid var(--line); padding: 12px 4px; border-radius: 12px; }
+.quiz-modes label:has(:checked) { color: var(--accent); border-color: currentColor; background: var(--veil); }
+.quiz-modes input { accent-color: var(--accent); vertical-align: middle; margin: 0 6px 2px 0; }
+.quiz-modes span { display: block; color: var(--quiet); font-size: 13px; margin-top: 3px; }
+#quiz-privacy { margin: 19px 0; padding: 15px 18px; background: var(--veil); border-radius: 12px; }
 #quiz-start { min-width: min(100%, 206px); gap: 16px; font-size: 16px; }
 .quiz-welcome small { display: block; margin-top: 10px; color: var(--faint); }
 .quiz-kicker, .quiz-bottom, .quiz-options button, .match-notes, .legend, .match-actions {
@@ -1897,7 +1919,16 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 }
 .quiz-bottom { margin-top: 22px; justify-content: space-between; color: var(--faint); text-align: right; }
 .quiz-bottom button { color: var(--accent); flex: none; font-size: 14px; }
-.quiz-bottom button:disabled { visibility: hidden; }
+#quiz-more {
+  width: 100%;
+  color: var(--accent);
+  background: var(--veil);
+  border-radius: 9px;
+  padding: 10px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+#quiz-more:hover, .match-actions button:not(.souvenir-primary):hover { text-decoration: underline; text-underline-offset: 4px; }
 .matches {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
@@ -1959,7 +1990,8 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   transform: translate(-50%, 2px);
 }
 .legend i:last-of-type { transform: none; margin-left: 12px; }
-.match-actions { flex-wrap: wrap; justify-content: center; }
+.match-actions { flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 14px; }
+.match-actions button { min-height: 42px; }
 .souvenir-primary {
   border-radius: 9px;
   color: var(--bg);
@@ -1985,23 +2017,81 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   border-radius: 8px;
   font-size: 16px;
 }
-@media (max-width: 800px) {
-  #quiz-open { gap: 11px; }
-  #quiz-open span { display: none; }
+/* 无剧透选番。筛选始终在上方，窄而矮的窗口改为整页滚动。 */
+#finder {
+  width: min(800px, 94%);
+  padding: 26px 30px 20px;
+  margin-top: 6dvh;
+}
+#finder[open] { display: flex; flex-direction: column; }
+.finder-head, .finder-count, .starter-links, #finder .region-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.finder-head { margin-right: 35px; }
+#finder-title, #finder .region-control { margin: 0; }
+#finder p { line-height: 1.65; text-align: left; color: var(--quiet); }
+#finder > p { margin-top: 9px; font-size: 13px; }
+#finder-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px; margin-top: 16px; }
+#finder label, #finder .finder-note { color: var(--faint); font-size: 12px; }
+#finder select {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--panel, #201b2c);
+  color: var(--ink);
+  font-size: 14px;
+  padding: 7px;
+  margin-top: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#finder-region { max-width: max-content; }
+#finder .region-control { white-space: nowrap; }
+#finder .region-control select { width: auto; margin: 0; }
+.finder-count { padding: 14px 0 9px; font-size: 14px; border-bottom: 1px solid var(--line); }
+.finder-count button, .starter-links, .finder-empty button { color: var(--accent); font-size: 14px; }
+#finder-results { overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
+#finder-results article { display: flex; gap: 18px; padding: 16px 14px 12px 2px; }
+#finder-results article + article { border-top: 1px solid var(--line); }
+#finder-results .medallion { align-self: flex-start; }
+#finder h3 { font: 600 19px/1.4 var(--serif); color: var(--ink); margin: 0; }
+#finder-results small { display: block; font-size: 13px; margin: 3px 0 6px; color: var(--accent); }
+.starter-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.starter-order b { color: var(--ink); margin-right: 4px; font-weight: 500; }
+.starter-links { justify-content: flex-start; flex-wrap: wrap; gap: 0 20px; margin-top: 4px; }
+.starter-links a { display: inline-flex; gap: 5px; align-items: center; min-height: 36px; }
+.starter-links a:hover, .finder-count button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.finder-empty { padding: 36px 0; text-align: center; }
+#finder .finder-empty p { text-align: center; margin-bottom: 12px; }
+.finder-empty button { padding: 8px 14px; background: var(--veil); margin: 4px; border-radius: 12px; }
+@media (max-width: 1040px) {
+  .discoveries > * > .icon:last-child { display: none; }
+  .discoveries :is(.compass, .finder-icon) { width: 28px; height: 28px; }
+}
+@media (max-width: 840px) {
+  .discoveries { grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+  #daily { grid-column: 1 / -1; }
+  #daily small, #daily strong { display: inline-block; }
+  #daily small { margin-right: 8px; }
+  #daily .medallion { width: 42px; }
+  #daily .icon:last-child { display: block; }
 }
 @media (max-width: 680px) {
-  #quiz-open { padding: 12px; gap: 7px; margin-top: 12px; }
-  #quiz-open .compass { width: 27px; }
-  #quiz-open strong { font-size: 17px; }
-  #quiz-open small { font-size: 12px; gap: 4px; }
+  .discoveries > * { padding: 10px 12px; gap: 8px; }
+  .discoveries strong { font-size: 16px; }
+  .discoveries small, #daily span span { font-size: 12px; }
+  .discoveries :is(.compass, .finder-icon) { width: 22px; height: 22px; }
   #profile-ticket { padding: 5px 14px; font-size: 13px; margin-top: 9px; }
   #quiz, #ticket { padding: 22px 18px; }
   .quiz-options button { padding: 12px; gap: 8px; }
   .matches { gap: 4px; }
   .matches button { font-size: 12px; padding-inline: 3px; }
   .matches span:last-child { font-size: 14px; }
-  .match-actions { font-size: 14px; }
-  .match-actions .souvenir-primary { padding-inline: 13px; }
+  .match-actions { justify-content: space-around; gap: 6px; }
+  .match-actions .souvenir-primary { width: 100%; padding-inline: 13px; }
   .axis { grid-template-columns: 23% 20% 1fr 20%; font-size: 11px; }
   #ticket { width: min(94%, 420px); }
   .ticket-layout { display: flex; flex-direction: column; gap: 14px; }
@@ -2009,11 +2099,32 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   .ticket-form { width: 100%; gap: 8px; }
   #ticket-title { font-size: 19px; margin: 0; }
   .ticket-form label, #ticket p { margin: 0; font-size: 13px; }
+  #finder { padding: 16px; max-height: 94dvh; margin-top: 3dvh; }
+  #finder-controls { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px 10px; margin-top: 10px; }
+  #finder .region-control span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #finder select { padding: 6px 4px; margin-top: 2px; }
+  .finder-count { padding-block: 10px 6px; }
+  #finder-results article { padding-right: 6px; position: relative; }
+  #finder-results .medallion { width: 37px; position: absolute; }
+  #finder h3 { font-size: 16px; display: block; }
+  #finder h3, #finder-results small { padding-left: 56px; }
+  #finder-results small { margin-bottom: 10px; min-height: 21px; font-size: 12px; }
 }
-@media (max-width: 400px) {
-  #quiz-open .compass { display: none; }
-  #quiz-open strong { font-size: 15px; }
-  #quiz-open small .icon { display: none; }
+@media (max-width: 480px) {
+  .discoveries > button { justify-content: center; text-align: center; padding: 12px 4px; }
+  .discoveries :is(.compass, .finder-icon), #daily .icon:last-child { display: none; }
+  .discoveries strong { font-size: 15px; }
+  #daily strong { font-size: 15px; }
+  #quiz-privacy { padding: 12px; }
+  .quiz-modes label { font-size: 14px; }
+  .quiz-modes span { font-size: 12px; }
+  #finder-title { font-size: 17px; text-wrap: balance; }
+  #finder .region-control select { font-size: 12px; }
+  #finder > p { font-size: 12px; }
+}
+@media (max-height: 600px) {
+  #finder[open] { display: block; }
+  #finder-results { overflow: visible; }
 }
 
 </style>
@@ -2696,6 +2807,7 @@ Public License instead of this License.  But first, please read
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="share-icon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
     <symbol id="ticket-icon" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2M6 12h6m-3-3v6"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
     <symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.7a5.47 5.47 0 0 0-7.8 0l-.7.8-.8-.8a5.45 5.45 0 0 0-7.8 0c-2.2 2.3-2.1 5.7.2 8.1l7.4 7c.54.52 1.44.52 2 0l7.3-7c2.4-2.4 2.4-5.8.2-8.1Z"/></symbol>
@@ -2777,18 +2889,22 @@ Public License instead of this License.  But first, please read
       </div>
     </section>
 
-    <div class="wrap quiz-entry">
+    <div class="wrap discoveries">
       <button id="quiz-open" aria-haspopup="dialog">
         <svg class="compass" viewBox="0 0 52 52" fill="none" stroke="currentColor" aria-hidden="true">
           <circle cx="26" cy="26" r="18"/><ellipse cx="26" cy="26" rx="26" ry="9" transform="rotate(-38 26 26)"/>
           <path d="M26 3Q28 24 40 26Q28 28 26 49Q24 28 12 26Q24 24 26 3" fill="currentColor"/>
           <circle cx="43" cy="11" r="2.5" fill="currentColor"/>
         </svg>
-        <strong>灵魂共鸣测试</strong>
-        <span>12 道选择，看看你和谁最合拍</span>
-        <small><svg class="icon"><use href="#ticket-icon"/></svg>答题领票</small>
-        <svg class="icon"><use href="#arrow"/></svg>
+        <span><strong>灵魂共鸣测试</strong><small>12 或 24 题 · 答题领票</small></span>
+        <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
       </button>
+      <button id="finder-open" aria-haspopup="dialog">
+        <svg class="icon finder-icon" aria-hidden="true"><use href="#film"/></svg>
+        <span><strong>无剧透选番助手</strong><small>按时间和喜好挑一部</small></span>
+        <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+      </button>
+      <a id="daily" aria-haspopup="dialog"></a>
     </div>
 
     <section id="upcoming-page" class="wrap" aria-labelledby="upcoming-title" hidden>
@@ -2840,6 +2956,21 @@ Public License instead of this License.  But first, please read
 
   <dialog id="quiz" aria-labelledby="quiz-title"></dialog>
   <dialog id="ticket" aria-labelledby="ticket-title"></dialog>
+  <dialog id="finder" aria-labelledby="finder-title">
+    <button class="round dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    <div class="finder-head">
+      <h2 id="finder-title" tabindex="-1">无剧透选番助手</h2>
+      <div id="finder-market"></div>
+    </div>
+    <p>按入门季或首部电影筛选。时间按常规一集或整部电影估算，区间取上限。</p>
+    <div id="finder-controls"></div>
+    <div class="finder-count">
+      <strong id="finder-count" role="status"></strong>
+      <button id="finder-reset">重置筛选</button>
+    </div>
+    <div id="finder-results" tabindex="0" aria-label="入门路线"></div>
+    <p class="finder-note">外部平台可能含剧透，播放受地区与会员限制。</p>
+  </dialog>
   <dialog id="profile" aria-labelledby="profile-title"></dialog>
   <dialog id="journal" class="info" aria-labelledby="journal-title">
     <button class="round dismiss" aria-label="关闭日志"><svg class="icon"><use href="#close"/></svg></button>
@@ -2847,7 +2978,16 @@ Public License instead of this License.  But first, please read
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
-        <summary><time datetime="2026-12-27">2026.12.27</time><span>2 条更新</span></summary>
+        <summary><time datetime="2026-12-27">2026.12.27</time><span>3 条更新</span></summary>
+        <article>
+          <h3>夜展测试新增 24 题版、共鸣分享卡与两项大厅推荐<time datetime="2026-12-27T17:05:13+08:00">17:05:13</time></h3>
+          <ul>
+            <li>修正连续选同一位置总匹配到红莉栖的问题。可选 12 题轻量版或 24 题深入版，也能从轻量版结果接着答。</li>
+            <li>前三位都能生成带一句匹配解读的分享卡。可以隐藏共鸣度，扫码只打开测试。</li>
+            <li>无剧透选番助手提供 16 条入门路线。按题材、篇幅、时间和偏好筛选，查看推荐理由、观看顺序和地区平台。</li>
+            <li>今日樱桃酒每天送上一位角色和一句原创寄语。按设备本地日期轮换，离线也能点进档案。</li>
+          </ul>
+        </article>
         <article>
           <h3>灵魂共鸣测试新增答题前说明<time datetime="2026-12-27T16:30:11+08:00">16:30:11</time></h3>
           <ul>
@@ -3902,14 +4042,163 @@ const stories = {
 
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
-  "凭直觉做出 12 个选择，看看你和哪三位角色最合拍。": ["Go with your instincts on 12 questions to meet your three closest matches.","直感で12の質問に答えて、あなたと気が合う3人を見つけましょう。"],
+  "夜展测试新增 24 题版、共鸣分享卡与两项大厅推荐": ["A longer quiz, match cards and two new ways to explore","共鳴テストに24問版とシェアカードが登場、展示室に二つのおすすめ機能"],
+  "修正连续选同一位置总匹配到红莉栖的问题。可选 12 题轻量版或 24 题深入版，也能从轻量版结果接着答。": ["Always picking the same position no longer guarantees Kurisu. Choose 12 or 24 questions, or continue from your quick results.","同じ位置を選び続けると必ず紅莉栖になる問題を修正。12問と24問から選べ、お手軽版の結果から続きも始められます。"],
+  "前三位都能生成带一句匹配解读的分享卡。可以隐藏共鸣度，扫码只打开测试。": ["Save a card with a personal reading for any of your top three. Hide your percentage if you like. The QR code opens only the quiz.","上位3人それぞれの相性をひとことで紹介するカードを保存できます。共鳴度は非表示にでき、QRコードはテストだけを開きます。"],
+  "无剧透选番助手提供 16 条入门路线。按题材、篇幅、时间和偏好筛选，查看推荐理由、观看顺序和地区平台。": ["Find a spoiler-free starting point among 16 routes. Filter by genre, length, time and mood for viewing tips and regional links.","ネタバレなし作品選びでは、16の入門ルートをジャンル、長さ、時間、好みで絞り込み、おすすめの理由や視聴順、地域別の配信先を確認できます。"],
+  "今日樱桃酒每天送上一位角色和一句原创寄语。按设备本地日期轮换，离线也能点进档案。": ["Today’s pick pairs a character with an original message. It changes at local midnight. Open her profile even offline.","今日のチェリーワインでは端末の日付に合わせて一人ずつ、オリジナルメッセージとともに紹介。オフラインでも人物紹介を開けます。"],
+  "今天也给自己留一段不用赶路的时间。": ["Set aside a little time today to be in no hurry.","今日は急がずに過ごせる時間も、自分にあげて。"],
+  "把那个「为什么」写下来，也许明天就用得上。": ["Jot down that “why.” You might need it tomorrow.","その「なぜ」を書き留めて。明日、役に立つかもしれない。"],
+  "今天的难题，试着只分一半给自己。": ["Try taking just half of today’s load.","今日の難題は、半分だけ引き受けてみて。"],
+  "要不要见一面？这句话就够当邀请函了。": ["“Want to meet up?” is invitation enough.","「会わない？」のひとことが、もう立派な招待状。"],
+  "再看一眼被划掉的那行字，也许有新发现。": ["Look again at the line you crossed out.","消した一行をもう一度見たら、何かに気づくかも。"],
+  "回家绕一点路，去看看傍晚亮起的第一盏灯。": ["Take the long way home to catch the first light of dusk.","少し遠回りして、夕暮れに最初の灯りがともるところを見よう。"],
+  "让今天读到的两句话，在书页间聊一会儿。": ["Let two lines you read today talk between the pages.","今日読んだ二つの言葉に、ページの間でおしゃべりさせてみて。"],
+  "今天走一条陌生的小路，给日记添一行。": ["Take a new street and add a line to your diary.","今日は知らない小道を歩いて、日記に一行増やそう。"],
+  "挑一小节你喜欢的旋律，照自己的心意再奏一次。": ["Play a favorite phrase again, your own way.","好きな一小節を、もう一度自分らしく奏でて。"],
+  "把通知静音一会儿，听听自己正在想什么。": ["Mute the alerts for a moment and hear your own thoughts.","少しだけ通知を切って、自分の考えに耳を澄ませて。"],
+  "把目标拆到足够小，今天就能走出第一步。": ["Make the goal small enough to start today.","今日踏み出せる大きさまで、目標を小さく分けてみよう。"],
+  "照顾了那么多人，下一杯热茶留给自己吧。": ["After caring for others, keep the next cup of tea for you.","みんなを気遣ったら、次の温かいお茶は自分のために。"],
+  "解谜推理": ["Deduction","謎解き"],
+  "人物关系": ["Relationships","人間関係"],
+  "轻松幽默": ["Comedy","コメディ"],
+  "视听氛围": ["Atmosphere","映像と音楽"],
+  "热血动作": ["Action","アクション"],
+  "挑战与成长": ["Growth","挑戦と成長"],
+  "迷你短篇": ["Shorts","ショート"],
+  "12–13 集": ["12–13 eps","12〜13話"],
+  "24–26 集": ["24–26 eps","24〜26話"],
+  "长篇连载": ["Long-running","長期シリーズ"],
+  "电影": ["Film","映画"],
+  "童话般的色彩里藏着许多值得留意的细节。": ["Fairy-tale colors reward a close look at the details.","おとぎ話のような色彩の中に、見逃せない細部があります。"],
+  "先看 TV 版全 12 集，再接新篇电影。": ["Watch TV episodes 1–12 before the sequel film.","TV版の第1〜12話を見てから新編の映画へ。"],
+  "喜欢慢慢拼线索，也喜欢听伙伴们拌嘴，可以从这里开始。": ["Try this for a slow-building puzzle and lively banter.","少しずつ手がかりをつなぐ楽しさと、仲間の軽妙な掛け合いが魅力です。"],
+  "先看本篇 1–24 集。第 25 集是 OVA，《0》留到后面。": ["Start with episodes 1–24. Episode 25 is an OVA. Save 0 for later.","本編第1〜24話から。第25話はOVAで、『ゼロ』は後のお楽しみ。"],
+  "对白里的停顿和没说出口的话，值得慢慢听。": ["Listen for the pauses and what the characters leave unsaid.","会話の間や、口にしなかった言葉を味わいたい人に。"],
+  "第一季第 1 集起，接《续》与《完》。OVA 可选看。": ["Start at season 1, then TOO! and Climax. OVAs are optional.","第1期の第1話から『続』『完』へ。OVAはお好みで。"],
+  "短篇节奏明快，日常对话也能演出斗智的架势。": ["Brisk comic sketches turn conversations into battles of wits.","日常会話が頭脳戦になる、テンポの良い短編コメディ。"],
+  "从第一季第 1 集开始，按季看完前三季。": ["Start at episode 1 and follow seasons 1–3 in order.","第1期第1話から第3期まで順番に。"],
+  "喜欢在群像对白里找矛盾，可以试试这部快节奏推理。": ["A fast-paced mystery for anyone who enjoys spotting contradictions.","大勢の発言から矛盾を探したい人向けのスピード感ある推理劇。"],
+  "先看初代 13 集，了解游戏《2》后再看动画《3》。": ["Watch the first 13 episodes, learn the story of game 2, then try the anime 3.","初代アニメ全13話の後、ゲーム『2』の内容を押さえてアニメ『3』へ。"],
+  "想慢慢追一部长篇，可以跟着一个个案件练习观察。": ["A long-running choice for practicing observation one case at a time.","一つずつ事件を追って観察力を磨きたい人向けの長編です。"],
+  "从日本原版第 1 集起。遇到加长特别篇请多留时间。": ["Start with Japanese episode 1. Allow extra time for longer specials.","日本版第1話から。拡大スペシャルには時間の余裕を。"],
+  "古典氛围、谜题与两个人的默契，适合一起慢慢品。": ["Enjoy period atmosphere, puzzles and a partnership that grows.","クラシカルな空気と謎解き、二人の呼吸をじっくり楽しめます。"],
+  "从第 1 集看到第 24 集，按顺序看完一季。": ["Follow the single season from episode 1 to 24.","第1話から第24話まで、全1期を順番に。"],
+  "每到一座城就换一种风景，适合喜欢短篇旅行故事的人。": ["A change of scenery in every town for fans of travel vignettes.","街ごとに景色が変わる、旅の短編が好きな人に。"],
+  "从 TV 第 1 集开始，按播出顺序看完 12 集。": ["Start at TV episode 1 and watch all 12 in airing order.","TV版第1話から放送順に全12話。"],
+  "戴上耳机，听个人的音色怎样融进一支乐队。": ["Put on headphones to hear each voice blend into the ensemble.","ヘッドホンで、一人ずつの音が合奏に溶け込む瞬間を。"],
+  "第一季第 1 集起，第二季后再接高二的电影。": ["Start at season 1. Watch the second-year films after season 2.","第1期第1話から。第2期の後に高校2年生の映画へ。"],
+  "想用一个晚上沉进未来都市，可以选这条独立电影路线。": ["Spend an evening immersed in a futuristic city on a separate film route.","未来都市の空気に浸る一夜には、独立した映画シリーズを。"],
+  "先看 1995 年电影，之后可接《无罪》。无需先看 TV 版。": ["Start with the 1995 film, then Innocence if you like. No TV viewing required.","1995年の映画から、気に入ったら『イノセンス』へ。TV版の予習は不要です。"],
+  "如果你爱琢磨规则和策略，这所学校很适合你。": ["Try this school if you enjoy picking apart rules and strategies.","ルールを読み解き、戦略を考えるのが好きな人にぴったりの学校。"],
+  "从第一季第 1 集开始，前三季看完再进二年级篇。": ["Start with season 1. Finish the first three seasons before the second-year arc.","第1期第1話から第3期まで見て、2年生編へ。"],
+  "想看招式的节奏和色彩一起发力，就从这部开始。": ["A pick for striking colors and tightly paced action.","色彩と動きのリズムが重なるアクションを楽しみたい人に。"],
+  "先看立志篇 26 集，再选无限列车篇 TV 版或电影版。": ["Watch the first 26 episodes, then choose the TV or film cut of Mugen Train.","立志編全26話の後、無限列車編のTV版か映画版を選んでください。"],
+  "想用一集的时间进入科幻警探剧，可以走 TV 路线。": ["Try a sci-fi police procedural one episode at a time.","SF捜査劇を1話ずつ追いたいならこちらのTVシリーズ。"],
+  "从 S.A.C. 第一季第 1 集开始，再看 2nd GIG。与电影独立。": ["Start at S.A.C. episode 1, then 2nd GIG. Separate from the films.","S.A.C.第1話から2nd GIGへ。映画とは独立したシリーズです。"],
+  "想先听一场浓缩的合奏，可以选第一季总集篇。": ["Get a taste of the ensemble in a film recap of season 1.","第1期の総集編で、合奏の魅力を凝縮して味わえます。"],
+  "这是第一季的电影剪辑版。接着看第二季即可。": ["This recaps season 1. Continue with season 2.","第1期をまとめた映画です。続きは第2期へ。"],
+  "想用电影节奏看奇幻悬疑，可以选这套上下篇。": ["For a cinematic fantasy mystery, try this two-part recap.","前後編の映画でファンタジーと謎を楽しみたい人に。"],
+  "总集篇先看前篇，再看后篇。这里的时长只算前篇。": ["Watch the first recap, then the second. Runtime shown is for part one only.","総集編の前編から後編へ。表示時間は前編のみです。"],
+  "只想轻松看几分钟，可以试试平行世界的校园短篇。": ["A few minutes of school comedy in a parallel setting.","数分だけ気楽に笑いたいときに、別世界の学園ショートを。"],
+  "从情人节篇第 1 集起，共 4 集。正篇另从立志篇开始。": ["Try the four Valentine shorts in order. The main series has its own starting point.","バレンタイン編第1話から全4話。本編は別に立志編から。"],
+  "今日樱桃酒": ["Today’s pick","今日のチェリーワイン"],
+  "无剧透选番助手": ["Anime finder","ネタバレなし作品選び"],
+  "12 或 24 题 · 答题领票": ["12 or 24 questions · Get a ticket","12問・24問から選んで発券"],
+  "按时间和喜好挑一部": ["Find a show for your mood","時間と好みに合わせて"],
+  "题材": ["Genre","ジャンル"],
+  "入门篇幅": ["Starting length","最初の長さ"],
+  "可用时间": ["Time available","空き時間"],
+  "观看偏好": ["In the mood for","見たい要素"],
+  "不限": ["Any","指定なし"],
+  "重置筛选": ["Reset filters","条件をリセット"],
+  "暂时没有符合条件的入门路线。": ["No starting points match these filters.","条件に合う入門ルートがありません。"],
+  "按入门季或首部电影筛选。时间按常规一集或整部电影估算，区间取上限。": ["Filter by the opening season or film. Allow time for one regular episode or a whole movie, using the longer estimate for ranges.","最初のシーズンや映画が対象です。時間は通常の1話分か映画1本分で、幅がある場合は長い方を使います。"],
+  "外部平台可能含剧透，播放受地区与会员限制。": ["External sites may contain spoilers. Availability depends on region and subscription.","外部サイトにはネタバレが含まれる場合があります。配信状況は地域や契約により異なります。"],
+  "入门顺序": ["Order","見る順番"],
+  "入门路线": ["Starting points","入門ルート"],
+  "夜展要去另一座城市巡展。出发前，你的行李箱是什么样的？": ["The exhibition is going on tour. How do you pack?","巡回展で別の街へ。出発前のスーツケースはどんな感じ？"],
+  "临出门再装，到了那边缺什么就买什么": ["Pack as I leave and buy whatever I miss.","出がけに詰めて、足りない物は現地で買う"],
+  "先收好必需品，其他的看当天心情": ["Pack the essentials and decide the rest on the day.","必需品だけ先に入れ、あとは当日の気分で"],
+  "照着清单逐项核对，连备用的小物件也分好袋": ["Check off a list with spares in their own bags.","予備の小物まで袋分けし、リストで確認する"],
+  "列车快开了，老搭档特意赶来送行。你最自然的反应是……": ["A longtime teammate rushes over to see you off. What comes naturally?","発車間際に相棒が見送りに来てくれた。自然に出るのは？"],
+  "笑着挥挥手，把对方爱吃的点心塞过去": ["Wave and slip them their favorite snack.","笑顔で手を振り、好きなお菓子をそっと渡す"],
+  "当面道谢，上车后再把想说的写下来": ["Thank them now and write the rest on the train.","お礼を言い、乗ってから伝えたいことを文章にする"],
+  "马上告诉对方，能见到这一面我有多开心": ["Tell them right away how happy I am to see them.","会えてどれほどうれしいか、その場で伝える"],
+  "车上有两小时空闲，你想给巡展做一本小册子。你会怎么开工？": ["You have two hours on the train to make a little zine for the tour. How do you start?","車内で2時間、巡回展の小冊子を作るならどう始める？"],
+  "拉上同行的人，一起剪贴、排版": ["Get everyone at the table cutting and pasting.","同行者と一緒に切り貼りして紙面を作る"],
+  "一起商量主题，然后每人做一页": ["Pick a theme together and each design a page.","テーマを一緒に決め、一人1ページずつ作る"],
+  "拿出耳机，一个人从封面排到封底": ["Put on headphones and design it cover to cover.","イヤホンをつけ、表紙から裏表紙まで一人で仕上げる"],
+  "街角的印刷店提供一种效果难以预测的渐变油墨。明信片要印多少张试试？": ["A print shop offers an unpredictable gradient ink. How many postcards get it?","印刷所に仕上がりの読めないグラデーションインクがある。どれくらい使う？"],
+  "这次全用熟悉的单色油墨": ["Stick to the usual solid color for this batch.","今回はすべて慣れた単色で刷る"],
+  "少量试印，给喜欢惊喜的人": ["Try a small run for people who like surprises.","意外性を楽しみたい人向けに少しだけ刷る"],
+  "整批都印，每张不同才有意思": ["Use it for all of them. I like the variation.","全部に使う。一枚ずつ違うのが面白い"],
+  "当地书店推荐了一位你没听过的朗读者。你会怎样发出邀请？": ["A bookseller recommends a reader you’ve never heard of. How do you book them?","地元の書店に初めて聞く名前の朗読家を紹介された。どう依頼する？"],
+  "先听过往录音，合适再联系": ["Listen to past recordings before getting in touch.","過去の録音を聴き、合いそうなら連絡する"],
+  "约对方聊聊，互相了解后再定": ["Have a chat first and decide together.","一度話して、お互いを知ってから決める"],
+  "相信店主的眼光，直接发邀请": ["Trust the bookseller and send the invitation.","店主の目を信じ、そのまま出演をお願いする"],
+  "开门前，唱机忽然没声音了。你会先……": ["The record player goes silent before opening. What do you do first?","開場前にレコードの音が消えた。まず何をする？"],
+  "看看指示灯和接线，判断哪里出了问题": ["Study the lights and cables to locate the fault.","ランプと配線を見て原因を絞る"],
+  "先换张唱片，根据结果排查": ["Try another record to narrow it down.","別のレコードに替えて原因を探る"],
+  "马上拿备用音箱接上手机放音乐": ["Plug my phone into a spare speaker and play music.","すぐ予備のスピーカーでスマホの音楽を流す"],
+  "巡展最后一天，大家想合拍一张纪念照。你会怎样安排？": ["It’s the last day of the tour. How do you organize the group photo?","巡回展の最終日、記念写真をどう段取りする？"],
+  "等大家碰巧聚在一起，就按下快门": ["Wait for everyone to gather naturally.","みんなが自然に集まったときに撮る"],
+  "定好集合时间，拍法到时再想": ["Set a time and improvise the shot.","集合時間だけ決め、撮り方はその場で考える"],
+  "提前选景、试光，画好站位图": ["Scout a spot, test the light and sketch positions.","先に場所と光を確認し、立ち位置も描いておく"],
+  "有人悄悄替你补好了破损的展册。你认出了针脚，想怎么道谢？": ["You recognize the stitches on a quietly mended catalog. How do you say thanks?","誰かが図録をそっと繕ってくれた。縫い目で相手がわかったら、どうお礼する？"],
+  "下次值班时给对方带杯热饮": ["Bring a warm drink to their next shift.","次の当番の日に温かい飲み物を差し入れる"],
+  "在对方桌上留一张小小的感谢笺": ["Leave a short thank-you note on their desk.","机に短いお礼のメモを置く"],
+  "当面说出这件事让我有多感动": ["Tell them in person how much it meant to me.","どれほどうれしかったか、直接伝える"],
+  "回程前，主办方请你挑出十张照片留档。你偏爱哪种选法？": ["The host asks you to archive ten photos. How would you choose them?","帰る前に記録用の写真を10枚選ぶことに。どう選びたい？"],
+  "把照片铺满桌子，和大家一起投票": ["Lay them out and vote together.","テーブルに広げ、みんなで投票する"],
+  "请大家各自提名，最后由我选定": ["Ask for nominations and make the final cut myself.","候補を募り、最後は自分で選ぶ"],
+  "自己安静地看完所有底片，选出十张": ["Review every frame alone and pick ten.","静かに一人で全カットを見て10枚を決める"],
+  "返程有两条路，坐船可能看到海豚，也可能因雾晚到。你明天休假，会怎么选？": ["The ferry home might pass dolphins or be delayed by fog. Tomorrow is free. How do you travel?","帰りの船ではイルカに会えるかも。霧で遅れる心配もある。明日は休み、どう帰る？"],
+  "坐准点的列车，按时回到家": ["Take the reliable train and be home on time.","時間通りに着く列車にする"],
+  "先去码头，雾大就改乘列车": ["Check the fog at the pier and switch if needed.","港で霧を確認し、濃ければ列車にする"],
+  "买船票，晚几个小时也值得": ["Book the ferry, even if it costs a few hours.","数時間遅れてもいいので船に乗る"],
+  "一位同行者说找到了一家深夜还开着的面馆。你会……": ["A fellow traveler says they know a noodle shop that’s still open. What do you do?","旅の仲間が、深夜でも開いている麺屋を見つけたと言う。どうする？"],
+  "打电话确认还接客，再动身": ["Call to confirm before setting out.","まだ入れるか電話で確かめてから向かう"],
+  "问问对方上次去的时间，再决定": ["Ask when they last went, then decide.","前に行った時間を聞いてから決める"],
+  "请对方带路，跟着走": ["Ask them to lead the way and follow.","案内をお願いし、そのままついていく"],
+  "回馆后，箱子里的照片全打乱了。你从哪里开始？": ["Back at the archive, the photos are all mixed up. Where do you start?","帰館すると箱の中の写真がばらばらに。どこから手をつける？"],
+  "先看完背面的标记，找出原来的排序规律": ["Study the markings on the backs to infer the original order.","裏の印を見比べ、元の並び方を読み解く"],
+  "试排几张，看看哪种分法行得通": ["Arrange a few to test a sorting method.","数枚並べて、分け方を試す"],
+  "先把一眼认得的照片分堆，边整理边想": ["Start making piles of familiar shots and work it out as I go.","見覚えのある写真からどんどん分け、手を動かしながら考える"],
+  "你们都喜欢给临时的灵感留个位置。": ["You both leave room for a sudden spark.","二人とも、ひらめきのために余白を残す人。"],
+  "你们都喜欢先画好路线，再踏出第一步。": ["You both map the route before setting out.","二人とも、道筋を描いてから歩き出す人。"],
+  "你们都习惯把关心藏在小事里。": ["You both show you care in small gestures.","二人とも、小さな行動で思いを伝える人。"],
+  "你们都愿意把心里的那句话说出来。": ["You both put your feelings into words.","二人とも、心にある言葉を相手に伝える人。"],
+  "你们都喜欢把难题摆到桌上，一起解。": ["You both like to solve a puzzle together.","二人とも、難題を持ち寄って一緒に解く人。"],
+  "你们都珍惜独自想通一个难题的时刻。": ["You both savor solving a problem on your own.","二人とも、一人で答えにたどり着く時間が好き。"],
+  "你们都会在出发前给自己留条退路。": ["You both keep a way back in mind.","二人とも、出発前に帰り道も考えておく人。"],
+  "你们都愿意为一种可能，冒一点险。": ["You both take chances on what might be.","二人とも、可能性に賭けて一歩踏み出す人。"],
+  "你们都愿意花时间，让信任慢慢长出来。": ["You both give trust time to grow.","二人とも、時間をかけて信頼を育てる人。"],
+  "你们都愿意先给新伙伴一份信任。": ["You both give new friends your trust early on.","二人とも、新しい仲間をまず信じてみる人。"],
+  "你们都习惯先看清局面，再行动。": ["You both read the room before acting.","二人とも、状況を見極めてから動く人。"],
+  "你们都喜欢动手试一试，让答案浮现。": ["You both find answers by trying things out.","二人とも、試しながら答えを見つける人。"],
+  "每题按选项含义计 0、2 或 4 分，每项取 2 题或 4 题的平均值。共鸣度一半看六项有多接近（1 − 总分差 ÷ 24），一半看偏好有多重合（1 − 总分差 ÷ 双方离中点 2 的总距离）。分差均取绝对值，双方全为中点时重合度为 100%。四舍五入后同分，先看完全一致的项数，再按图鉴顺序排列。角色分值来自馆内解读，仅供娱乐。": ["Each choice is worth 0, 2 or 4 based on its meaning. We average two or four answers per trait. Half your match comes from closeness (1 − total gap ÷ 24), half from shared preferences (1 − total gap ÷ both people’s combined distance from the midpoint of 2). All gaps are absolute. Two completely neutral profiles share 100%. Rounded ties favor more exact traits, then gallery order. Our reading is just for fun.","回答の内容に応じて0・2・4点をつけ、各項目で2問または4問の平均を取ります。共鳴度は近さ（1 − 差の合計 ÷ 24）と、傾向の重なり（1 − 差の合計 ÷ 2人の中間点2からの距離の合計）を半分ずつ。差はすべて絶対値で、双方が全項目で中間なら重なりは100%です。四捨五入後に同点なら完全一致の項目数、次に図鑑の順を優先します。当館の解釈に基づくお楽しみ用です。"],
+  "凭直觉选择，看看你和哪三位角色最合拍。": ["Follow your instincts to meet your three closest matches.","直感で答えて、あなたと気が合う3人を見つけましょう。"],
+  "选择题量": ["Quiz length","質問数を選ぶ"],
+  "轻量版": ["Quick","お手軽版"],
+  "深入版": ["Extended","じっくり版"],
+  "12 题 · 夜展": ["12 · Night gallery","12問・夜の展示"],
+  "24 题 · 夜展与巡展": ["24 · Gallery & tour","24問・夜の展示と巡回展"],
+  "切换题量": ["Change length","質問数を変更"],
+  "续答 12 题，查看深入版结果": ["Continue for 12 more questions","あと12問でじっくり版へ"],
+  "分享共鸣卡": ["Share card","シェアカード"],
+  "共鸣分享卡": ["Character match card","共鳴シェアカード"],
+  "扫码测一测": ["Take the quiz","テストに挑戦"],
+  "显示共鸣度": ["Show match","共鳴度を表示"],
+  "卡片展示角色和一句匹配解读。二维码只会打开空白测试，不含答案、分数或个人记录。": ["Your card shows the character and a short reading. The QR code opens a fresh quiz without answers, scores or personal records.","カードにはキャラクターと相性のひとことが入ります。QRコードは未回答のテストを開き、回答や得点、個人の記録は含みません。"],
+  "图片准备中…": ["Preparing image…","画像を準備中…"],
+  "图片生成失败，请重新打开。": ["Couldn’t create the image. Close and try again.","画像の作成に失敗しました。もう一度開いてください。"],
   "请放心作答": ["Your answers stay private","安心してお答えください"],
   "本馆不收集你的答案或测评结果。匹配在浏览器内完成，刷新页面就会清空本次记录。": ["We don’t collect your answers or results. Your browser calculates your matches and clears the quiz when you refresh the page.","当館は回答や結果を収集しません。相性の計算はブラウザ内で行い、再読み込みすると回答と結果は消えます。"],
   "开始测评": ["Start quiz","テストを始める"],
   "本测评仅供娱乐": ["Just for fun","お楽しみ用のテストです"],
   "灵魂共鸣测试新增答题前说明": ["A privacy note before the quiz","心の共鳴テストに開始前のご案内を追加"],
   "答题前可以先了解答案和结果如何处理。点击「开始测评」进入第一题，中途关闭后仍可在当前页面继续。": ["See how your answers and results are handled before you start. Select “Start quiz” for the first question. If you close the quiz, you can resume on the same page.","回答や結果の扱いを確認してから「テストを始める」で最初の質問へ進めます。途中で閉じても同じページで再開できます。"],
-  "答题领票": ["Quiz & ticket","回答して発券"],
   "票面显示共鸣度": ["Show match on ticket","共鳴度を印刷する"],
   "你比她更喜欢给临时的灵感留点余地。": ["You leave more room for inspiration than she does.","彼女よりも、思いつきを生かす余地を残すタイプです。"],
   "你比她更喜欢提前排好日程。": ["You prefer to plan further ahead than she does.","彼女よりも早めに予定を立てるタイプです。"],
@@ -3925,7 +4214,6 @@ const translations = {
   "事情突然有变，你比她更倾向于边做边找答案。": ["When things change suddenly, you’re more likely to learn by doing.","急に状況が変わると、彼女よりも動きながら答えを探すタイプです。"],
   "六项差距相同": ["Equal gaps across all six traits","6項目とも差は同じ"],
   "灵魂共鸣测试": ["Character match","心の共鳴テスト"],
-  "12 道选择，看看你和谁最合拍": ["12 choices to find your closest match","12の質問で、あなたに近い人を探そう"],
   "领取纪念票": ["Get a ticket","記念チケットを作る"],
   "观展纪念票": ["Souvenir ticket","来館記念チケット"],
   "展馆要办一场夜展，你接下了筹备工作。第一晚，你会先做什么？": ["You’re planning an evening exhibition. What do you do on the first night?","夜の特別展を企画することに。初日の夜、何から始める？"],
@@ -4014,7 +4302,6 @@ const translations = {
   "差异最大": ["Furthest apart","一番違う"],
   "六项选择完全一致": ["All six traits match","6項目すべて一致"],
   "查看六项对照与计分方式": ["See all six traits and scoring","6項目の比較と採点方法"],
-  "每项由两道题合计，左右两端为 0 和 4。六项差值的绝对值相加，每相差 1 分就从 100% 扣去 1/24 的总分，最后四舍五入。同分时先看完全一致的项数，再按图鉴原顺序排列。角色分值来自馆内解读，结果仅供娱乐。": ["Two choices place you on each scale from 0 (left) to 4 (right). Each point of difference costs 1/24 of the full score. We round the final percentage. Ties favor more exact matches, then gallery order. Character scores reflect our reading. Just for fun.","各項目は2問で左端の0から右端の4まで。差の絶対値を合計し、1点につき満点の24分の1を引いて最後に四捨五入します。同点なら完全一致の項目数、次に図鑑の掲載順で決まります。人物の数値は当館の解釈です。気軽にお楽しみください。"],
   "重新测试": ["Retake","もう一度"],
   "你": ["You","あなた"],
   "她": ["Her","相手"],
@@ -4023,8 +4310,6 @@ const translations = {
   "扫码领同款纪念票": ["Scan to get yours","スキャンでおそろいの一枚を"],
   "朋友也想领同款？扫码打开角色档案，点「领取纪念票」就行。昵称留空可匿名，链接里不含昵称或测试结果。": ["Want a matching ticket? Scan the code and tap “Get a ticket” on the character’s profile. Leave the nickname blank to stay anonymous. The link includes no nickname or quiz results.","おそろいの一枚がほしい？ QRコードで人物紹介を開いて「記念チケットを作る」をタップ。ニックネームは空欄なら匿名です。リンクに名前やテスト結果は含まれません。"],
   "保存高清 PNG": ["Save HD PNG","高画質PNGを保存"],
-  "票面准备中…": ["Preparing your ticket…","チケットを作成中…"],
-  "票面生成失败，请重新打开。": ["Couldn’t create the ticket. Close and try again.","作成できませんでした。もう一度開いてください。"],
   "灵魂共鸣测试与观展纪念票": ["Character matches and souvenir tickets","心の共鳴テストと来館記念チケット"],
   "在展览大厅回答 12 道夜展情境题，查看与你最合拍的三位角色，比较六项选择。结果仅供娱乐。": ["Make 12 choices on opening night, meet your three closest matches and compare six traits. Just for fun.","展示室で夜の特別展をめぐる12問に答えると、あなたに近い3人と6項目を比較できます。お楽しみ用です。"],
   "从测试结果或角色档案领取纪念票，扫码可查看对应角色的线上档案。保存高清 PNG 时可选填昵称，从结果页领票还可选择是否印上共鸣度。": ["Get a ticket from the quiz or a profile. Scan the code to open the character’s online profile. Save a high-resolution PNG with an optional nickname and, for quiz tickets, an optional match percentage.","結果画面や人物紹介から記念チケットを作れます。QRコードでそのキャラクターの紹介ページが開きます。高画質PNGにはニックネームを、結果画面からなら共鳴度もお好みで入れられます。"],
@@ -5207,7 +5492,7 @@ const profileBackdrop = (() => {
 
 "use strict";
 
-// 每一轴从左到右为 0～4。前后半场各问一次，选项方向相反。
+// 每一轴从左到右为 0～4。夜展与巡展各问两次。
 const resonance = (() => {
   const axes = [
     ["规划","随性探索","安排周全"],
@@ -5216,6 +5501,14 @@ const resonance = (() => {
     ["风险偏好","稳妥为先","愿意冒险"],
     ["信任方式","先求证","先相信"],
     ["行动风格","先观察","先动手"]
+  ];
+  const similarities = [
+    ["你们都喜欢给临时的灵感留个位置。","你们都喜欢先画好路线，再踏出第一步。"],
+    ["你们都习惯把关心藏在小事里。","你们都愿意把心里的那句话说出来。"],
+    ["你们都喜欢把难题摆到桌上，一起解。","你们都珍惜独自想通一个难题的时刻。"],
+    ["你们都会在出发前给自己留条退路。","你们都愿意为一种可能，冒一点险。"],
+    ["你们都愿意花时间，让信任慢慢长出来。","你们都愿意先给新伙伴一份信任。"],
+    ["你们都习惯先看清局面，再行动。","你们都喜欢动手试一试，让答案浮现。"]
   ];
   // 每一项依次描述观众低于、高于角色时的差别。
   const differences = [
@@ -5226,19 +5519,57 @@ const resonance = (() => {
     ["你比她更愿意先花点时间，确认对方值得信任。","面对新伙伴，你比她更愿意先给出信任。"],
     ["事情突然有变，你比她更倾向于先停下来观察。","事情突然有变，你比她更倾向于边做边找答案。"]
   ];
+  // 分数跟随选项文字。每六题中，A、B、C 各有两次对应 0、2、4 分。
+  const shortLength = 12;
   const scenes = [
-    ["展馆要办一场夜展，你接下了筹备工作。第一晚，你会先做什么？","把开幕前每一天的安排写下来","定好几个关键日期，其他留白","去展厅走一圈，看看会冒出什么点子"],
-    ["搭档把刚画完的海报递给你。你很喜欢，怎么让对方知道？","当场说出最打动我的细节","散场后发条消息，好好夸一夸","把它挂在进门第一眼就能看见的地方"],
-    ["你负责给一件展品写介绍，迟迟想不到开头。你会……","找几个人围坐下来，一起想第一句","问搭档一个问题，带着答案自己写","关掉消息提醒，独自多写几个版本"],
-    ["有人提议把朗读会搬到露台，天气预报说可能下雨。你倾向于……","留在室内，保证每个人都能听完","两处都布置好，临场再决定","选露台，值得为夜空赌一次"],
-    ["新来的志愿者想负责迎宾，你会怎么安排？","讲清要点，请对方直接接手","一起接待前几位，再交给对方","先看看对方如何处理几个模拟情境"],
-    ["试灯时，玻璃上有一片刺眼的反光。你会先……","挪动灯架，试到反光消失","试调一盏灯，再推算其他灯的角度","沿着反光找出光源，画出光路"],
-    ["闭馆后只有一小时可以逛老街。你会怎么过？","顺着最吸引我的小巷走","挑一家想去的店，路上随意逛逛","排好路线，把想看的几处都串起来"],
-    ["一位朋友紧张得睡不着，明天是她第一次做导览。你会……","悄悄整理一张提示卡放进她的包里","陪她走一遍流程，顺便聊聊","告诉她我为什么相信她能做好"],
-    ["你有半天空闲，可以自由布置一间小展室。最想怎么做？","从构思到挂画都由我一手包办","和搭档平分展墙，各自发挥","找几个人一起搭，让大家的想法碰一碰"],
-    ["开场前有人送来一段全新的投影，来不及完整彩排了。你会……","把首映留给今晚的观众","只播放已经试过的片段","留到下次，按原方案开场"],
-    ["陌生访客说认出了老照片里的街道。你会怎样对待这条线索？","先对照旧地图，再决定是否采纳","暂时记下，等另一位知情人印证","相信这段回忆，请对方带我去看看"],
-    ["夜展结束，出口处排起了长队。你会先做什么？","观察队伍在哪里停下，弄清原因","试着分出一列，观察速度变化","走到队伍前面，马上帮忙引导"]
+    { axis: "规划", title: "展馆要办一场夜展，你接下了筹备工作。第一晚，你会先做什么？",
+      options: [[4, "把开幕前每一天的安排写下来"], [2, "定好几个关键日期，其他留白"], [0, "去展厅走一圈，看看会冒出什么点子"]] },
+    { axis: "情感表达", title: "搭档把刚画完的海报递给你。你很喜欢，怎么让对方知道？",
+      options: [[2, "散场后发条消息，好好夸一夸"], [0, "把它挂在进门第一眼就能看见的地方"], [4, "当场说出最打动我的细节"]] },
+    { axis: "独立性", title: "你负责给一件展品写介绍，迟迟想不到开头。你会……",
+      options: [[0, "找几个人围坐下来，一起想第一句"], [4, "关掉消息提醒，独自多写几个版本"], [2, "问搭档一个问题，带着答案自己写"]] },
+    { axis: "风险偏好", title: "有人提议把朗读会搬到露台，天气预报说可能下雨。你倾向于……",
+      options: [[0, "留在室内，保证每个人都能听完"], [2, "两处都布置好，临场再决定"], [4, "选露台，值得为夜空赌一次"]] },
+    { axis: "信任方式", title: "新来的志愿者想负责迎宾，你会怎么安排？",
+      options: [[4, "讲清要点，请对方直接接手"], [0, "先看看对方如何处理几个模拟情境"], [2, "一起接待前几位，再交给对方"]] },
+    { axis: "行动风格", title: "试灯时，玻璃上有一片刺眼的反光。你会先……",
+      options: [[2, "试调一盏灯，再推算其他灯的角度"], [4, "挪动灯架，试到反光消失"], [0, "沿着反光找出光源，画出光路"]] },
+    { axis: "规划", title: "闭馆后只有一小时可以逛老街。你会怎么过？",
+      options: [[2, "挑一家想去的店，路上随意逛逛"], [0, "顺着最吸引我的小巷走"], [4, "排好路线，把想看的几处都串起来"]] },
+    { axis: "情感表达", title: "一位朋友紧张得睡不着，明天是她第一次做导览。你会……",
+      options: [[4, "告诉她我为什么相信她能做好"], [2, "陪她走一遍流程，顺便聊聊"], [0, "悄悄整理一张提示卡放进她的包里"]] },
+    { axis: "独立性", title: "你有半天空闲，可以自由布置一间小展室。最想怎么做？",
+      options: [[4, "从构思到挂画都由我一手包办"], [0, "找几个人一起搭，让大家的想法碰一碰"], [2, "和搭档平分展墙，各自发挥"]] },
+    { axis: "风险偏好", title: "开场前有人送来一段全新的投影，来不及完整彩排了。你会……",
+      options: [[0, "留到下次，按原方案开场"], [4, "把首映留给今晚的观众"], [2, "只播放已经试过的片段"]] },
+    { axis: "信任方式", title: "陌生访客说认出了老照片里的街道。你会怎样对待这条线索？",
+      options: [[2, "暂时记下，等另一位知情人印证"], [4, "相信这段回忆，请对方带我去看看"], [0, "先对照旧地图，再决定是否采纳"]] },
+    { axis: "行动风格", title: "夜展结束，出口处排起了长队。你会先做什么？",
+      options: [[0, "观察队伍在哪里停下，弄清原因"], [2, "试着分出一列，观察速度变化"], [4, "走到队伍前面，马上帮忙引导"]] },
+    { axis: "规划", title: "夜展要去另一座城市巡展。出发前，你的行李箱是什么样的？",
+      options: [[0, "临出门再装，到了那边缺什么就买什么"], [2, "先收好必需品，其他的看当天心情"], [4, "照着清单逐项核对，连备用的小物件也分好袋"]] },
+    { axis: "情感表达", title: "列车快开了，老搭档特意赶来送行。你最自然的反应是……",
+      options: [[4, "马上告诉对方，能见到这一面我有多开心"], [0, "笑着挥挥手，把对方爱吃的点心塞过去"], [2, "当面道谢，上车后再把想说的写下来"]] },
+    { axis: "独立性", title: "车上有两小时空闲，你想给巡展做一本小册子。你会怎么开工？",
+      options: [[2, "一起商量主题，然后每人做一页"], [4, "拿出耳机，一个人从封面排到封底"], [0, "拉上同行的人，一起剪贴、排版"]] },
+    { axis: "风险偏好", title: "街角的印刷店提供一种效果难以预测的渐变油墨。明信片要印多少张试试？",
+      options: [[4, "整批都印，每张不同才有意思"], [2, "少量试印，给喜欢惊喜的人"], [0, "这次全用熟悉的单色油墨"]] },
+    { axis: "信任方式", title: "当地书店推荐了一位你没听过的朗读者。你会怎样发出邀请？",
+      options: [[0, "先听过往录音，合适再联系"], [4, "相信店主的眼光，直接发邀请"], [2, "约对方聊聊，互相了解后再定"]] },
+    { axis: "行动风格", title: "开门前，唱机忽然没声音了。你会先……",
+      options: [[2, "先换张唱片，根据结果排查"], [0, "看看指示灯和接线，判断哪里出了问题"], [4, "马上拿备用音箱接上手机放音乐"]] },
+    { axis: "规划", title: "巡展最后一天，大家想合拍一张纪念照。你会怎样安排？",
+      options: [[4, "提前选景、试光，画好站位图"], [0, "等大家碰巧聚在一起，就按下快门"], [2, "定好集合时间，拍法到时再想"]] },
+    { axis: "情感表达", title: "有人悄悄替你补好了破损的展册。你认出了针脚，想怎么道谢？",
+      options: [[2, "在对方桌上留一张小小的感谢笺"], [4, "当面说出这件事让我有多感动"], [0, "下次值班时给对方带杯热饮"]] },
+    { axis: "独立性", title: "回程前，主办方请你挑出十张照片留档。你偏爱哪种选法？",
+      options: [[0, "把照片铺满桌子，和大家一起投票"], [2, "请大家各自提名，最后由我选定"], [4, "自己安静地看完所有底片，选出十张"]] },
+    { axis: "风险偏好", title: "返程有两条路，坐船可能看到海豚，也可能因雾晚到。你明天休假，会怎么选？",
+      options: [[2, "先去码头，雾大就改乘列车"], [0, "坐准点的列车，按时回到家"], [4, "买船票，晚几个小时也值得"]] },
+    { axis: "信任方式", title: "一位同行者说找到了一家深夜还开着的面馆。你会……",
+      options: [[4, "请对方带路，跟着走"], [2, "问问对方上次去的时间，再决定"], [0, "打电话确认还接客，再动身"]] },
+    { axis: "行动风格", title: "回馆后，箱子里的照片全打乱了。你从哪里开始？",
+      options: [[0, "先看完背面的标记，找出原来的排序规律"], [4, "先把一眼认得的照片分堆，边整理边想"], [2, "试排几张，看看哪种分法行得通"]] }
   ];
   // 角色档案的「INTJ 解读」是策展打分依据。每行依次为六轴和票面寄语。
   const profiles = {
@@ -5255,25 +5586,138 @@ const resonance = (() => {
     suzune: { point: [4, 1, 4, 1, 1, 1], wish: "把目标写在纸上，也为同行的人留个位置。" },
     shinobu: { point: [4, 1, 2, 2, 1, 2], wish: "愿你留给别人的温柔，也有一份给自己。" }
   };
-  const descending = [true, true, false, false, true, true];
   function match(answers, roster) {
-    const point = axes.map((_, i) => {
-      const diff = answers[i] - answers[i + axes.length];
-      return 2 + (descending[i] ? -diff : diff);
-    });
+    if (![shortLength, scenes.length].includes(answers.length)) throw new RangeError("Incomplete quiz");
+    const totals = new Map(axes.map(([axis]) => [axis, 0]));
+    for (const [i, choice] of answers.entries()) {
+      const { axis, options } = scenes[i];
+      const [value] = options[choice];
+      totals.set(axis, totals.get(axis) + value);
+    }
+    const perAxis = answers.length / axes.length;
+    const point = Array.from(totals.values(), value => value / perAxis);
     return roster.map((character, index) => {
       const other = profiles[character.id].point;
       const gaps = point.map((n, i) => Math.abs(n - other[i]));
       const distance = gaps.reduce((sum, n) => sum + n, 0);
       const exact = gaps.filter(d => !d).length;
-      const score = Math.round(100 * (1 - distance / (4 * axes.length)));
+      // 一半看绝对距离，另一半看同向偏好的重合程度。双方都在中点时视为完全一致。
+      const strength = point.reduce((sum, n, i) => sum + Math.abs(n - 2) + Math.abs(other[i] - 2), 0);
+      const range = 4 * axes.length;
+      // 两个分数通分后再除，避免 0.5 的舍入边界受中间运算影响。
+      const similarity = (range - distance) * strength + (strength - distance) * range;
+      const score = strength ? Math.round(50 * similarity / (range * strength)) : 100;
       return { character, index, point, other, gaps, distance, exact, score };
-    }).sort((a, b) => a.distance - b.distance || b.exact - a.exact || a.index - b.index);
+    }).sort((a, b) => b.score - a.score || b.exact - a.exact || a.index - b.index);
   }
-  return { axes, scenes, profiles, match, differences };
+  // 取双方最明显的共同倾向。若没有同向倾向，就只描述差别。
+  function insight({point, other, gaps}) {
+    const shared = point.map((value, i) =>
+      (value - 2) * (other[i] - 2) > 0 ? Math.min(Math.abs(value - 2), Math.abs(other[i] - 2)) : 0);
+    const near = shared.indexOf(Math.max(...shared));
+    if (shared[near]) return similarities[near][Number(point[near] > 2)];
+    const far = gaps.lastIndexOf(Math.max(...gaps));
+    return gaps[far] ? differences[far][Number(point[far] > other[far])] : "六项选择完全一致";
+  }
+  return { axes, scenes, shortLength, profiles, match, differences, similarities, insight };
 })();
 
-// 由 scripts/ticket-codes.py 生成 · https://tegasus9.github.io/intj-cherrywine-archive/#profile/<id>
+"use strict";
+
+// 入门路线只取片单的公开元数据，不读取时间线和结局。
+const picks = (() => {
+  const wishes = {
+    homura: "今天也给自己留一段不用赶路的时间。",
+    kurisu: "把那个「为什么」写下来，也许明天就用得上。",
+    yukino: "今天的难题，试着只分一半给自己。",
+    kaguya: "要不要见一面？这句话就够当邀请函了。",
+    kyoko: "再看一眼被划掉的那行字，也许有新发现。",
+    ai: "回家绕一点路，去看看傍晚亮起的第一盏灯。",
+    victorique: "让今天读到的两句话，在书页间聊一会儿。",
+    elaina: "今天走一条陌生的小路，给日记添一行。",
+    reina: "挑一小节你喜欢的旋律，照自己的心意再奏一次。",
+    motoko: "把通知静音一会儿，听听自己正在想什么。",
+    suzune: "把目标拆到足够小，今天就能走出第一步。",
+    shinobu: "照顾了那么多人，下一杯热茶留给自己吧。"
+  };
+
+  // 按设备本地日历换日。只把年月日转换成连续的日序，夏令时不影响轮换。
+  function today(roster, now) {
+    const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+    const character = roster[((day % roster.length) + roster.length) % roster.length];
+    return { character, wish: wishes[character.id] };
+  }
+
+  const lengths = {short: "迷你短篇", season: "12–13 集", series: "24–26 集", ongoing: "长篇连载", film: "电影"};
+  const tastes = ["解谜推理", "人物关系", "轻松幽默", "视听氛围", "热血动作", "挑战与成长"];
+  const routes = [
+    { id: "homura", title: "魔法少女小圆", length: "season", tastes: ["解谜推理", "视听氛围"],
+      reason: "童话般的色彩里藏着许多值得留意的细节。", start: "先看 TV 版全 12 集，再接新篇电影。" },
+    { id: "kurisu", title: "命运石之门", length: "series", tastes: ["解谜推理", "人物关系"],
+      reason: "喜欢慢慢拼线索，也喜欢听伙伴们拌嘴，可以从这里开始。", start: "先看本篇 1–24 集。第 25 集是 OVA，《0》留到后面。" },
+    { id: "yukino", title: "第一季", length: "season", tastes: ["人物关系", "挑战与成长"],
+      reason: "对白里的停顿和没说出口的话，值得慢慢听。", start: "第一季第 1 集起，接《续》与《完》。OVA 可选看。" },
+    { id: "kaguya", title: "第一季", length: "season", tastes: ["人物关系", "轻松幽默"],
+      reason: "短篇节奏明快，日常对话也能演出斗智的架势。", start: "从第一季第 1 集开始，按季看完前三季。" },
+    { id: "kyoko", title: "弹丸论破", length: "season", tastes: ["解谜推理"],
+      reason: "喜欢在群像对白里找矛盾，可以试试这部快节奏推理。", start: "先看初代 13 集，了解游戏《2》后再看动画《3》。" },
+    { id: "ai", title: "名侦探柯南", length: "ongoing", tastes: ["解谜推理"],
+      reason: "想慢慢追一部长篇，可以跟着一个个案件练习观察。", start: "从日本原版第 1 集起。遇到加长特别篇请多留时间。" },
+    { id: "victorique", title: "GOSICK", length: "series", tastes: ["解谜推理", "人物关系"],
+      reason: "古典氛围、谜题与两个人的默契，适合一起慢慢品。", start: "从第 1 集看到第 24 集，按顺序看完一季。" },
+    { id: "elaina", title: "魔女之旅", length: "season", tastes: ["视听氛围"],
+      reason: "每到一座城就换一种风景，适合喜欢短篇旅行故事的人。", start: "从 TV 第 1 集开始，按播出顺序看完 12 集。" },
+    { id: "reina", title: "第一季", length: "season", tastes: ["人物关系", "视听氛围", "挑战与成长"],
+      reason: "戴上耳机，听个人的音色怎样融进一支乐队。", start: "第一季第 1 集起，第二季后再接高二的电影。" },
+    { id: "motoko", title: "攻壳机动队", length: "film", tastes: ["解谜推理", "视听氛围", "热血动作"],
+      reason: "想用一个晚上沉进未来都市，可以选这条独立电影路线。", start: "先看 1995 年电影，之后可接《无罪》。无需先看 TV 版。" },
+    { id: "suzune", title: "第一季", length: "season", tastes: ["解谜推理", "挑战与成长"],
+      reason: "如果你爱琢磨规则和策略，这所学校很适合你。", start: "从第一季第 1 集开始，前三季看完再进二年级篇。" },
+    { id: "shinobu", title: "灶门炭治郎立志篇", length: "series", tastes: ["视听氛围", "热血动作", "挑战与成长"],
+      reason: "想看招式的节奏和色彩一起发力，就从这部开始。", start: "先看立志篇 26 集，再选无限列车篇 TV 版或电影版。" },
+    { id: "motoko", title: "S.A.C. 第一季", length: "series", tastes: ["解谜推理", "热血动作"],
+      reason: "想用一集的时间进入科幻警探剧，可以走 TV 路线。", start: "从 S.A.C. 第一季第 1 集开始，再看 2nd GIG。与电影独立。" },
+    { id: "reina", title: "欢迎来到北宇治高中吹奏乐部", length: "film", tastes: ["视听氛围", "挑战与成长"],
+      reason: "想先听一场浓缩的合奏，可以选第一季总集篇。", start: "这是第一季的电影剪辑版。接着看第二季即可。" },
+    { id: "homura", title: "起始的物语", length: "film", tastes: ["视听氛围", "解谜推理"],
+      reason: "想用电影节奏看奇幻悬疑，可以选这套上下篇。", start: "总集篇先看前篇，再看后篇。这里的时长只算前篇。" },
+    { id: "shinobu", title: "鬼灭学园物语", length: "short", tastes: ["轻松幽默"],
+      reason: "只想轻松看几分钟，可以试试平行世界的校园短篇。", start: "从情人节篇第 1 集起，共 4 集。正篇另从立志篇开始。" }
+  ];
+
+  function catalog(roster, guides) {
+    return routes.flatMap(route => {
+      const character = roster.find(c => c.id === route.id);
+      const {order = [], extras = []} = guides[route.id] || {};
+      const row = [...order, ...extras].find(([title]) => title === route.title);
+      if (!character || !row) return [];
+      const duration = row[3];
+      // 数字为整部电影，文字为单集。区间使用常规集的上限，特别篇不计入。
+      const minutes = typeof duration === "number" ? duration
+        : Number(duration?.match(/约 (?:\d+–)?(\d+) 分钟/)?.[1]);
+      if (!minutes) return [];
+      const count = route.length === "ongoing" ? Infinity : Number(row[1].match(/(\d+) 集/)?.[1] || 1);
+      return [{ ...route, character, row, minutes, count }];
+    });
+  }
+
+  function select(entries, {genre, length, time, taste}) {
+    const results = entries.filter(entry =>
+      (!genre || entry.character.genres.includes(genre)) &&
+      (!length || entry.length === length) &&
+      (!time || entry.minutes <= time) &&
+      (!taste || entry.tastes.includes(taste)));
+    // 时间充裕时把能一口气看完的电影排在前面。
+    if (time) results.sort((a, b) => Number(b.length === "film") - Number(a.length === "film"));
+    return results;
+  }
+  function fits(entry, time) {
+    return Math.min(entry.count, Math.floor(time / entry.minutes));
+  }
+  return { today, lengths, tastes, catalog, select, fits };
+})();
+
+// 由 scripts/ticket-codes.py 生成 · https://tegasus9.github.io/intj-cherrywine-archive/#profile/<id> 或 #quiz
 const ticketCodes = {
   "homura": [
     41,
@@ -5322,6 +5766,10 @@ const ticketCodes = {
   "shinobu": [
     41,
     "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/iw5P4BBU9YQQC6C48ugF13qddALpCka6AQW61EEA/qqqv4AAOdaAAD71kPVAAAWX7nADeh5i0AegSOaQAhm5TjAAC4nyQwAaeSjhAFSZUpEAJu3UckASjZ80sAjseuzQAAxE/5ABOLkrJAGTiTpLALsfSCUAWMkTKwAl1fa/IAAVFzHQD+5QWrAEEUisfALrv6vgAXWF+bwAuvvGZwBBaQsnAD+2WuBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "quiz": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/k6fP4BBJ5AQQC6hIWugF1BbRdALrxHS6AQWnHEEA/qqqv4AAYItAAC+J0I+AFDMX5tAKIJgEsAQJmHd8A72hCzABqXdqQwDj0mhjAFBkXz8AFPqediAXG59u0APtWsOwBESkKvgC2fNLNgE51qNNALK7zF8AWoKXCwAuitA/IAAQDxFQD+W+2qAEFNX8dALrqIvyAXWf95cAuvYjsABBME43AD+mEO1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
   ]
 };
 
@@ -5385,7 +5833,8 @@ const profile = $("#profile");
 const about = $("#about");
 const journal = $("#journal");
 const sourceDialog = $("#sources");
-const infoDialogs = [about, journal, sourceDialog, $("#quiz"), $("#ticket")];
+const finder = $("#finder");
+const infoDialogs = [about, journal, sourceDialog, $("#quiz"), $("#ticket"), finder];
 const query = $("#query");
 const sort = $("#sort-by");
 const storageKey = "intj-gallery.favorites.v1";
@@ -5741,6 +6190,23 @@ function syncRegionUrl() {
   try { history.replaceState(history.state, "", url); } catch {}
 }
 
+function regionControl(id) {
+  return `<label class="region-control">
+    <span>${choose("观看平台","Streaming","配信地域")}</span>
+    <select id="${id}">
+      <option value="cn">${choose("中国大陆","Mainland China","中国本土")}</option>
+      <option value="global">${choose("海外","International","海外")}</option>
+    </select>
+  </label>`;
+}
+
+function setRegion(value) {
+  region = value;
+  remember("region", region);
+  regionChanged = true;
+  syncRegionUrl();
+}
+
 function navigate() {
   syncRegionUrl();
   const route = readProfile();
@@ -5779,11 +6245,124 @@ function externalLink(url, text) {
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}${icon("link")}</a>`;
 }
 
-function playLink(id, label, isEpisode = false, platform, title = "") {
-  const [href, text, info, site] = watchTarget(currentProfile, id, platform, isEpisode, title);
+function playLink(id, label, isEpisode = false, platform, title = "", character) {
+  const [href, text, info, site] = watchTarget(character ?? currentProfile, id, platform, isEpisode, title);
   const hint = [site, text, label, choose("新标签页，站外可能含剧透", "New tab, possible spoilers", "新しいタブ・ネタバレ注意")].filter(Boolean).join(" · ");
-  return `<a class="play-link${info ? " info-link" : ""}" href="${href}" target="_blank" rel="noopener noreferrer" title="${hint}" aria-label="${hint}"><span aria-hidden="true">${info ? "↗" : "▶"}</span>${text}</a>`;
+  const destination = character && info && site === "Crunchyroll" ? site + " · " + text : text;
+  return `<a class="play-link${info ? " info-link" : ""}" href="${href}" target="_blank" rel="noopener noreferrer" title="${hint}" aria-label="${hint}"><span aria-hidden="true">${info ? "↗" : "▶"}</span>${destination}</a>`;
 }
+
+let dailyTimer;
+function renderDaily() {
+  clearTimeout(dailyTimer);
+  const now = new Date();
+  const { character: c, wish } = picks.today(characters, now);
+  const daily = $("#daily");
+  const date = [now.getFullYear(), pad(now.getMonth() + 1), pad(now.getDate())].join("-");
+  if (daily.querySelector("time")?.dateTime !== date) {
+    daily.href = profileHash(c);
+    daily.dataset.id = c.id;
+    daily.style.cssText = characterTheme(c);
+    daily.innerHTML = `${medallion(c)}<span>
+      <small>${tr("今日樱桃酒")} <time datetime="${date}">${date.slice(5).replace("-", ".")}</time></small>
+      <strong>${c.name}</strong><span>${tr(wish)}</span>
+    </span>${icon("chevron")}`;
+  }
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  dailyTimer = setTimeout(renderDaily, midnight - now);
+}
+renderDaily();
+window.addEventListener("pageshow", renderDaily);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) renderDaily(); });
+
+const starters = picks.catalog(characters, guides);
+const finderControls = [
+  ["genre", "题材", filters.slice(1).map(g => [g, tr(g)])],
+  ["length", "入门篇幅", Object.entries(picks.lengths).map(([key, label]) => [key, tr(label)])],
+  ["time", "可用时间", [5, 15, 25, 30, 60, 90, 120, 150].map(n => [n, n + choose(" 分钟", " min", "分")])],
+  ["taste", "观看偏好", picks.tastes.map(t => [t, tr(t)])]
+];
+$("#finder-market").innerHTML = regionControl("finder-region");
+$("#finder-controls").innerHTML = finderControls.map(([key, label, options]) => `
+  <label>${tr(label)}<select id="finder-${key}">
+    <option value="">${tr("不限")}</option>
+    ${options.map(([value, name]) => `<option value="${value}">${name}</option>`).join("")}
+  </select></label>`).join("");
+
+function starterLink({character, row: [title, , , , , id, platform]}) {
+  return playLink(id, character.work + " · " + tr(title), false, platform, title, character);
+}
+
+function starterItem(entry, time) {
+  const { character: c, reason, start, row: [title, info, year, duration] } = entry;
+  const runtime = typeof duration === "number" ? choose("整片约 ", "~", "全編約") + duration + choose(" 分钟", " min total", "分") : tr(duration);
+  const edition = title === c.originalWork ? tr(info) : tr(title) + " · " + tr(info);
+  const n = picks.fits(entry, time);
+  const session = n > 1 ? choose(` · 这次约看 ${n} 集`, ` · Time for ~${n} episodes`, `・今回は約${n}話`) : "";
+  return `<article style="${characterTheme(c)}">
+    ${medallion(c)}
+    <div class="starter-copy">
+      <h3>${c.work}</h3>
+      <small>${year} · ${edition} · ${runtime}${session}</small>
+      <p>${tr(reason)}</p>
+      <p class="starter-order"><b>${tr("入门顺序")}</b> ${tr(start)}</p>
+      <div class="starter-links">
+        <a href="${profileHash(c, "guide")}" data-id="${c.id}" data-section="guide" aria-haspopup="dialog">${tr("观看顺序")} ${icon("arrow")}</a>
+        ${starterLink(entry)}
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderFinder(linksOnly = false) {
+  $("#finder-region").value = region;
+  const filters = Object.fromEntries(finderControls.map(([key]) => [key, $("#finder-" + key).value]));
+  const results = $("#finder-results");
+  const entries = picks.select(starters, filters);
+  if (linksOnly) {
+    results.querySelectorAll(".play-link").forEach((link, i) => link.outerHTML = starterLink(entries[i]));
+    return;
+  }
+  $("#finder-count").textContent = tr("入门路线") + " · " + entries.length;
+  results.scrollTop = 0;
+  if (entries.length) {
+    results.innerHTML = entries.map(entry => starterItem(entry, filters.time)).join("");
+    return;
+  }
+  const alternatives = finderControls.filter(([key]) =>
+    filters[key] && picks.select(starters, {...filters, [key]: ""}).length);
+  results.innerHTML = `<div class="finder-empty">
+    <p>${tr("暂时没有符合条件的入门路线。")}</p>
+    ${alternatives.map(([key, label]) => `<button data-relax="${key}">${tr(label)} · ${tr("不限")}</button>`).join("")}
+    <button data-relax="">${tr("重置筛选")}</button>
+  </div>`;
+  for (const btn of results.querySelectorAll("button")) {
+    btn.onclick = () => {
+      const key = btn.dataset.relax;
+      if (!key) return $("#finder-reset").click();
+      const input = $("#finder-" + key);
+      input.value = "";
+      input.focus();
+      renderFinder();
+    };
+  }
+}
+$("#finder-reset").onclick = () => {
+  for (const [key] of finderControls) $("#finder-" + key).value = "";
+  $("#finder-genre").focus();
+  renderFinder();
+};
+$("#finder-controls").onchange = () => renderFinder();
+$("#finder-region").onchange = event => {
+  setRegion(event.target.value);
+  renderFinder(true);
+};
+$("#finder-open").onclick = () => {
+  renderFinder();
+  finder.showModal();
+  finder.scrollTop = 0;
+  $("#finder-title").focus({preventScroll: true});
+};
 
 function tvStatus(guide) {
   if (guide.extras?.some(row => row[4] === "连载中")) return tr("新一季连载中");
@@ -6245,13 +6824,7 @@ function showProfile(c, sequence, panel = "bio") {
               <span class="cast">${choose("日语配音　","Voice (JP) · ","声　")}${c.voice}</span>
             </div>
           </div>
-          <label class="region-control">
-            <span>${choose("观看平台","Streaming","配信地域")}</span>
-            <select id="region">
-              <option value="cn">${choose("中国大陆","Mainland China","中国本土")}</option>
-              <option value="global">${choose("海外","International","海外")}</option>
-            </select>
-          </label>
+          ${regionControl("region")}
           <input class="link-fallback" type="text" readonly hidden aria-label="${copyLabel}">
           <div class="profile-tabs" role="group" aria-label="${tr("档案栏目")}">
             <button data-panel="bio">${tr("角色档案")}</button>
@@ -6273,10 +6846,8 @@ function showProfile(c, sequence, panel = "bio") {
   const picker = profile.querySelector("#region");
   picker.value = region;
   picker.onchange = () => {
-    region = picker.value;
-    remember("region", region);
-    regionChanged = true;
-    syncRegionUrl();
+    setRegion(picker.value);
+    if (finder.open) renderFinder(true);
     const panel = profile.querySelector(".profile-tabs [aria-pressed=true]").dataset.panel;
     if (panel === "endings") return;
     const body = profile.querySelector(".profile-body");
@@ -6462,12 +7033,13 @@ checkVersion();
 (() => {
   const quiz = $("#quiz");
   const ticket = $("#ticket");
-  const { scenes, axes, match, profiles } = resonance;
+  const { scenes, shortLength, axes, match, profiles, insight } = resonance;
   const answers = [];
+  let total = shortLength;
   let matches = [];
   const close = () => `<button class="round dismiss" aria-label="${tr("关闭")}">${icon("close")}</button>`;
   const note = tr("仅供娱乐 · 答案只在本页使用");
-  const method = tr("每项由两道题合计，左右两端为 0 和 4。六项差值的绝对值相加，每相差 1 分就从 100% 扣去 1/24 的总分，最后四舍五入。同分时先看完全一致的项数，再按图鉴原顺序排列。角色分值来自馆内解读，结果仅供娱乐。");
+  const method = tr("每题按选项含义计 0、2 或 4 分，每项取 2 题或 4 题的平均值。共鸣度一半看六项有多接近（1 − 总分差 ÷ 24），一半看偏好有多重合（1 − 总分差 ÷ 双方离中点 2 的总距离）。分差均取绝对值，双方全为中点时重合度为 100%。四舍五入后同分，先看完全一致的项数，再按图鉴顺序排列。角色分值来自馆内解读，仅供娱乐。");
 
   function display(html) {
     quiz.innerHTML = close() + html;
@@ -6481,7 +7053,14 @@ checkVersion();
       <div class="quiz-welcome">
         <div class="quiz-emblem" aria-hidden="true">${$("#quiz-open .compass").outerHTML}</div>
         <h2 id="quiz-title" tabindex="-1" aria-describedby="quiz-intro quiz-privacy">${tr("灵魂共鸣测试")}</h2>
-        <p id="quiz-intro">${tr("凭直觉做出 12 个选择，看看你和哪三位角色最合拍。")}</p>
+        <p id="quiz-intro">${tr("凭直觉选择，看看你和哪三位角色最合拍。")}</p>
+        <div class="quiz-modes" role="radiogroup" aria-label="${tr("选择题量")}">
+          ${[shortLength, scenes.length].map((count, i) => `
+            <label><input type="radio" name="quiz-length" value="${count}" ${total === count ? "checked" : ""}>
+              <strong>${tr(i ? "深入版" : "轻量版")}</strong>
+              <span>${tr(i ? "24 题 · 夜展与巡展" : "12 题 · 夜展")}</span>
+            </label>`).join("")}
+        </div>
         <div id="quiz-privacy">
           <strong>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
@@ -6492,27 +7071,31 @@ checkVersion();
         <button class="souvenir-primary" id="quiz-start">${tr("开始测评")}${icon("arrow")}</button>
         <small>${tr("本测评仅供娱乐")}</small>
       </div>`);
-    $("#quiz-start").onclick = () => ask(0);
+    $("#quiz-start").onclick = () => {
+      total = Number(quiz.querySelector("input:checked").value);
+      answers.length = 0;
+      ask(0);
+    };
   }
 
   function ask(i) {
-    const [title, ...options] = scenes[i];
+    const { title, options } = scenes[i];
     display(`
-      <div class="quiz-kicker">${icon("spark")} ${tr("灵魂共鸣测试")} <b>${pad(i+1)} / ${scenes.length}</b></div>
-      <progress value="${i+1}" max="${scenes.length}" aria-label="${tr("灵魂共鸣测试")}"></progress>
+      <div class="quiz-kicker">${icon("spark")} ${tr(total === shortLength ? "轻量版" : "深入版")} <b>${pad(i+1)} / ${total}</b></div>
+      <progress value="${i+1}" max="${total}" aria-label="${tr("灵魂共鸣测试")}"></progress>
       <h2 id="quiz-title" tabindex="-1">${tr(title)}</h2>
-      <div class="quiz-options">${options.map((option, n) => `
+      <div class="quiz-options">${options.map(([, option], n) => `
         <button aria-pressed="${answers[i] === n}"><b>${"ABC"[n]}</b>${tr(option)}${icon("chevron")}</button>`).join("")}
       </div>
       <div class="quiz-bottom">
-        <button id="quiz-back" ${i ? "" : "disabled"}>← ${tr("上一题")}</button>
+        <button id="quiz-back">← ${tr(i ? "上一题" : "切换题量")}</button>
         <small>${note}</small>
       </div>`);
-    $("#quiz-back").onclick = () => ask(i - 1);
+    $("#quiz-back").onclick = i ? () => ask(i - 1) : welcome;
     quiz.querySelectorAll(".quiz-options button").forEach((button, n) => {
       button.onclick = () => {
         answers[i] = n;
-        if (i + 1 < scenes.length) ask(i + 1);
+        if (i + 1 < total) ask(i + 1);
         else results(match(answers, characters).slice(0, 3));
       };
     });
@@ -6528,6 +7111,7 @@ checkVersion();
         </button>`).join("")}
       </div>
       <div id="match-info" aria-live="polite"></div>
+      ${total === shortLength ? `<button id="quiz-more">${tr("续答 12 题，查看深入版结果")} ${icon("arrow")}</button>` : ""}
       <div class="quiz-bottom"><button id="quiz-reset">↻ ${tr("重新测试")}</button><small>${note}</small></div>`);
     const tabs = [...quiz.querySelectorAll(".matches button")];
     function select(i) {
@@ -6536,6 +7120,7 @@ checkVersion();
       const near = gaps.indexOf(Math.min(...gaps));
       const far = gaps.lastIndexOf(Math.max(...gaps));
       const comparison = tr(resonance.differences[far][Number(point[far] > other[far])]);
+      const reading = tr(insight(top[i]));
       const axis = n => `<div class="axis">
         <b>${tr(axes[n][0])}</b>
         <span>${tr(axes[n][1])}</span>
@@ -6545,7 +7130,7 @@ checkVersion();
       $("#match-info").innerHTML = `
         <div class="match-copy">
           <strong>${tr("共鸣度")} ${score}%</strong>
-          <p>${c.reading} ${gaps[far] ? comparison : ""}</p>
+          <p>${reading} ${gaps[far] && reading !== comparison ? comparison : ""}</p>
           <div class="match-notes">${gaps[far] === 0 ? tr("六项选择完全一致") : gaps[near] === gaps[far] ? tr("六项差距相同") :
             `<span>${tr("最接近")} · ${tr(axes[near][0])}</span><span>${tr("差异最大")} · ${tr(axes[far][0])}</span>`}</div>
         </div>
@@ -6553,21 +7138,38 @@ checkVersion();
           <summary>${tr("查看六项对照与计分方式")}</summary>
           <div class="legend"><i></i>${tr("你")} <i></i>${c.name}</div>
           ${axes.map((_, n) => axis(n)).join("")}
+          <p>${c.reading}</p>
           <p>${method}</p>
         </details>
         <div class="match-actions">
-          <button class="souvenir-primary" id="match-ticket">${icon("ticket-icon")}${tr("领取纪念票")}</button>
+          <button class="souvenir-primary" id="match-share" aria-haspopup="dialog">${icon("share-icon")}${tr("分享共鸣卡")}</button>
+          <button id="match-ticket" aria-haspopup="dialog">${icon("ticket-icon")}${tr("领取纪念票")}</button>
           <button data-id="${c.id}">${tr("查看档案")} ${icon("arrow")}</button>
         </div>`;
+      $("#match-share").onclick = () => openTicket(c, score, reading);
       $("#match-ticket").onclick = () => openTicket(c, score);
     }
     tabs.forEach((tab, i) => tab.onclick = () => select(i));
     select(0);
+    if (total === shortLength) $("#quiz-more").onclick = () => {
+      total = scenes.length;
+      matches = [];
+      ask(shortLength);
+    };
     $("#quiz-reset").onclick = () => { answers.length = 0; matches = []; welcome(); };
   }
 
   // 关闭后可从大厅继续。刷新时丢弃答题数据，不写入网址、书签或本地存储。
-  $("#quiz-open").onclick = () => quiz.childElementCount ? quiz.showModal() : welcome();
+  const openQuiz = () => quiz.childElementCount ? quiz.showModal() : welcome();
+  $("#quiz-open").onclick = openQuiz;
+  function visitQuiz() {
+    if (location.hash === "#quiz" && !quiz.open) openQuiz();
+  }
+  window.addEventListener("hashchange", visitQuiz);
+  quiz.addEventListener("close", () => {
+    if (location.hash === "#quiz" && !quiz.open) history.replaceState(null, "", "#home");
+  });
+  visitQuiz();
   profile.addEventListener("click", e => {
     if (!e.target.closest("#profile-ticket")) return;
     const result = quiz.open && matches.find(item => item.character === currentProfile);
@@ -6595,8 +7197,7 @@ checkVersion();
     return image;
   }
 
-  // 二维码预先编码，只包含固定的公开档案地址。每格按整数像素绘制，留白也在矩阵内。
-  const scanHint = tr("扫码领同款纪念票");
+  // 二维码预先编码，只包含固定的公开档案或测试地址。每格按整数像素绘制，留白也在矩阵内。
   function drawCode(ctx, id, centerX, centerY) {
     const [width, encoded] = ticketCodes[id];
     const bits = atob(encoded);
@@ -6613,7 +7214,7 @@ checkVersion();
     }
   }
 
-  async function makeTicket(canvas, c) {
+  async function makeTicket(canvas, c, heading, scanHint, reading) {
     const motif = profileBackdrop(c.id).top.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" color="#ffe6b1" ');
     const [portrait, pattern] = await Promise.all([
       portraitURL(c.id).then(picture),
@@ -6632,6 +7233,27 @@ checkVersion();
       ctx.fillStyle = color;
       ctx.textAlign = align;
       ctx.fillText(value, x, y, width);
+    }
+    // 长句分两行，英文按词拆分，中日文优先在靠近中间的标点后换行。
+    function verse(value, x, y, size, width, color, align = "center") {
+      ctx.font = `500 ${size}px ${font}`;
+      const measure = line => ctx.measureText(line).width;
+      if (measure(value) <= width) return text(value, x, y, size, color, font, width, align);
+      const joiner = lang === "en" ? " " : "";
+      const units = value.split(joiner);
+      let lines = [value], best = Infinity;
+      for (let i = 1; i < units.length; i++) {
+        if (/^[。，、！？]/.test(units[i])) continue;
+        const left = units.slice(0, i).join(joiner), right = units.slice(i).join(joiner);
+        const longest = Math.max(measure(left), measure(right));
+        const cost = longest - (longest <= width && /[，、,]$/.test(left) ? width / 4 : 0);
+        if (cost < best) {
+          lines = [left, right];
+          best = cost;
+        }
+      }
+      const fit = Math.min(size, Math.floor(size * width / Math.max(...lines.map(measure))));
+      lines.forEach((line, i) => text(line, x, y + (i - .5) * size * 1.36, fit, color, font, width, align));
     }
     function ring(r, color, weight) {
       ctx.beginPath();
@@ -6662,7 +7284,7 @@ checkVersion();
     ctx.lineWidth = 1;
     ctx.strokeRect(43, 43, 994, 1534);
     text("C H E R R Y W I N E    A R C H I V E", 540, 117, 37, gold, "Georgia");
-    text(tr("观展纪念票") + "   ✦   INTJ", 540, 179, 32, cream);
+    text(heading + "   ✦   INTJ", 540, 179, 32, cream);
     ring(329, gold, 2);
     ring(310, c.themeColor, 18);
     ring(304, cream, 4);
@@ -6673,7 +7295,7 @@ checkVersion();
     ctx.restore();
     text(c.name, 540, 1001, 82, cream, serif, 882);
     text(lang === "en" ? c.jp : c.roman.toUpperCase(), 540, 1064, 35, gold, "Georgia");
-    text(tr(profiles[c.id].wish), 540, 1161, 40, cream);
+    verse(tr(profiles[c.id].wish), 540, 1161, 40, 900, cream);
     ctx.fillStyle = "#fff5df";
     ctx.fillRect(0, 1240, 1080, 380);
     ctx.fillStyle = c.themeColor;
@@ -6694,8 +7316,18 @@ checkVersion();
     }
     ctx.globalCompositeOperation = "source-over";
     const codeX = 866;
-    drawCode(ctx, c.id, codeX, 1390);
+    drawCode(ctx, reading ? "quiz" : c.id, codeX, 1390);
     text(scanHint, codeX, 1562, 36, ink, font, 350);
+    if (reading) {
+      // 分享卡不印票号、日期和昵称。
+      verse(reading, 83, 1498, 39, 615, ink, "left");
+      return (_, score) => {
+        ctx.fillStyle = "#fff5df";
+        ctx.fillRect(65, 1280, 658, 125);
+        text(score === undefined ? tr("灵魂共鸣测试") : tr("共鸣度") + "  " + score + "%",
+          83, 1382, 62, ink, serif, 615, "left");
+      };
+    }
     text("Nº  " + number, 83, 1520, 35, "#765538", "monospace", 615, "left");
     return (nickname, score) => {
       ctx.fillStyle = "#fff5df";
@@ -6706,17 +7338,19 @@ checkVersion();
     };
   }
 
-  async function openTicket(c, score) {
+  async function openTicket(c, score, reading) {
+    const heading = tr(reading ? "共鸣分享卡" : "观展纪念票");
+    const scanHint = tr(reading ? "扫码测一测" : "扫码领同款纪念票");
     ticket.innerHTML = close() + `
       <div class="ticket-layout">
         <canvas width="1080" height="1620" role="img"></canvas>
         <div class="ticket-form">
-          <h2 id="ticket-title">${tr("观展纪念票")}</h2>
-          <label for="ticket-name">${tr("昵称（选填）")}</label>
-          <input id="ticket-name" autocomplete="off" maxlength="18" placeholder="${tr("匿名观众")}">
-          ${score === undefined ? "" : `<label class="print-score"><input type="checkbox" checked>${tr("票面显示共鸣度")} · ${score}%</label>`}
-          <p>${tr("朋友也想领同款？扫码打开角色档案，点「领取纪念票」就行。昵称留空可匿名，链接里不含昵称或测试结果。")}</p>
-          <button class="souvenir-primary" disabled>${tr("票面准备中…")}</button>
+          <h2 id="ticket-title">${heading}</h2>
+          ${reading ? "" : `<label for="ticket-name">${tr("昵称（选填）")}</label>
+          <input id="ticket-name" autocomplete="off" maxlength="18" placeholder="${tr("匿名观众")}">`}
+          ${score === undefined ? "" : `<label class="print-score"><input type="checkbox" checked>${tr(reading ? "显示共鸣度" : "票面显示共鸣度")} · ${score}%</label>`}
+          <p>${tr(reading ? "卡片展示角色和一句匹配解读。二维码只会打开空白测试，不含答案、分数或个人记录。" : "朋友也想领同款？扫码打开角色档案，点「领取纪念票」就行。昵称留空可匿名，链接里不含昵称或测试结果。")}</p>
+          <button class="souvenir-primary" disabled>${tr("图片准备中…")}</button>
         </div>
       </div>`;
     const name = $("#ticket-name");
@@ -6726,14 +7360,14 @@ checkVersion();
     ticket.showModal();
     ticket.scrollTop = 0;
     try {
-      const sign = await makeTicket(canvas, c);
+      const sign = await makeTicket(canvas, c, heading, scanHint, reading);
       if (!canvas.isConnected) return;
       const preview = () => {
-        sign(name.value, printScore?.checked ? score : undefined);
+        sign(name?.value, printScore?.checked ? score : undefined);
         canvas.setAttribute("aria-label", [c.name, tr(profiles[c.id].wish),
-          printScore?.checked ? score + "%" : "", name.value.trim() || tr("匿名观众"), scanHint].join(" "));
+          printScore?.checked ? score + "%" : "", reading || name.value.trim() || tr("匿名观众"), scanHint].join(" "));
       };
-      name.oninput = preview;
+      if (name) name.oninput = preview;
       if (printScore) printScore.onchange = preview;
       preview();
       save.disabled = false;
@@ -6741,12 +7375,12 @@ checkVersion();
       save.onclick = () => {
         const link = document.createElement("a");
         link.href = canvas.toDataURL("image/png");
-        link.download = "Cherrywine-" + c.id + ".png";
+        link.download = "Cherrywine-" + (reading ? "match-" : "") + c.id + ".png";
         link.click();
       };
     } catch (error) {
       console.error(error);
-      save.textContent = tr("票面生成失败，请重新打开。");
+      save.textContent = tr("图片生成失败，请重新打开。");
     }
   }
   ticket.addEventListener("close", () => { if (!ticket.open) ticket.replaceChildren(); });

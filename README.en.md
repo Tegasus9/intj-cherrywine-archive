@@ -16,7 +16,7 @@
 
 ## Language and streaming
 
-Use the header to change language and the **Streaming** menu inside a profile to change markets. On first visit we follow Chinese, English or Japanese browser settings, falling back to Chinese. Chinese defaults to mainland China, English and Japanese to international platforms. Your explicit market choice stays independent of language. No location permission is needed.
+Use the header to change language and the **Streaming** menu in a profile or the anime finder to change markets. On first visit we follow Chinese, English or Japanese browser settings, falling back to Chinese. Chinese defaults to mainland China, English and Japanese to international platforms. Your explicit market choice stays independent of language. No location permission is needed.
 
 - [International](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en&region=global) offers Crunchyroll and Netflix, plus Apple TV or Prime Video on selected entries.
 - [Mainland China](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en&region=cn) prioritizes Bilibili and offers Tencent Video search.
@@ -50,9 +50,12 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-27 16:30:11 · A privacy note before the quiz
+### 2026-12-27 17:05:13 · A longer quiz, match cards and two new ways to explore
 
-- See how your answers and results are handled before you start. Select “Start quiz” for the first question. If you close the quiz, you can resume on the same page.
+- Always picking the same position no longer guarantees Kurisu. Choose 12 or 24 questions, or continue from your quick results.
+- Save a card with a personal reading for any of your top three. Hide your percentage if you like. The QR code opens only the quiz.
+- Find a spoiler-free starting point among 16 routes. Filter by genre, length, time and mood for viewing tips and regional links.
+- Today’s pick pairs a character with an original message. It changes at local midnight. Open her profile even offline.
 
 <!-- updates:end -->
 
@@ -70,9 +73,11 @@ Open **Watch order** for TV seasons, films, OVAs and specials. Dates are Japanes
 
 ## Browsing
 
-Open **Character match** below the spotlight. Make 12 spoiler-free choices while planning an evening exhibition. Select any of your top three matches to compare six traits and see how scoring works. The quiz reflects our interpretation and is just for fun. You can resume on the same page until you reload.
+Open [Character match](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en#quiz) below the spotlight. The quick quiz takes you through 12 choices at an evening exhibition. Take the extended quiz for 12 more on tour, or continue from your quick results. Each choice scores by meaning. Closeness across six traits and shared preferences carry equal weight. Select any of your top three to see the comparison and scoring. Our reading is just for fun. You can resume until you reload.
 
-Get a souvenir ticket from the results and choose whether to print your match percentage. You can also skip the quiz and get a ticket from any profile. Leave the nickname blank to stay anonymous. Save a 1080 × 1620 PNG even offline. Answers and nicknames stay on the page. The QR code links only to the public profile, which requires internet access.
+Preview and save either image as a 1080 × 1620 PNG, even offline. You can hide the percentage on both. The **match card** includes a short reading and a QR code for the quiz. The **souvenir ticket** has an optional nickname and a code for the profile. You can also get one from any profile without taking the quiz. Answers and nicknames stay on the page. Scanning requires internet access and shares no results, bookmarks or personal records.
+
+Use **Anime finder** to filter by genre, starting length, available time and mood. Get spoiler-free suggestions, viewing order and regional links. Time covers one regular episode or a whole film, using the longer estimate for a range. If nothing matches, try relaxing a filter. **Today’s pick** features a character and an original message each day by your local calendar. Tap to open her profile. Both features work offline.
 
 Choose a spotlight portrait or swipe the banner on mobile. In Coming soon, portraits open profiles and trailer links open videos. The link icon by a title copies the current section, such as [Homura’s episodes](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en#profile/homura/episodes). Links include language and streaming region. Bookmarks and open spoilers stay private. Back takes you to the list you came from.
 

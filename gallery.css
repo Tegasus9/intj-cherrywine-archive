@@ -300,18 +300,31 @@ h1 {
   --space: clamp(16px, 1.8vw, 28px);
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  gap: clamp(36px, 3.9vw, 58px) var(--space);
+  gap: clamp(22px, 2.3vw, 36px) var(--space);
 }
-.card { position: relative; }
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--card-line, #383247);
+  border-radius: 5px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--theme) 75%, transparent) 0 0) top / 100% 2px no-repeat,
+    var(--panel, #1b1825);
+  transition: border-color .2s;
+}
+.card:is(:hover, :focus-within) { border-color: var(--glow); }
 .portrait {
   --ring-gap: 5px;
   container-type: inline-size;
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
-  padding-top: 10px;
+  padding: 35px 14px 24px;
   width: 100%;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 .medallion {
   position: relative;
@@ -356,7 +369,7 @@ h1 {
 .caption strong { display: block; font-size: clamp(21px, 1.75vw, 28px); line-height: 1.5; letter-spacing: .08em; }
 .caption strong.long { font-size: clamp(17px, 7cqw, 23px); letter-spacing: .02em; }
 .caption span { display: block; color: var(--secondary, #c5bfd4); font-size: 14px; margin-top: 4px; letter-spacing: .04em; text-wrap: balance; }
-.card .heart { position: absolute; top: 0; right: 0; }
+.card .heart { position: absolute; top: 12px; right: 13px; }
 :is(.card, .year-entry) .heart {
   height: 36px;
   border: none;
@@ -543,12 +556,14 @@ h1 {
   margin: 5px 0 9px;
   text-wrap: balance;
 }
+.card:has(.saved-episode) .portrait { padding-bottom: 0; }
 .saved-episode {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  margin: 4px auto 0;
+  margin: 4px auto 12px;
+  max-width: calc(100% - 20px);
   width: fit-content;
   min-height: 36px;
   color: var(--accent);
@@ -1361,8 +1376,8 @@ html:lang(en) .profile-body p { text-align: left; }
 }
 @media (max-width: 680px) {
   .wrap { width: 92%; }
-  .wall { --columns: 2; --space: 14px; row-gap: 27px; }
-  .portrait { --ring-gap: 4px; }
+  .wall { --columns: 2; --space: 14px; row-gap: 18px; }
+  .portrait { --ring-gap: 4px; padding: 28px 8px 16px; }
   .medallion { width: 74%; }
   .feature { border-radius: 14px; }
   .hero-art {
@@ -1406,7 +1421,7 @@ html:lang(en) .profile-body p { text-align: left; }
   .caption::before { width: 7px; height: 7px; }
   .caption strong { font-size: 20px; letter-spacing: .02em; }
   .caption span { font-size: 12px; margin-top: 2px; letter-spacing: 0; }
-  .card .heart { top: -6px; right: -6px; }
+  .card .heart { top: 2px; right: 1px; }
   .card .heart .icon { width: 16px; height: 16px; }
   footer { font-size: 12px; padding: 21px 0; }
   #profile { width: min(94%, 490px); }
@@ -1661,6 +1676,7 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 [data-theme="light"] :is(.card, .year-entry, #profile, #upcoming-list li, .source-entry, .exhibit-theme, #color-detail) {
   --accent: var(--deep, #75496c);
 }
+[data-theme="light"] .card { --card-line: var(--line); }
 [data-theme="light"] .topbar { background: #fcfbfaf5; }
 [data-theme="light"] .motif { opacity: .26; }
 [data-theme="light"] .brand img { filter: saturate(1.35) brightness(.84); }

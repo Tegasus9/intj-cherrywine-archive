@@ -35,8 +35,8 @@ async function captureGallery(lang) {
     assert((await page.locator("html").getAttribute("lang")).startsWith(lang));
     assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
     assert.equal(await page.locator("#track button[aria-pressed=true]").count(), 1);
-    // 由各语言的第一排文字高度决定画幅，避免切到下一排的肖像。
-    for (const [name, width, margin] of [["preview", 1440, 36], ["mobile", 390, 17]]) {
+    // 按各语言的首排卡片高度裁切，底部留白小于行距，避免露出下一排顶线。
+    for (const [name, width, margin] of [["preview", 1440, 26], ["mobile", 390, 14]]) {
       await page.setViewportSize({width, height: 1050});
       await ready(page);
       if (name === "preview") {

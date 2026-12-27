@@ -92,7 +92,8 @@ const metadata = JSON.stringify({version, images}).replaceAll("<", "\\u003c");
 const index = page.replace("<!-- site-build -->", () => `<script id="site-build" type="application/json">${metadata}</script>`);
 
 const css = read("gallery.css").replace("assets/serif-sc.ttf", asData("serif-sc.ttf", "font/ttf"));
-const script = [`window.inlineArt = ${JSON.stringify(art)};`, read("characters.js"), read("episodes.js"), read("translations.js"), read("locale.js"), read("vignettes.js"), read("gallery.js")].join("\n");
+const scripts = [...template.matchAll(/<script defer src="([\w.-]+\.js)"><\/script>/g)].map(match => read(match[1]));
+const script = [`window.inlineArt = ${JSON.stringify(art)};`, ...scripts].join("\n");
 const output = template
   .replace(/\s*<!-- site-build -->/, "")
   .replace("</head>", () => `<!-- Project code © 2026 Tegasus9 · SPDX-License-Identifier: GPL-3.0-only\n${read("LICENSE")}-->\n</head>`)
@@ -106,6 +107,9 @@ const output = template
   .replace("</body>", () => `<script>\n${script}\n</script>\n</body>`);
 
 mkdirSync("dist", {recursive: true});
+// 仅供双击 index.html 时按需加载。file: 下直接绘制本地 WebP 会阻止画布导出。
+const portraits = Object.fromEntries(Object.entries(art).filter(([id]) => !id.startsWith("hero-")));
+writeFileSync("dist/portraits.js", `window.ticketPortraits = ${JSON.stringify(portraits)};\n`);
 writeFileSync("index.html", index);
 writeFileSync("version.json", JSON.stringify({version}) + "\n");
 writeFileSync("README.md", readme);

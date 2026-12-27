@@ -50,11 +50,10 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-26 19:41:33 · Spotlight portraits, illustrated profiles and episode bookmarks
+### 2026-12-27 16:02:05 · Character matches and souvenir tickets
 
-- Pick a portrait or swipe on mobile to change the spotlight. Each of the 12 profiles has its own illustration. Watch guides and timelines put titles and episode numbers first.
-- Copy a link to the current section beside the title. Use Back to return to your list. In Coming soon, a portrait opens the profile and a separate link opens the trailer.
-- Bookmark an episode or use “Reveal up to…” to save one place per character in this browser. Return from the profile or Favorites with plot details still hidden.
+- Make 12 choices on opening night, meet your three closest matches and compare six traits. Just for fun.
+- Get a ticket from the quiz or a profile. Scan the code to open the character’s online profile. Save a high-resolution PNG with an optional nickname and, for quiz tickets, an optional match percentage.
 
 <!-- updates:end -->
 
@@ -71,6 +70,10 @@ Open **Watch order** for TV seasons, films, OVAs and specials. Dates are Japanes
 5. Conan uses Japanese numbering. Kaguya S3 uses the 13-episode cut. Motoko’s timeline follows S.A.C. S1, separate from the 1995 film.
 
 ## Browsing
+
+Open **Character match** below the spotlight. Make 12 spoiler-free choices while planning an evening exhibition. Select any of your top three matches to compare six traits and see how scoring works. The quiz reflects our interpretation and is just for fun. You can resume on the same page until you reload.
+
+Get a souvenir ticket from the results and choose whether to print your match percentage. You can also skip the quiz and get a ticket from any profile. Leave the nickname blank to stay anonymous. Save a 1080 × 1620 PNG even offline. Answers and nicknames stay on the page. The QR code links only to the public profile, which requires internet access.
 
 Choose a spotlight portrait or swipe the banner on mobile. In Coming soon, portraits open profiles and trailer links open videos. The link icon by a title copies the current section, such as [Homura’s episodes](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en#profile/homura/episodes). Links include language and streaming region. Bookmarks and open spoilers stay private. Back takes you to the list you came from.
 

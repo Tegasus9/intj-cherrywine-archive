@@ -15,6 +15,7 @@
 2. 做完网页改动后运行 `node build.mjs`，验证在线入口和离线文件。回复中给出**可直接点击的本地 HTML 链接**，用当前工作区的绝对路径指向 `dist/INTJ.html`。不要只给文字路径、代码片段或尚未更新的线上地址。
 3. 通常先本地预览，用户说「同步到 GitHub」「发布」或已明确授权时直接执行，不必重复确认。用户已要求发布时，不要停在预览步骤。默认通过 GitHub Pages 更新，不为日常更新创建 Release。
 4. 纯文档维护可以只提交文档。项目约定发生长期变化时，顺手更新本文件。避免写入私人对话、机器路径、凭据、临时任务状态或整段历史日志。
+5. 展馆功能的固定编号、范围和进度见 [功能路线图](ROADMAP.md)。按用户指定的编号或名称开展工作，随进展更新对应行和子项。推荐顺序不代表已安排实施或发布。
 
 ## 修改入口与构建
 
@@ -24,6 +25,7 @@
 | --- | --- |
 | [index.html](index.html)、[gallery.css](gallery.css)、[gallery.js](gallery.js) | 页面结构、样式、搜索收藏、档案及剧透交互。首页同时是构建输入，保留日志标记和 `site-build`。 |
 | [vignettes.js](vignettes.js) | 按角色 ID 绘制档案肖像周围和底部的 SVG 纹样。由 CSS 调整手机布局和亮暗配色，图案记录在 [artwork.md](artwork.md)。 |
+| [resonance.js](resonance.js)、[souvenirs.js](souvenirs.js) | 夜展测试的题目、六维分值与寄语，以及答题、对照和纪念票导出。答案和昵称只在当前页面使用。 |
 | [characters.js](characters.js) | 角色资料、别名、作品、配音、特展、人格解读与出处、观看入口、分版本结局。稳定的 `id` 关联插画、时间线和收藏，避免改名。 |
 | [episodes.js](episodes.js) | `guides` 管片单，`stories` 管精选时间线，`storyTags` 管统一事件选项。文件内有字段顺序说明。 |
 | [translations.js](translations.js)、[locale.js](locale.js) | 中文原文对应英文和日文的词典，以及语言、地区、平台路由。动态界面也使用 `tr` 和 `choose`。 |
@@ -31,7 +33,8 @@
 | [build.mjs](build.mjs) | 更新首页资源版本、三份 README 最新动态、完整日志和单文件离线版。 |
 
 - 不手改 `dist/INTJ.html`、`version.json`、`CHANGELOG.md` 或首页和 README 的自动生成区。README 其余正文需分别维护 [中文](README.md)、[英文](README.en.md)、[日文](README.ja.md)。常规构建不刷新 `dist/*.png`。需要刷新三语预览图时，在有 Playwright 和 Chromium 的环境运行 `node scripts/previews.mjs`，使用本机 Edge 时加 `--edge`。
-- 新增脚本时同时更新首页和构建脚本的内嵌列表，保持加载顺序。当前依次为 characters、episodes、translations、locale、vignettes、gallery。构建还依赖特定 HTML 标签和路径做替换，改动后检查离线版没有遗漏本地依赖。
+- 构建按首页 `<script defer src="文件名.js"></script>` 的顺序自动内嵌本地脚本。改动后检查离线版没有遗漏本地依赖。构建生成的 `dist/portraits.js` 仅供直接打开本地 index.html 导出票根时加载，不手改。
+- 增删角色时同步更新 resonance.js 的 profiles 和寄语翻译。增删角色或迁移线上地址时，用装有 zxing-cpp 3 的 Python 运行 `python scripts/ticket-codes.py` 更新 ticket-codes.js，复查票面二维码只包含公开档案地址。常规构建不依赖 Python。
 - 档案地址使用 `#profile/<id>`，其他栏目追加 `/guide`、`/episodes` 或 `/endings`。切换栏目与角色只替换当前历史记录，返回保留原列表筛选及滚动位置。分享链接不包含个人进度。每位角色的书签用未翻译的季名和原版集号定位，改季名时注意旧书签。回到书签只定位，不能自动展开剧情。
 - CSS、JS、WebP 按内容生成版本。在线首页检查 `version.json`，发现变化时保留查询参数和栏目并重载一次。本地文件跳过检查。不要手填版本号或为每次访问强制清空缓存。
 

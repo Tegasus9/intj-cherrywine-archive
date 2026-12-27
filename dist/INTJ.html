@@ -1781,6 +1781,216 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 [data-theme="light"] dialog { box-shadow: 0 24px 96px #33194338; }
 [data-theme="light"] dialog::backdrop { background: #31204166; }
 
+/* 夜展问答与观展纪念票 */
+#feature[hidden] + .quiz-entry { display: none; }
+.quiz-entry, #quiz, #ticket {
+  --veil: color-mix(in srgb, var(--accent) 7%, transparent);
+  --quiet: var(--secondary, #c4c0d1);
+}
+#quiz-open {
+  display: flex;
+  width: 100%;
+  margin-top: 16px;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 2.6%;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--accent);
+  background: linear-gradient(108deg, var(--veil), transparent 65%, var(--veil));
+}
+#quiz-open:hover, .quiz-options button:hover, #profile-ticket:hover { border-color: var(--accent); }
+#quiz-open .compass { width: 40px; flex: none; }
+#quiz-open strong { font: 600 21px/1.35 var(--serif); letter-spacing: .05em; }
+#quiz-open span { color: var(--quiet); font-size: 14px; }
+#quiz-open small { margin-left: auto; font-size: 14px; }
+#quiz-open small, #profile-ticket, .souvenir-primary, .match-actions button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+#profile-ticket {
+  position: relative;
+  margin-top: 15px;
+  border: 1px solid var(--tint-line);
+  background: var(--tint);
+  padding: 7px 15px;
+  font-size: 14px;
+  border-radius: 24px;
+  color: var(--accent);
+}
+#quiz, #ticket {
+  padding: 32px 38px;
+  width: min(610px, 94%);
+  background: radial-gradient(ellipse at top left, var(--veil), transparent 65%), var(--panel, #161420);
+}
+#quiz-title, #ticket-title {
+  font-size: clamp(21px, 3vw, 27px);
+  line-height: 1.45;
+  letter-spacing: .02em;
+  text-align: left;
+  outline: none;
+}
+.quiz-kicker, .quiz-bottom, .quiz-options button, .match-notes, .legend, .match-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.quiz-kicker { color: var(--accent); padding-right: 35px; }
+.quiz-kicker b { margin-left: auto; font: 16px Georgia, serif; }
+#quiz progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border: none;
+  background: var(--line);
+  accent-color: var(--accent);
+  margin: 18px 0 25px;
+}
+#quiz progress::-webkit-progress-bar { background: transparent; }
+#quiz progress::-webkit-progress-value { background: var(--accent); }
+.quiz-options { display: grid; gap: 12px; margin-top: 24px; }
+.quiz-options button {
+  padding: 15px 18px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  line-height: 1.55;
+}
+.quiz-options button[aria-pressed=true] { border-color: var(--accent); background: var(--veil); }
+.quiz-options .icon { margin-left: auto; width: 15px; color: var(--faint); }
+.quiz-options b {
+  font: 17px/32px Georgia, serif;
+  text-align: center;
+  flex: 0 0 32px;
+  background: var(--veil);
+  border-radius: 50%;
+  color: var(--accent);
+}
+.quiz-bottom { margin-top: 22px; justify-content: space-between; color: var(--faint); text-align: right; }
+.quiz-bottom button { color: var(--accent); flex: none; font-size: 14px; }
+.quiz-bottom button:disabled { visibility: hidden; }
+.matches {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+  margin: 20px 0 15px;
+}
+.matches button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 15px 5px 9px;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.matches button[aria-pressed=true], .matches button:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--theme) 11%, transparent);
+}
+.matches .medallion {
+  width: min(79%, 86px);
+  margin-bottom: 6px;
+  outline: 2px solid var(--theme);
+  outline-offset: 3px;
+}
+.matches span:last-child { margin-top: auto; color: var(--accent); font: 16px Georgia, serif; }
+.match-copy strong, .match-notes, #quiz summary { color: var(--accent); }
+#quiz p, #ticket p { text-align: left; line-height: 1.7; color: var(--quiet); }
+.match-copy p { margin: 5px 0; }
+.match-notes { font-size: 13px; flex-wrap: wrap; gap: 2px 18px; }
+#quiz details { margin: 16px 0; padding: 12px 0; border-block: 1px solid var(--line); font-size: 14px; }
+#quiz summary { cursor: pointer; }
+#quiz details p { font-size: 13px; margin-top: 12px; }
+.legend { justify-content: center; margin: 10px 0; gap: 6px; }
+.axis {
+  display: grid;
+  grid-template-columns: 21% 19% 1fr 19%;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  min-height: 32px;
+  overflow-wrap: anywhere;
+}
+.axis span:first-of-type { text-align: right; }
+.scale { height: 2px; background: var(--line); position: relative; }
+.legend i, .scale i {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.scale i { position: absolute; transform: translate(-50%, -100%); }
+.legend i:last-of-type, .scale i + i {
+  background: transparent;
+  border: 2px solid var(--accent);
+  transform: translate(-50%, 2px);
+}
+.legend i:last-of-type { transform: none; margin-left: 12px; }
+.match-actions { flex-wrap: wrap; justify-content: center; }
+.souvenir-primary {
+  border-radius: 9px;
+  color: var(--bg);
+  background: var(--accent);
+  padding: 11px 20px;
+  font-weight: 600;
+}
+.souvenir-primary:hover { box-shadow: 0 3px 14px var(--line); }
+.souvenir-primary:disabled { opacity: .7; cursor: wait; }
+#ticket { width: min(755px, 94%); }
+.ticket-layout { display: grid; grid-template-columns: min(49%, 46dvh) 1fr; gap: 34px; align-items: center; }
+#ticket canvas { width: 100%; height: auto; border-radius: 10px; filter: drop-shadow(0 7px 12px #180c282b); }
+.ticket-form { display: grid; gap: 13px; min-width: 0; }
+.ticket-form label { margin-top: 12px; }
+.ticket-form .print-score { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 14px; }
+.print-score input { margin: 0; width: 17px; height: 17px; accent-color: var(--accent); }
+#ticket-name {
+  min-width: 0;
+  width: 100%;
+  background: var(--veil);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+@media (max-width: 800px) {
+  #quiz-open { gap: 11px; }
+  #quiz-open span { display: none; }
+}
+@media (max-width: 680px) {
+  #quiz-open { padding: 12px; gap: 7px; margin-top: 12px; }
+  #quiz-open .compass { width: 27px; }
+  #quiz-open strong { font-size: 17px; }
+  #quiz-open small { font-size: 12px; gap: 4px; }
+  #profile-ticket { padding: 5px 14px; font-size: 13px; margin-top: 9px; }
+  #quiz, #ticket { padding: 22px 18px; }
+  .quiz-options button { padding: 12px; gap: 8px; }
+  .matches { gap: 4px; }
+  .matches button { font-size: 12px; padding-inline: 3px; }
+  .matches span:last-child { font-size: 14px; }
+  .match-actions { font-size: 14px; }
+  .match-actions .souvenir-primary { padding-inline: 13px; }
+  .axis { grid-template-columns: 23% 20% 1fr 20%; font-size: 11px; }
+  #ticket { width: min(94%, 420px); }
+  .ticket-layout { display: flex; flex-direction: column; gap: 14px; }
+  #ticket canvas { width: min(78%, 33dvh); }
+  .ticket-form { width: 100%; gap: 8px; }
+  #ticket-title { font-size: 19px; margin: 0; }
+  .ticket-form label, #ticket p { margin: 0; font-size: 13px; }
+}
+@media (max-width: 400px) {
+  #quiz-open .compass { display: none; }
+  #quiz-open strong { font-size: 15px; }
+  #quiz-open small .icon { display: none; }
+}
+
 </style>
 <!-- Project code © 2026 Tegasus9 · SPDX-License-Identifier: GPL-3.0-only
                     GNU GENERAL PUBLIC LICENSE
@@ -2461,6 +2671,7 @@ Public License instead of this License.  But first, please read
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ticket-icon" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2M6 12h6m-3-3v6"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
     <symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.7a5.47 5.47 0 0 0-7.8 0l-.7.8-.8-.8a5.45 5.45 0 0 0-7.8 0c-2.2 2.3-2.1 5.7.2 8.1l7.4 7c.54.52 1.44.52 2 0l7.3-7c2.4-2.4 2.4-5.8.2-8.1Z"/></symbol>
     <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.8 9.3 14.7 10.2 24 12 14.7 13.8 13.8 14.7 12 24 10.2 14.7 9.3 13.8 0 12 9.3 10.2 10.2 9.3 12 0Z"/></symbol>
@@ -2541,6 +2752,20 @@ Public License instead of this License.  But first, please read
       </div>
     </section>
 
+    <div class="wrap quiz-entry">
+      <button id="quiz-open" aria-haspopup="dialog">
+        <svg class="compass" viewBox="0 0 52 52" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="26" cy="26" r="18"/><ellipse cx="26" cy="26" rx="26" ry="9" transform="rotate(-38 26 26)"/>
+          <path d="M26 3Q28 24 40 26Q28 28 26 49Q24 28 12 26Q24 24 26 3" fill="currentColor"/>
+          <circle cx="43" cy="11" r="2.5" fill="currentColor"/>
+        </svg>
+        <strong>灵魂共鸣测试</strong>
+        <span>12 道选择，看看你和谁最合拍</span>
+        <small><svg class="icon"><use href="#ticket-icon"/></svg>答题领票</small>
+        <svg class="icon"><use href="#arrow"/></svg>
+      </button>
+    </div>
+
     <section id="upcoming-page" class="wrap" aria-labelledby="upcoming-title" hidden>
       <div class="toolbar upcoming-bar">
         <div class="section-heading">
@@ -2588,6 +2813,8 @@ Public License instead of this License.  But first, please read
     </div>
   </footer>
 
+  <dialog id="quiz" aria-labelledby="quiz-title"></dialog>
+  <dialog id="ticket" aria-labelledby="ticket-title"></dialog>
   <dialog id="profile" aria-labelledby="profile-title"></dialog>
   <dialog id="journal" class="info" aria-labelledby="journal-title">
     <button class="round dismiss" aria-label="关闭日志"><svg class="icon"><use href="#close"/></svg></button>
@@ -2595,6 +2822,16 @@ Public License instead of this License.  But first, please read
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
+        <summary><time datetime="2026-12-27">2026.12.27</time><span>1 条更新</span></summary>
+        <article>
+          <h3>灵魂共鸣测试与观展纪念票<time datetime="2026-12-27T16:02:05+08:00">16:02:05</time></h3>
+          <ul>
+            <li>在展览大厅回答 12 道夜展情境题，查看与你最合拍的三位角色，比较六项选择。结果仅供娱乐。</li>
+            <li>从测试结果或角色档案领取纪念票，扫码可查看对应角色的线上档案。保存高清 PNG 时可选填昵称，从结果页领票还可选择是否印上共鸣度。</li>
+          </ul>
+        </article>
+      </details>
+      <details>
         <summary><time datetime="2026-12-26">2026.12.26</time><span>7 条更新</span></summary>
         <article>
           <h3>特展换人、角色专属纹样与追番书签<time datetime="2026-12-26T19:41:33+08:00">19:41:33</time></h3>
@@ -3634,6 +3871,125 @@ const stories = {
 
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "答题领票": ["Quiz & ticket","回答して発券"],
+  "票面显示共鸣度": ["Show match on ticket","共鳴度を印刷する"],
+  "你比她更喜欢给临时的灵感留点余地。": ["You leave more room for inspiration than she does.","彼女よりも、思いつきを生かす余地を残すタイプです。"],
+  "你比她更喜欢提前排好日程。": ["You prefer to plan further ahead than she does.","彼女よりも早めに予定を立てるタイプです。"],
+  "比起她，你更习惯把关心藏在行动里。": ["You’re more inclined to show you care through quiet gestures.","彼女よりも、さりげない行動で思いを伝えるタイプです。"],
+  "你比她更愿意把心里的话说出来。": ["You’re more likely to say how you feel out loud.","彼女よりも、気持ちを言葉にして伝えるタイプです。"],
+  "遇到难题时，你比她更愿意找人一起想办法。": ["You’re quicker to invite someone else into a tricky problem.","難題に出会ったとき、彼女よりも誰かと一緒に考えたいタイプです。"],
+  "碰上难题，你比她更倾向于独自钻研。": ["You’re more inclined to tackle a puzzle on your own.","彼女よりも、一人でじっくり難題に取り組むタイプです。"],
+  "面对未知，你比她更看重稳妥的退路。": ["A safe fallback matters more to you than it does to her.","彼女よりも、いざという時の備えを大切にします。"],
+  "结果还不确定时，你比她更愿意冒一次险。": ["You’re more willing to take a chance when the outcome is unclear.","先が見えないとき、彼女よりも思い切って挑戦するタイプです。"],
+  "你比她更愿意先花点时间，确认对方值得信任。": ["You take more time to check whether someone is trustworthy.","彼女よりも、相手を信頼できるか慎重に見極めます。"],
+  "面对新伙伴，你比她更愿意先给出信任。": ["You’re more willing to trust a new partner from the start.","初めて組む相手を、彼女よりも早く信頼するタイプです。"],
+  "事情突然有变，你比她更倾向于先停下来观察。": ["When things change suddenly, you’re more likely to pause and observe.","急に状況が変わると、彼女よりもまず観察することを選びます。"],
+  "事情突然有变，你比她更倾向于边做边找答案。": ["When things change suddenly, you’re more likely to learn by doing.","急に状況が変わると、彼女よりも動きながら答えを探すタイプです。"],
+  "六项差距相同": ["Equal gaps across all six traits","6項目とも差は同じ"],
+  "灵魂共鸣测试": ["Character match","心の共鳴テスト"],
+  "12 道选择，看看你和谁最合拍": ["12 choices to find your closest match","12の質問で、あなたに近い人を探そう"],
+  "领取纪念票": ["Get a ticket","記念チケットを作る"],
+  "观展纪念票": ["Souvenir ticket","来館記念チケット"],
+  "展馆要办一场夜展，你接下了筹备工作。第一晚，你会先做什么？": ["You’re planning an evening exhibition. What do you do on the first night?","夜の特別展を企画することに。初日の夜、何から始める？"],
+  "把开幕前每一天的安排写下来": ["Plan each day up to opening night.","初日までの予定を一日ずつ書き出す"],
+  "定好几个关键日期，其他留白": ["Set a few milestones and leave room to improvise.","大事な日だけ決めて、あとは空けておく"],
+  "去展厅走一圈，看看会冒出什么点子": ["Wander through the rooms and see what comes to mind.","会場をひと回りして、ひらめきを待つ"],
+  "搭档把刚画完的海报递给你。你很喜欢，怎么让对方知道？": ["Your partner shows you a poster you love. How do you let them know?","相棒が描きたてのポスターを見せてくれた。気に入ったことをどう伝える？"],
+  "当场说出最打动我的细节": ["Say exactly which detail moved me.","心をつかまれたところをその場で伝える"],
+  "散场后发条消息，好好夸一夸": ["Send a thoughtful note after we leave.","帰ってから、ゆっくり感想を送る"],
+  "把它挂在进门第一眼就能看见的地方": ["Hang it where everyone will see it first.","入口で一番目につく場所に飾る"],
+  "你负责给一件展品写介绍，迟迟想不到开头。你会……": ["You’re stuck on the opening line of an exhibit label. What helps?","展示解説の書き出しが決まらない。どうする？"],
+  "找几个人围坐下来，一起想第一句": ["Get a few people together to write it with me.","みんなで集まって一行目を考える"],
+  "问搭档一个问题，带着答案自己写": ["Ask my partner one question, then write alone.","相棒に一つだけ質問して、自分で書く"],
+  "关掉消息提醒，独自多写几个版本": ["Mute notifications and draft a few versions alone.","通知を切り、一人で何通りか書いてみる"],
+  "有人提议把朗读会搬到露台，天气预报说可能下雨。你倾向于……": ["Someone suggests a terrace reading. There’s a chance of rain. What’s your call?","朗読会をテラスで開く案が出た。雨が降るかもしれない。どうする？"],
+  "留在室内，保证每个人都能听完": ["Stay inside so everyone can hear the whole reading.","最後まで聞けるように屋内にする"],
+  "两处都布置好，临场再决定": ["Set up both spaces and decide on the day.","両方準備して当日決める"],
+  "选露台，值得为夜空赌一次": ["Take a chance on a night under the stars.","星空に賭けてテラスを選ぶ"],
+  "新来的志愿者想负责迎宾，你会怎么安排？": ["A new volunteer wants to greet guests. How do you get them started?","初参加のスタッフが受付を希望している。どう任せる？"],
+  "讲清要点，请对方直接接手": ["Explain the essentials and hand it over.","要点を伝え、最初から任せる"],
+  "一起接待前几位，再交给对方": ["Welcome the first few guests together.","最初の数人は一緒に迎える"],
+  "先看看对方如何处理几个模拟情境": ["Run through a few practice situations first.","いくつかの場面を想定して対応を見せてもらう"],
+  "试灯时，玻璃上有一片刺眼的反光。你会先……": ["A glare appears on the glass during a lighting check. Your first move?","照明テストでガラスに光が反射した。最初に何をする？"],
+  "挪动灯架，试到反光消失": ["Move the stand until the glare disappears.","反射が消えるまで照明を動かす"],
+  "试调一盏灯，再推算其他灯的角度": ["Adjust one light, then work out the other angles.","一灯だけ調整し、ほかの角度を考える"],
+  "沿着反光找出光源，画出光路": ["Trace the reflection and sketch the light path.","光源を突き止め、光の道筋を描く"],
+  "闭馆后只有一小时可以逛老街。你会怎么过？": ["You have an hour in the old town after closing. How do you spend it?","閉館後、古い街並みを歩けるのは一時間だけ。どう過ごす？"],
+  "顺着最吸引我的小巷走": ["Follow whichever alley catches my eye.","気になる路地に入ってみる"],
+  "挑一家想去的店，路上随意逛逛": ["Pick one shop and wander on the way there.","行きたい店を一軒決めて寄り道する"],
+  "排好路线，把想看的几处都串起来": ["Map a route that fits in each place on my list.","行きたい場所を回れる道順を組む"],
+  "一位朋友紧张得睡不着，明天是她第一次做导览。你会……": ["A friend can’t sleep before her first guided tour. What do you do?","初めてのガイドを明日に控え、友人が緊張で眠れない。どうする？"],
+  "悄悄整理一张提示卡放进她的包里": ["Slip a cue card into her bag.","そっとメモを作ってかばんに入れる"],
+  "陪她走一遍流程，顺便聊聊": ["Talk as we rehearse the tour together.","話しながら一緒に予行練習をする"],
+  "告诉她我为什么相信她能做好": ["Tell her why I believe in her.","きっとうまくいくと思う理由を伝える"],
+  "你有半天空闲，可以自由布置一间小展室。最想怎么做？": ["You have half a day to decorate a small gallery. What sounds best?","半日だけ、小さな展示室を自由に飾れる。どうしたい？"],
+  "从构思到挂画都由我一手包办": ["Do everything myself, from concept to hanging.","構想から飾りつけまで自分でやりたい"],
+  "和搭档平分展墙，各自发挥": ["Split the walls with a partner and work separately.","壁を半分ずつ分けて、各自で飾りたい"],
+  "找几个人一起搭，让大家的想法碰一碰": ["Build it together and let our ideas mingle.","何人かでアイデアを出し合いながら作りたい"],
+  "开场前有人送来一段全新的投影，来不及完整彩排了。你会……": ["A new projection arrives too late for a full rehearsal. What do you do?","開演直前に新しい映像が届いた。通し稽古はもうできない。どうする？"],
+  "把首映留给今晚的观众": ["Let tonight’s audience see the premiere.","今夜の観客に初披露する"],
+  "只播放已经试过的片段": ["Show just the part we’ve tested.","確認できた部分だけ流す"],
+  "留到下次，按原方案开场": ["Save it for next time and stick to the plan.","次回に取っておき、予定どおり始める"],
+  "陌生访客说认出了老照片里的街道。你会怎样对待这条线索？": ["A visitor recognizes the street in an old photo. What do you do with the lead?","初対面の来館者が古い写真の通りを知っているという。その情報をどう扱う？"],
+  "先对照旧地图，再决定是否采纳": ["Check old maps before accepting it.","古地図と照らし合わせてから判断する"],
+  "暂时记下，等另一位知情人印证": ["Note it down and wait for a second account.","ひとまず記録し、別の証言を待つ"],
+  "相信这段回忆，请对方带我去看看": ["Take their word for it and ask for a tour.","その記憶を信じ、現地を案内してもらう"],
+  "夜展结束，出口处排起了长队。你会先做什么？": ["The exhibition ends and a queue forms at the exit. What do you do first?","夜の展示が終わり、出口に長い列ができた。まず何をする？"],
+  "观察队伍在哪里停下，弄清原因": ["Watch where the line stalls to find the cause.","列がどこで止まるか観察し、原因を探る"],
+  "试着分出一列，观察速度变化": ["Try splitting the line and watch the pace.","列を一つ増やし、進み方の変化を見る"],
+  "走到队伍前面，马上帮忙引导": ["Step up front and start directing people.","先頭に行き、すぐに誘導を手伝う"],
+  "规划": ["Planning","計画"],
+  "随性探索": ["Explore freely","流れに任せる"],
+  "安排周全": ["Plan ahead","綿密に計画"],
+  "情感表达": ["Affection","気持ちの表現"],
+  "默默关照": ["Quiet gestures","そっと支える"],
+  "直说心意": ["Open words","言葉で伝える"],
+  "独立性": ["Independence","自立性"],
+  "一起完成": ["Collaborate","協力する"],
+  "独立完成": ["Work alone","一人で進める"],
+  "风险偏好": ["Risk","リスク"],
+  "稳妥为先": ["Play it safe","安全を優先"],
+  "愿意冒险": ["Take a chance","挑戦する"],
+  "信任方式": ["Trust","信頼"],
+  "先求证": ["Verify first","確かめてから"],
+  "先相信": ["Trust first","まず信じる"],
+  "行动风格": ["Action","行動"],
+  "先观察": ["Observe first","まず観察"],
+  "先动手": ["Try first","まず試す"],
+  "愿你奔赴的每个明天，都有人在等你。": ["May someone be waiting in every tomorrow you run toward.","駆けていく明日の先で、誰かが待っていますように。"],
+  "把今天的疑问，留给明天的实验。": ["Save today’s question for tomorrow’s experiment.","今日の疑問を、明日の実験へ。"],
+  "愿你也能安心地向别人伸出手。": ["May you feel safe reaching for a hand, too.","あなたも安心して誰かの手を取れますように。"],
+  "偶尔把心意交给一句笨拙的真话。": ["Let one clumsy, honest sentence speak for you.","たまには不器用な本音に、気持ちを託して。"],
+  "愿每一处细节，都把你带近真相。": ["May every detail bring the truth a little closer.","一つひとつの手がかりが、真実に近づけてくれますように。"],
+  "回家的路上，别忘了抬头看看晚霞。": ["Remember to look up at the sunset on your way home.","帰り道には、夕焼けを見上げて。"],
+  "愿散落的碎片，拼出意想不到的风景。": ["May scattered pieces reveal an unexpected view.","散らばった欠片が、思いがけない景色になりますように。"],
+  "下一阵风，会把书页翻到哪一座城？": ["Which city will the next breeze turn the page to?","次の風がページをめくると、どの街が現れるだろう。"],
+  "愿你吹出的第一个音，就让人认出你。": ["May your very first note sound unmistakably like you.","最初の一音から、あなたらしさが響きますように。"],
+  "世界再嘈杂，也听一听自己的回声。": ["In a noisy world, listen for your own echo.","騒がしい世界でも、自分のこだまに耳を澄ませて。"],
+  "把目标写在纸上，也为同行的人留个位置。": ["Write down your goal. Leave room for company.","目標を書いたら、仲間のための余白も残して。"],
+  "愿你留给别人的温柔，也有一份给自己。": ["Save a little of the kindness you give others for yourself.","誰かに向ける優しさを、少しだけ自分にも。"],
+  "上一题": ["Back","前の質問"],
+  "仅供娱乐 · 答案只在本页使用": ["Just for fun · Answers stay on this page","お楽しみ用・回答はこのページ内のみ"],
+  "你的共鸣角色": ["Your matches","あなたと響き合う人"],
+  "共鸣度": ["Match","共鳴度"],
+  "最接近": ["Closest","一番近い"],
+  "差异最大": ["Furthest apart","一番違う"],
+  "六项选择完全一致": ["All six traits match","6項目すべて一致"],
+  "查看六项对照与计分方式": ["See all six traits and scoring","6項目の比較と採点方法"],
+  "每项由两道题合计，左右两端为 0 和 4。六项差值的绝对值相加，每相差 1 分就从 100% 扣去 1/24 的总分，最后四舍五入。同分时先看完全一致的项数，再按图鉴原顺序排列。角色分值来自馆内解读，结果仅供娱乐。": ["Two choices place you on each scale from 0 (left) to 4 (right). Each point of difference costs 1/24 of the full score. We round the final percentage. Ties favor more exact matches, then gallery order. Character scores reflect our reading. Just for fun.","各項目は2問で左端の0から右端の4まで。差の絶対値を合計し、1点につき満点の24分の1を引いて最後に四捨五入します。同点なら完全一致の項目数、次に図鑑の掲載順で決まります。人物の数値は当館の解釈です。気軽にお楽しみください。"],
+  "重新测试": ["Retake","もう一度"],
+  "你": ["You","あなた"],
+  "她": ["Her","相手"],
+  "昵称（选填）": ["Nickname (optional)","ニックネーム（任意）"],
+  "匿名观众": ["Guest","ゲスト"],
+  "扫码领同款纪念票": ["Scan to get yours","スキャンでおそろいの一枚を"],
+  "朋友也想领同款？扫码打开角色档案，点「领取纪念票」就行。昵称留空可匿名，链接里不含昵称或测试结果。": ["Want a matching ticket? Scan the code and tap “Get a ticket” on the character’s profile. Leave the nickname blank to stay anonymous. The link includes no nickname or quiz results.","おそろいの一枚がほしい？ QRコードで人物紹介を開いて「記念チケットを作る」をタップ。ニックネームは空欄なら匿名です。リンクに名前やテスト結果は含まれません。"],
+  "保存高清 PNG": ["Save HD PNG","高画質PNGを保存"],
+  "票面准备中…": ["Preparing your ticket…","チケットを作成中…"],
+  "票面生成失败，请重新打开。": ["Couldn’t create the ticket. Close and try again.","作成できませんでした。もう一度開いてください。"],
+  "灵魂共鸣测试与观展纪念票": ["Character matches and souvenir tickets","心の共鳴テストと来館記念チケット"],
+  "在展览大厅回答 12 道夜展情境题，查看与你最合拍的三位角色，比较六项选择。结果仅供娱乐。": ["Make 12 choices on opening night, meet your three closest matches and compare six traits. Just for fun.","展示室で夜の特別展をめぐる12問に答えると、あなたに近い3人と6項目を比較できます。お楽しみ用です。"],
+  "从测试结果或角色档案领取纪念票，扫码可查看对应角色的线上档案。保存高清 PNG 时可选填昵称，从结果页领票还可选择是否印上共鸣度。": ["Get a ticket from the quiz or a profile. Scan the code to open the character’s online profile. Save a high-resolution PNG with an optional nickname and, for quiz tickets, an optional match percentage.","結果画面や人物紹介から記念チケットを作れます。QRコードでそのキャラクターの紹介ページが開きます。高画質PNGにはニックネームを、結果画面からなら共鳴度もお好みで入れられます。"],
   "刷新三语展示图": ["New screenshots in all three languages","3言語のスクリーンショットを更新"],
   "调整窄屏搜索提示，更新三语 README 的九张展示图。新增截图脚本，保存前检查页面宽度和剧情收起状态。": ["Shortened search hints on narrow screens and refreshed nine README screenshots. The new capture script checks for horizontal overflow and exposed spoilers before saving.","狭い画面の検索欄に短い案内を表示し、3言語のREADMEの画像9枚を更新しました。新しい撮影スクリプトは保存前に横幅のはみ出しとあらすじの非表示を確認します。"],
   "特展换人、角色专属纹样与追番书签": ["Spotlight portraits, illustrated profiles and episode bookmarks","特集の切り替え、人物ごとの装飾と視聴しおり"],
@@ -4813,6 +5169,126 @@ const profileBackdrop = (() => {
 
 "use strict";
 
+// 每一轴从左到右为 0～4。前后半场各问一次，选项方向相反。
+const resonance = (() => {
+  const axes = [
+    ["规划","随性探索","安排周全"],
+    ["情感表达","默默关照","直说心意"],
+    ["独立性","一起完成","独立完成"],
+    ["风险偏好","稳妥为先","愿意冒险"],
+    ["信任方式","先求证","先相信"],
+    ["行动风格","先观察","先动手"]
+  ];
+  // 每一项依次描述观众低于、高于角色时的差别。
+  const differences = [
+    ["你比她更喜欢给临时的灵感留点余地。","你比她更喜欢提前排好日程。"],
+    ["比起她，你更习惯把关心藏在行动里。","你比她更愿意把心里的话说出来。"],
+    ["遇到难题时，你比她更愿意找人一起想办法。","碰上难题，你比她更倾向于独自钻研。"],
+    ["面对未知，你比她更看重稳妥的退路。","结果还不确定时，你比她更愿意冒一次险。"],
+    ["你比她更愿意先花点时间，确认对方值得信任。","面对新伙伴，你比她更愿意先给出信任。"],
+    ["事情突然有变，你比她更倾向于先停下来观察。","事情突然有变，你比她更倾向于边做边找答案。"]
+  ];
+  const scenes = [
+    ["展馆要办一场夜展，你接下了筹备工作。第一晚，你会先做什么？","把开幕前每一天的安排写下来","定好几个关键日期，其他留白","去展厅走一圈，看看会冒出什么点子"],
+    ["搭档把刚画完的海报递给你。你很喜欢，怎么让对方知道？","当场说出最打动我的细节","散场后发条消息，好好夸一夸","把它挂在进门第一眼就能看见的地方"],
+    ["你负责给一件展品写介绍，迟迟想不到开头。你会……","找几个人围坐下来，一起想第一句","问搭档一个问题，带着答案自己写","关掉消息提醒，独自多写几个版本"],
+    ["有人提议把朗读会搬到露台，天气预报说可能下雨。你倾向于……","留在室内，保证每个人都能听完","两处都布置好，临场再决定","选露台，值得为夜空赌一次"],
+    ["新来的志愿者想负责迎宾，你会怎么安排？","讲清要点，请对方直接接手","一起接待前几位，再交给对方","先看看对方如何处理几个模拟情境"],
+    ["试灯时，玻璃上有一片刺眼的反光。你会先……","挪动灯架，试到反光消失","试调一盏灯，再推算其他灯的角度","沿着反光找出光源，画出光路"],
+    ["闭馆后只有一小时可以逛老街。你会怎么过？","顺着最吸引我的小巷走","挑一家想去的店，路上随意逛逛","排好路线，把想看的几处都串起来"],
+    ["一位朋友紧张得睡不着，明天是她第一次做导览。你会……","悄悄整理一张提示卡放进她的包里","陪她走一遍流程，顺便聊聊","告诉她我为什么相信她能做好"],
+    ["你有半天空闲，可以自由布置一间小展室。最想怎么做？","从构思到挂画都由我一手包办","和搭档平分展墙，各自发挥","找几个人一起搭，让大家的想法碰一碰"],
+    ["开场前有人送来一段全新的投影，来不及完整彩排了。你会……","把首映留给今晚的观众","只播放已经试过的片段","留到下次，按原方案开场"],
+    ["陌生访客说认出了老照片里的街道。你会怎样对待这条线索？","先对照旧地图，再决定是否采纳","暂时记下，等另一位知情人印证","相信这段回忆，请对方带我去看看"],
+    ["夜展结束，出口处排起了长队。你会先做什么？","观察队伍在哪里停下，弄清原因","试着分出一列，观察速度变化","走到队伍前面，马上帮忙引导"]
+  ];
+  // 角色档案的「INTJ 解读」是策展打分依据。每行依次为六轴和票面寄语。
+  const profiles = {
+    homura: { point: [4, 0, 4, 3, 0, 3], wish: "愿你奔赴的每个明天，都有人在等你。" },
+    kurisu: { point: [2, 3, 2, 2, 3, 3], wish: "把今天的疑问，留给明天的实验。" },
+    yukino: { point: [3, 3, 3, 1, 2, 1], wish: "愿你也能安心地向别人伸出手。" },
+    kaguya: { point: [4, 1, 3, 1, 1, 0], wish: "偶尔把心意交给一句笨拙的真话。" },
+    kyoko: { point: [3, 1, 4, 0, 0, 1], wish: "愿每一处细节，都把你带近真相。" },
+    ai: { point: [3, 1, 3, 0, 1, 0], wish: "回家的路上，别忘了抬头看看晚霞。" },
+    victorique: { point: [1, 2, 3, 1, 2, 0], wish: "愿散落的碎片，拼出意想不到的风景。" },
+    elaina: { point: [1, 1, 3, 2, 2, 0], wish: "下一阵风，会把书页翻到哪一座城？" },
+    reina: { point: [3, 4, 4, 3, 2, 3], wish: "愿你吹出的第一个音，就让人认出你。" },
+    motoko: { point: [3, 2, 2, 4, 1, 4], wish: "世界再嘈杂，也听一听自己的回声。" },
+    suzune: { point: [4, 1, 4, 1, 1, 1], wish: "把目标写在纸上，也为同行的人留个位置。" },
+    shinobu: { point: [4, 1, 2, 2, 1, 2], wish: "愿你留给别人的温柔，也有一份给自己。" }
+  };
+  const descending = [true, true, false, false, true, true];
+  function match(answers, roster) {
+    const point = axes.map((_, i) => {
+      const diff = answers[i] - answers[i + axes.length];
+      return 2 + (descending[i] ? -diff : diff);
+    });
+    return roster.map((character, index) => {
+      const other = profiles[character.id].point;
+      const gaps = point.map((n, i) => Math.abs(n - other[i]));
+      const distance = gaps.reduce((sum, n) => sum + n, 0);
+      const exact = gaps.filter(d => !d).length;
+      const score = Math.round(100 * (1 - distance / (4 * axes.length)));
+      return { character, index, point, other, gaps, distance, exact, score };
+    }).sort((a, b) => a.distance - b.distance || b.exact - a.exact || a.index - b.index);
+  }
+  return { axes, scenes, profiles, match, differences };
+})();
+
+// 由 scripts/ticket-codes.py 生成 · https://tegasus9.github.io/intj-cherrywine-archive/#profile/<id>
+const ticketCodes = {
+  "homura": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/ie3P4BBc6fQQC6gkgugF0lkRdALrrja6AQVepUEA/qqqv4AAWKdAADTH4S7ACIsZ1pANIY+lyAJL6SGMAijXdtIB+ag1XwC/ku/9AGpbanKADLITbiALHZgowAy7gg9YAMJT4+ACGp43VACA7dnFANqCVFSAPjMPWsAs6xU/AAATC1EQD+iMKvAEE3skTALp29vmAXUFiHsAuiRIX4BBenrgAD+uqydAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "kurisu": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/ie3P4BBc6fQQC6gkgugF0lkRdALrrja6AQVWpUEA/qqqv4AAWadAADTH4S7AGqvZ1pAC+c+lyAKL6SGMA+zXdtIB8aQ1XwCqlO/9ABKqanKAP6oTbiAPJVgowAozog9YBmVT4+AArB43VACoLdnFAO5CVFSANKIPWsAvgxU/AAAfS1EQD+ysKvAEEXskTALp29vmAXVFiHsAumRIX4BBWnrgAD+2qydAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "yukino": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/kQ5P4BBb9YQQC6c48ugF1rqddALouka6AQVC1EEA/qqqv4AABdaAAD77kPVAEAhX7nAIZb5i0AdLmOaQAblZTjABW9nyQwC25SjhABxFUpEAJevUckAdBJ80sAk3muzQA6WU/5ACylkrJAGhGTpLAKdnSCUASkQTKwAty/a/IAAYlzHQD+/wWrAEE5isdALrx6vgAXWZ+bwAuofGZwBBVgsnAD+62uBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "kaguya": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/ie3P4BBc6fQQC6gkgugF0lkRdALrrja6AQVWpUEA/qqqv4AAWadAADTH4S7AARuZ1pAHae+lyAPD6SGMAhzXdtIBuSA1XwCPNu/9ACSLanKAIuoTbiADkZgowASrgg9YBYBT4+AD/B43VABYpdnFAOPmVFSANgIPWsAk+xU/AAAbC1EQD+iMKvAEE3skTALpW9vmAXVFiHsAuiRIX4BBSnrgAD+uqydAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "kyoko": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/iw5P4BBU9YQQC6C48ugF13qddALpEka6AQW61EEA/qqqv4AAOdaAAD71kPVAABXX7nAH8h5i0AZgWOaQAhm5TjAAU4nyQwBCXyjhAGzJUpEAC/XUckAYpZ80sA80WuzQAadU/5ABOLkrJAGTSTpLALu/SCUARvkTKwAlvHa/IAARlzHQD+hwWrAEE2iseALrL6vgAXUB+bwAurnGZwBBeQsnAD+8WuBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "ai": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/hqfP4BBLJAQQC64qWugF1TLRdALrYnS6AQVnHEEA/qqqv4AATEtAAC+XkI+ADCOX5tAKLp4EsANlGXd8AmjBCzAAuZBqQwD6nehjAFg43z8ADcJediAUkh9u0AIq3MOwB0W0KvgD2JlLNgFCJeNNAKI3TF8AShPXC0AmkRA/YAAchxFQD+Tc2qAEFgX8dALruQvyAXWh95cAurWjsABBFo43AD+vkO1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "victorique": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/ie3P4BBc6fQQC6gkgugF0lkRdALrtja6AQVSpUEA/qqqv4AAWKdAADTH4S7AEKsZ1pADKe+lyAFL6SGMA6zXdtIAs6A1XwAeVO/9AFCLanKAL+ITbiAXiZgowA3tgg9YAmpD4+AByj43VADBodnFAOagVFSAKnYPWsAk6xU/AAAVS1EQD+9MKvAEE+skTALpg9viAXV1iHsAukJIX4BBaXrgAD+1qydAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "elaina": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/ie3P4BBc6fQQC6gkgugF0lkRdALrvja6AQVapUEA/qqqv4AAWadAADTH4S7ABLsZ1pAHKc+lyALD+SGMARzXdtIBQiA1XwDLMO/9ADCbanKAE9ITbiASMVgowA1log9YBsFT4+ABep43VAADIdnFAMugVFSAJpMPWsAj6xU/AAATC1EQD+qMKvAEEnskTALpW9vmAXVFiHsAukRIX4BBenrgAD+2qydAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "reina": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/iw5P4BBU9YQQC6C48ugF13qddALpCka6AQW61EEA/qqqv4AAONaAAD71kPVAFhUX7nAAYj5i0ATgWOaQADm5TjAAkwnyQwDC2SjhAArZUpEAPfXUckAaOZ80sAr8euzQB21E/5ACTbkrJAGoATpLAJeZSCUARNkTKwAtlHa/IAARlzHQD+5wWrAEEmiseALqr6vgAXWB+bwAurnGZwBBSQsnAD+sWuBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "motoko": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/kQ5P4BBb9YQQC6c48ugF1rqddALoska6AQVG1EEA/qqqv4AABdaAAD77kPVABiiX7nAGPf5i0ADHmOaQAjtZTjAA2tXyQwDmQyjhAFSEUpEAMKvUckACJJ80sA7r+uzQAmGU/5ABGVkrJAF7GTpLAKIlSCUARiUTKwAjy/a/IAAQlzHQD+nwWrAEEpisdALrR6vgAXWZ+bwAuofGZwBBRgsnAD+y2uBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "suzune": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/kQ5P4BBb9YQQC6c48ugF1rqddALoqka6AQVK1EEA/qqqv4AABdaAAD77kPVAFohX7nAEfb5i0AGjmOaQAP9ZTjAAEl3yQwC+hSjhADokUpEAKbvUckAKkF80sAmjuuzQB8uU/5ADitkrJAHrWTpLAI/HSCUATMQTKwAkm/a/IAAYFzHQD+uwWrAEEJisdALrR6vgAXWZ+bwAuqfGZwBBVgsnAD+i2uBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ],
+  "shinobu": [
+    41,
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAA/iw5P4BBU9YQQC6C48ugF13qddALpCka6AQW61EEA/qqqv4AAOdaAAD71kPVAAAWX7nADeh5i0AegSOaQAhm5TjAAC4nyQwAaeSjhAFSZUpEAJu3UckASjZ80sAjseuzQAAxE/5ABOLkrJAGTiTpLALsfSCUAWMkTKwAl1fa/IAAVFzHQD+5QWrAEEUisfALrv6vgAXWF+bwAuvvGZwBBaQsnAD+2WuBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  ]
+};
+
+"use strict";
+
 const $ = selector => document.querySelector(selector);
 const themeToggle = $("#theme-toggle");
 function syncTheme() {
@@ -4871,7 +5347,7 @@ const profile = $("#profile");
 const about = $("#about");
 const journal = $("#journal");
 const sourceDialog = $("#sources");
-const infoDialogs = [about, journal, sourceDialog];
+const infoDialogs = [about, journal, sourceDialog, $("#quiz"), $("#ticket")];
 const query = $("#query");
 const sort = $("#sort-by");
 const storageKey = "intj-gallery.favorites.v1";
@@ -5717,6 +6193,7 @@ function showProfile(c, sequence, panel = "bio") {
           <span class="theme-color">${tr("主题色")} <code>${c.themeColor}</code></span>
           <span class="color-source">${externalLink(c.colorSource, tr("取色来源 · 可能剧透"))}</span>
         </div>
+        <button id="profile-ticket" aria-haspopup="dialog">${icon("ticket-icon")}${tr("领取纪念票")}</button>
       </div>
       <section class="details">
         <div class="identity">
@@ -5782,7 +6259,7 @@ function showProfile(c, sequence, panel = "bio") {
 }
 
 function step(delta) {
-  if (infoDialogs.some(dialog => dialog.open)) return;
+  if (infoDialogs.some(dialog => dialog.open && dialog.contains(document.activeElement))) return;
   if (profile.open) {
     if (viewed.length > 1) {
       const next = viewed[(viewed.indexOf(currentProfile) + delta + viewed.length) % viewed.length];
@@ -5941,6 +6418,282 @@ $("#track").innerHTML = featured.map((item, i) =>
 renderSlide();
 navigate();
 checkVersion();
+
+"use strict";
+
+(() => {
+  const quiz = $("#quiz");
+  const ticket = $("#ticket");
+  const { scenes, axes, match, profiles } = resonance;
+  const answers = [];
+  let matches = [];
+  const close = () => `<button class="round dismiss" aria-label="${tr("关闭")}">${icon("close")}</button>`;
+  const note = tr("仅供娱乐 · 答案只在本页使用");
+  const method = tr("每项由两道题合计，左右两端为 0 和 4。六项差值的绝对值相加，每相差 1 分就从 100% 扣去 1/24 的总分，最后四舍五入。同分时先看完全一致的项数，再按图鉴原顺序排列。角色分值来自馆内解读，结果仅供娱乐。");
+
+  function display(html) {
+    quiz.innerHTML = close() + html;
+    if (!quiz.open) quiz.showModal();
+    quiz.scrollTop = 0;
+    $("#quiz-title").focus({preventScroll: true});
+  }
+
+  function ask(i) {
+    const [title, ...options] = scenes[i];
+    display(`
+      <div class="quiz-kicker">${icon("spark")} ${tr("灵魂共鸣测试")} <b>${pad(i+1)} / ${scenes.length}</b></div>
+      <progress value="${i+1}" max="${scenes.length}" aria-label="${tr("灵魂共鸣测试")}"></progress>
+      <h2 id="quiz-title" tabindex="-1">${tr(title)}</h2>
+      <div class="quiz-options">${options.map((option, n) => `
+        <button aria-pressed="${answers[i] === n}"><b>${"ABC"[n]}</b>${tr(option)}${icon("chevron")}</button>`).join("")}
+      </div>
+      <div class="quiz-bottom">
+        <button id="quiz-back" ${i ? "" : "disabled"}>← ${tr("上一题")}</button>
+        <small>${note}</small>
+      </div>`);
+    $("#quiz-back").onclick = () => ask(i - 1);
+    quiz.querySelectorAll(".quiz-options button").forEach((button, n) => {
+      button.onclick = () => {
+        answers[i] = n;
+        if (i + 1 < scenes.length) ask(i + 1);
+        else results(match(answers, characters).slice(0, 3));
+      };
+    });
+  }
+
+  function results(top) {
+    matches = top;
+    display(`
+      <h2 id="quiz-title" tabindex="-1">${tr("你的共鸣角色")}</h2>
+      <div class="matches">${top.map(({character: c, score}, i) => `
+        <button style="${characterTheme(c)}" aria-controls="match-info">
+          ${medallion(c)}<b>${c.name}</b><span>${pad(i+1)} · ${score}%</span>
+        </button>`).join("")}
+      </div>
+      <div id="match-info" aria-live="polite"></div>
+      <div class="quiz-bottom"><button id="quiz-reset">↻ ${tr("重新测试")}</button><small>${note}</small></div>`);
+    const tabs = [...quiz.querySelectorAll(".matches button")];
+    function select(i) {
+      tabs.forEach((b, n) => b.setAttribute("aria-pressed", String(i === n)));
+      const { character: c, gaps, point, other, score } = top[i];
+      const near = gaps.indexOf(Math.min(...gaps));
+      const far = gaps.lastIndexOf(Math.max(...gaps));
+      const comparison = tr(resonance.differences[far][Number(point[far] > other[far])]);
+      const axis = n => `<div class="axis">
+        <b>${tr(axes[n][0])}</b>
+        <span>${tr(axes[n][1])}</span>
+        <div class="scale" role="img" aria-label="${tr("你")} ${point[n]} / 4 · ${tr("她")} ${other[n]} / 4">
+          <i style="left:${point[n]*25}%"></i><i style="left:${other[n]*25}%"></i>
+        </div><span>${tr(axes[n][2])}</span></div>`;
+      $("#match-info").innerHTML = `
+        <div class="match-copy">
+          <strong>${tr("共鸣度")} ${score}%</strong>
+          <p>${c.reading} ${gaps[far] ? comparison : ""}</p>
+          <div class="match-notes">${gaps[far] === 0 ? tr("六项选择完全一致") : gaps[near] === gaps[far] ? tr("六项差距相同") :
+            `<span>${tr("最接近")} · ${tr(axes[near][0])}</span><span>${tr("差异最大")} · ${tr(axes[far][0])}</span>`}</div>
+        </div>
+        <details>
+          <summary>${tr("查看六项对照与计分方式")}</summary>
+          <div class="legend"><i></i>${tr("你")} <i></i>${c.name}</div>
+          ${axes.map((_, n) => axis(n)).join("")}
+          <p>${method}</p>
+        </details>
+        <div class="match-actions">
+          <button class="souvenir-primary" id="match-ticket">${icon("ticket-icon")}${tr("领取纪念票")}</button>
+          <button data-id="${c.id}">${tr("查看档案")} ${icon("arrow")}</button>
+        </div>`;
+      $("#match-ticket").onclick = () => openTicket(c, score);
+    }
+    tabs.forEach((tab, i) => tab.onclick = () => select(i));
+    select(0);
+    $("#quiz-reset").onclick = () => { answers.length = 0; matches = []; ask(0); };
+  }
+
+  // 关闭后可从大厅继续。刷新时丢弃答题数据，不写入网址、书签或本地存储。
+  $("#quiz-open").onclick = () => quiz.childElementCount ? quiz.showModal() : ask(0);
+  profile.addEventListener("click", e => {
+    if (!e.target.closest("#profile-ticket")) return;
+    const result = quiz.open && matches.find(item => item.character === currentProfile);
+    openTicket(currentProfile, result?.score);
+  });
+  profile.addEventListener("close", () => { if (ticket.open) ticket.close(); });
+
+  let localPortraits;
+  async function portraitURL(id) {
+    if (location.protocol !== "file:" || window.inlineArt) return artwork(id);
+    localPortraits ??= new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "dist/portraits.js?v=" + build.version;
+      script.onload = () => resolve(window.ticketPortraits);
+      script.onerror = () => { localPortraits = null; reject(new Error(script.src)); };
+      document.head.append(script);
+    });
+    return (await localPortraits)[id];
+  }
+
+  async function picture(src) {
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    return image;
+  }
+
+  // 二维码预先编码，只包含固定的公开档案地址。每格按整数像素绘制，留白也在矩阵内。
+  const scanHint = tr("扫码领同款纪念票");
+  function drawCode(ctx, id, centerX, centerY) {
+    const [width, encoded] = ticketCodes[id];
+    const bits = atob(encoded);
+    const unit = Math.floor(250 / width);
+    const size = width * unit;
+    const x = centerX - Math.floor(size / 2), y = centerY - Math.floor(size / 2);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(x, y, size, size);
+    ctx.fillStyle = "#161021";
+    for (let i = 0; i < width * width; i++) {
+      if (bits.charCodeAt(i >> 3) & (128 >> (i % 8))) {
+        ctx.fillRect(x + (i % width) * unit, y + Math.floor(i / width) * unit, unit, unit);
+      }
+    }
+  }
+
+  async function makeTicket(canvas, c) {
+    const motif = profileBackdrop(c.id).top.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" color="#ffe6b1" ');
+    const [portrait, pattern] = await Promise.all([
+      portraitURL(c.id).then(picture),
+      picture("data:image/svg+xml;charset=utf-8," + encodeURIComponent(motif)),
+      document.fonts.load('600 72px "Gallery Song"', c.name)
+    ]);
+    const now = new Date();
+    const date = [now.getFullYear(), pad(now.getMonth()+1), pad(now.getDate())].join(".");
+    const number = pad(characters.indexOf(c)+1) + "–" + date.replaceAll(".", "") + "–" + pad(now.getHours()) + pad(now.getMinutes());
+    const ctx = canvas.getContext("2d");
+    const cream = "#fff8ea", gold = "#ebcf98", ink = "#281d36";
+    const serif = '"Gallery Song", Georgia, "Yu Mincho", SimSun, serif';
+    const font = 'system-ui, "Microsoft YaHei", sans-serif';
+    function text(value, x, y, size, color, family = font, width = 900, align = "center") {
+      ctx.font = `${family === serif ? 600 : 500} ${size}px ${family}`;
+      ctx.fillStyle = color;
+      ctx.textAlign = align;
+      ctx.fillText(value, x, y, width);
+    }
+    function ring(r, color, weight) {
+      ctx.beginPath();
+      ctx.arc(540, 564, r, 0, Math.PI * 2);
+      ctx.lineWidth = weight;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
+
+    const light = ctx.createRadialGradient(540, 505, 170, 540, 505, 775);
+    light.addColorStop(0, c.themeColor);
+    light.addColorStop(1, "#161020");
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, 1080, 1240);
+    ctx.fillStyle = "#120c216b";
+    ctx.fillRect(0, 0, 1080, 1240);
+    ctx.globalAlpha = .48;
+    ctx.drawImage(pattern, 0, 0, 1080, 1080);
+    ctx.globalAlpha = 1;
+    const shade = ctx.createLinearGradient(0, 0, 0, 330);
+    shade.addColorStop(0, "#130e23e6");
+    shade.addColorStop(1, "#130e2300");
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, 1080, 330);
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(31, 31, 1018, 1558);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(43, 43, 994, 1534);
+    text("C H E R R Y W I N E    A R C H I V E", 540, 117, 37, gold, "Georgia");
+    text(tr("观展纪念票") + "   ✦   INTJ", 540, 179, 32, cream);
+    ring(329, gold, 2);
+    ring(310, c.themeColor, 18);
+    ring(304, cream, 4);
+    ctx.save();
+    ctx.clip();
+    const w = 608 * 1.58, h = w * portrait.height / portrait.width;
+    ctx.drawImage(portrait, 540 - w/2, 564 - h*.38, w, h);
+    ctx.restore();
+    text(c.name, 540, 1001, 82, cream, serif, 882);
+    text(lang === "en" ? c.jp : c.roman.toUpperCase(), 540, 1064, 35, gold, "Georgia");
+    text(tr(profiles[c.id].wish), 540, 1161, 40, cream);
+    ctx.fillStyle = "#fff5df";
+    ctx.fillRect(0, 1240, 1080, 380);
+    ctx.fillStyle = c.themeColor;
+    ctx.fillRect(0, 1592, 1080, 28);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#98734a";
+    ctx.setLineDash([14, 14]);
+    ctx.beginPath();
+    ctx.moveTo(0, 1240);
+    ctx.lineTo(1080, 1240);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalCompositeOperation = "destination-out";
+    for (const x of [0, 1080]) {
+      ctx.beginPath();
+      ctx.arc(x, 1240, 36, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+    const codeX = 866;
+    drawCode(ctx, c.id, codeX, 1390);
+    text(scanHint, codeX, 1562, 36, ink, font, 350);
+    text("Nº  " + number, 83, 1520, 35, "#765538", "monospace", 615, "left");
+    return (nickname, score) => {
+      ctx.fillStyle = "#fff5df";
+      ctx.fillRect(65, 1280, 658, 206);
+      const stub = score === undefined ? "ADMIT ONE" : tr("共鸣度") + " " + score + "%";
+      text(stub + "    /    " + date, 83, 1350, 40, ink, font, 610, "left");
+      text(nickname.trim() || tr("匿名观众"), 83, 1449, 61, ink, serif, 620, "left");
+    };
+  }
+
+  async function openTicket(c, score) {
+    ticket.innerHTML = close() + `
+      <div class="ticket-layout">
+        <canvas width="1080" height="1620" role="img"></canvas>
+        <div class="ticket-form">
+          <h2 id="ticket-title">${tr("观展纪念票")}</h2>
+          <label for="ticket-name">${tr("昵称（选填）")}</label>
+          <input id="ticket-name" autocomplete="off" maxlength="18" placeholder="${tr("匿名观众")}">
+          ${score === undefined ? "" : `<label class="print-score"><input type="checkbox" checked>${tr("票面显示共鸣度")} · ${score}%</label>`}
+          <p>${tr("朋友也想领同款？扫码打开角色档案，点「领取纪念票」就行。昵称留空可匿名，链接里不含昵称或测试结果。")}</p>
+          <button class="souvenir-primary" disabled>${tr("票面准备中…")}</button>
+        </div>
+      </div>`;
+    const name = $("#ticket-name");
+    const printScore = ticket.querySelector(".print-score input");
+    const canvas = ticket.querySelector("canvas");
+    const save = ticket.querySelector(".souvenir-primary");
+    ticket.showModal();
+    ticket.scrollTop = 0;
+    try {
+      const sign = await makeTicket(canvas, c);
+      if (!canvas.isConnected) return;
+      const preview = () => {
+        sign(name.value, printScore?.checked ? score : undefined);
+        canvas.setAttribute("aria-label", [c.name, tr(profiles[c.id].wish),
+          printScore?.checked ? score + "%" : "", name.value.trim() || tr("匿名观众"), scanHint].join(" "));
+      };
+      name.oninput = preview;
+      if (printScore) printScore.onchange = preview;
+      preview();
+      save.disabled = false;
+      save.textContent = tr("保存高清 PNG");
+      save.onclick = () => {
+        const link = document.createElement("a");
+        link.href = canvas.toDataURL("image/png");
+        link.download = "Cherrywine-" + c.id + ".png";
+        link.click();
+      };
+    } catch (error) {
+      console.error(error);
+      save.textContent = tr("票面生成失败，请重新打开。");
+    }
+  }
+  ticket.addEventListener("close", () => { if (!ticket.open) ticket.replaceChildren(); });
+})();
 
 </script>
 </body>

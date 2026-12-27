@@ -58,7 +58,7 @@ const profile = $("#profile");
 const about = $("#about");
 const journal = $("#journal");
 const sourceDialog = $("#sources");
-const infoDialogs = [about, journal, sourceDialog];
+const infoDialogs = [about, journal, sourceDialog, $("#quiz"), $("#ticket")];
 const query = $("#query");
 const sort = $("#sort-by");
 const storageKey = "intj-gallery.favorites.v1";
@@ -904,6 +904,7 @@ function showProfile(c, sequence, panel = "bio") {
           <span class="theme-color">${tr("主题色")} <code>${c.themeColor}</code></span>
           <span class="color-source">${externalLink(c.colorSource, tr("取色来源 · 可能剧透"))}</span>
         </div>
+        <button id="profile-ticket" aria-haspopup="dialog">${icon("ticket-icon")}${tr("领取纪念票")}</button>
       </div>
       <section class="details">
         <div class="identity">
@@ -969,7 +970,7 @@ function showProfile(c, sequence, panel = "bio") {
 }
 
 function step(delta) {
-  if (infoDialogs.some(dialog => dialog.open)) return;
+  if (infoDialogs.some(dialog => dialog.open && dialog.contains(document.activeElement))) return;
   if (profile.open) {
     if (viewed.length > 1) {
       const next = viewed[(viewed.indexOf(currentProfile) + delta + viewed.length) % viewed.length];

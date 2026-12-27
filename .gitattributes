@@ -3,3 +3,4 @@
 *.png binary
 *.ttf binary
 dist/INTJ.html linguist-generated=true
+dist/portraits.js linguist-generated=true

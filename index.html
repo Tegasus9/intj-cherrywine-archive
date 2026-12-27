@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <script id="site-build" type="application/json">{"version":"7b98f2a1e54f","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"fa9cc90e5f68","hero-homura":"96506f844ba2","hero-kurisu":"bff3ad83350a","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
+  <script id="site-build" type="application/json">{"version":"7415be1af7c8","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"fa9cc90e5f68","hero-homura":"96506f844ba2","hero-kurisu":"bff3ad83350a","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0b13">
   <script>
@@ -23,16 +23,20 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/hero-homura.webp?v=96506f844ba2">
-  <link rel="stylesheet" href="gallery.css?v=03e87852e49e">
+  <link rel="stylesheet" href="gallery.css?v=89922a743f8e">
   <script defer src="characters.js?v=7917ef10638a"></script>
   <script defer src="episodes.js?v=61a55c59ed84"></script>
-  <script defer src="translations.js?v=d2e8a5c9d970"></script>
+  <script defer src="translations.js?v=ae6fe4a3fe38"></script>
   <script defer src="locale.js?v=3b5bb9241323"></script>
   <script defer src="vignettes.js?v=8e50dec84a7d"></script>
-  <script defer src="gallery.js?v=f52ecf7fb1bb"></script>
+  <script defer src="resonance.js?v=ae51f24c7700"></script>
+  <script defer src="ticket-codes.js?v=dd33b88ef638"></script>
+  <script defer src="gallery.js?v=42c127dacda0"></script>
+  <script defer src="souvenirs.js?v=39b32dd40223"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ticket-icon" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2M6 12h6m-3-3v6"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
     <symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.7a5.47 5.47 0 0 0-7.8 0l-.7.8-.8-.8a5.45 5.45 0 0 0-7.8 0c-2.2 2.3-2.1 5.7.2 8.1l7.4 7c.54.52 1.44.52 2 0l7.3-7c2.4-2.4 2.4-5.8.2-8.1Z"/></symbol>
     <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.8 9.3 14.7 10.2 24 12 14.7 13.8 13.8 14.7 12 24 10.2 14.7 9.3 13.8 0 12 9.3 10.2 10.2 9.3 12 0Z"/></symbol>
@@ -113,6 +117,20 @@
       </div>
     </section>
 
+    <div class="wrap quiz-entry">
+      <button id="quiz-open" aria-haspopup="dialog">
+        <svg class="compass" viewBox="0 0 52 52" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="26" cy="26" r="18"/><ellipse cx="26" cy="26" rx="26" ry="9" transform="rotate(-38 26 26)"/>
+          <path d="M26 3Q28 24 40 26Q28 28 26 49Q24 28 12 26Q24 24 26 3" fill="currentColor"/>
+          <circle cx="43" cy="11" r="2.5" fill="currentColor"/>
+        </svg>
+        <strong>灵魂共鸣测试</strong>
+        <span>12 道选择，看看你和谁最合拍</span>
+        <small><svg class="icon"><use href="#ticket-icon"/></svg>答题领票</small>
+        <svg class="icon"><use href="#arrow"/></svg>
+      </button>
+    </div>
+
     <section id="upcoming-page" class="wrap" aria-labelledby="upcoming-title" hidden>
       <div class="toolbar upcoming-bar">
         <div class="section-heading">
@@ -160,6 +178,8 @@
     </div>
   </footer>
 
+  <dialog id="quiz" aria-labelledby="quiz-title"></dialog>
+  <dialog id="ticket" aria-labelledby="ticket-title"></dialog>
   <dialog id="profile" aria-labelledby="profile-title"></dialog>
   <dialog id="journal" class="info" aria-labelledby="journal-title">
     <button class="round dismiss" aria-label="关闭日志"><svg class="icon"><use href="#close"/></svg></button>
@@ -167,6 +187,16 @@
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
+        <summary><time datetime="2026-12-27">2026.12.27</time><span>1 条更新</span></summary>
+        <article>
+          <h3>灵魂共鸣测试与观展纪念票<time datetime="2026-12-27T16:02:05+08:00">16:02:05</time></h3>
+          <ul>
+            <li>在展览大厅回答 12 道夜展情境题，查看与你最合拍的三位角色，比较六项选择。结果仅供娱乐。</li>
+            <li>从测试结果或角色档案领取纪念票，扫码可查看对应角色的线上档案。保存高清 PNG 时可选填昵称，从结果页领票还可选择是否印上共鸣度。</li>
+          </ul>
+        </article>
+      </details>
+      <details>
         <summary><time datetime="2026-12-26">2026.12.26</time><span>7 条更新</span></summary>
         <article>
           <h3>特展换人、角色专属纹样与追番书签<time datetime="2026-12-26T19:41:33+08:00">19:41:33</time></h3>

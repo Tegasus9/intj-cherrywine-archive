@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <script id="site-build" type="application/json">{"version":"f468d4b4f540","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"fa9cc90e5f68","hero-homura":"96506f844ba2","hero-kurisu":"bff3ad83350a","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
+  <script id="site-build" type="application/json">{"version":"7ebbdf3d2060","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"fa9cc90e5f68","hero-homura":"96506f844ba2","hero-kurisu":"bff3ad83350a","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0b13">
   <script>
@@ -23,20 +23,25 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/hero-homura.webp?v=96506f844ba2">
-  <link rel="stylesheet" href="gallery.css?v=fac14ab68cf7">
-  <script defer src="characters.js?v=7917ef10638a"></script>
+  <link rel="stylesheet" href="gallery.css?v=9433a3359094">
+  <script defer src="characters.js?v=c31663af8dbb"></script>
   <script defer src="episodes.js?v=61a55c59ed84"></script>
-  <script defer src="translations.js?v=77eba49ed7b9"></script>
+  <script defer src="translations.js?v=4baf1868a12b"></script>
   <script defer src="locale.js?v=3b5bb9241323"></script>
   <script defer src="vignettes.js?v=8e50dec84a7d"></script>
   <script defer src="resonance.js?v=06d510a1b54f"></script>
-  <script defer src="picks.js?v=bea574b607cf"></script>
+  <script defer src="picks.js?v=b3c75b400e16"></script>
+  <script defer src="exhibits.js?v=ca06c6789ef2"></script>
   <script defer src="ticket-codes.js?v=246517c96883"></script>
-  <script defer src="gallery.js?v=0282b0e235f0"></script>
+  <script defer src="gallery.js?v=040fc6f9acfc"></script>
   <script defer src="souvenirs.js?v=ae18ef5517d5"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="calendar-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><path fill="currentColor" stroke="none" d="M12 11.5q.6 3.2 4 4-3.4.7-4 4-.7-3.3-4-4 3.3-.8 4-4Z"/></symbol>
+    <symbol id="shuffle-icon" viewBox="0 0 24 24"><path d="M3 6h2c7 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2c2.3 0 3.8-1.4 5.2-3.4m3.6-5.2C15.2 7.4 16.7 6 19 6h2m-3-3 3 3-3 3"/></symbol>
+    <symbol id="palette-icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c2 0 2.4-1.6 1.3-3.1-1-1.5.1-3 2.1-3H18c5.9 0 3.4-11.9-6-11.9Z"/><path stroke-width="2.8" d="M7 13h.01M9 8.5h.01m4.2-1.4h.01M17 10h.01"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
     <symbol id="share-icon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
     <symbol id="ticket-icon" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2M6 12h6m-3-3v6"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
@@ -119,6 +124,8 @@
       </div>
     </section>
 
+    <section id="birthday-show" class="wrap" aria-label="生日限定特展" hidden></section>
+
     <div class="wrap discoveries">
       <button id="quiz-open" aria-haspopup="dialog">
         <svg class="compass" viewBox="0 0 52 52" fill="none" stroke="currentColor" aria-hidden="true">
@@ -149,6 +156,11 @@
     </section>
 
     <section class="wrap archive" aria-labelledby="gallery-title">
+      <div class="explore">
+        <button id="birthdays-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#calendar-icon"/></svg>角色生日历</button>
+        <button id="random-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#shuffle-icon"/></svg>今天看什么？</button>
+        <button id="colors-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#palette-icon"/></svg>角色色彩馆</button>
+      </div>
       <div class="toolbar">
         <div class="section-heading">
           <h2 id="gallery-title">角色图鉴</h2>
@@ -186,6 +198,26 @@
 
   <dialog id="quiz" aria-labelledby="quiz-title"></dialog>
   <dialog id="ticket" aria-labelledby="ticket-title"></dialog>
+  <dialog id="birthdays" class="info" aria-labelledby="birthdays-title">
+    <button class="round dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 class="info-title" id="birthdays-title" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#calendar-icon"/></svg>角色生日历</h2>
+    <div class="exhibit-scroll">
+      <div id="birthday-focus" aria-live="polite"></div>
+      <div id="birthday-months" role="group" aria-label="按月查看生日"></div>
+      <div id="birthday-list"></div>
+      <p id="birthday-unknown"></p>
+      <p class="exhibit-note">按设备本地日期显示生日特展。站外来源可能含剧透。</p>
+    </div>
+  </dialog>
+  <dialog id="colors" class="info" aria-labelledby="colors-title">
+    <button class="round dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 class="info-title" id="colors-title" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#palette-icon"/></svg>角色色彩馆</h2>
+    <div class="exhibit-scroll">
+      <div id="spectrum" role="group" aria-label="选择角色主题色"></div>
+      <div id="color-detail" aria-live="polite"></div>
+      <p class="exhibit-note">色号由本馆从官方原图中选取。坐标原点在左上角，站外来源可能含剧透。</p>
+    </div>
+  </dialog>
   <dialog id="finder" aria-labelledby="finder-title">
     <button class="round dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
     <div class="finder-head">
@@ -196,6 +228,7 @@
     <div id="finder-controls"></div>
     <div class="finder-count">
       <strong id="finder-count" role="status"></strong>
+      <button id="finder-random" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#shuffle-icon"/></svg>随机推荐</button>
       <button id="finder-reset">重置筛选</button>
     </div>
     <div id="finder-results" tabindex="0" aria-label="入门路线"></div>
@@ -208,7 +241,15 @@
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
-        <summary><time datetime="2026-12-27">2026.12.27</time><span>3 条更新</span></summary>
+        <summary><time datetime="2026-12-27">2026.12.27</time><span>4 条更新</span></summary>
+        <article>
+          <h3>角色生日历、角色色彩馆和「今天看什么？」<time datetime="2026-12-27T18:18:31+08:00">18:18:31</time></h3>
+          <ul>
+            <li>按月查阅 9 位角色的生日和出处。生日当天，大厅会展出她的肖像和专属寄语。</li>
+            <li>点选 12 种主题色，查看官方原图的取色部位和像素坐标。色号可以直接复制，也能手动选取。</li>
+            <li>从当前列表或选番结果中随机挑一部，查看时长、推荐理由和观看起点。还有其他作品时，点「换一部」不会连续抽到同一部。</li>
+          </ul>
+        </article>
         <article>
           <h3>夜展测试新增 24 题版、共鸣分享卡与两项大厅推荐<time datetime="2026-12-27T17:05:13+08:00">17:05:13</time></h3>
           <ul>

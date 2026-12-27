@@ -56,7 +56,7 @@ const picks = (() => {
     { id: "reina", title: "欢迎来到北宇治高中吹奏乐部", length: "film", tastes: ["视听氛围", "挑战与成长"],
       reason: "想先听一场浓缩的合奏，可以选第一季总集篇。", start: "这是第一季的电影剪辑版。接着看第二季即可。" },
     { id: "homura", title: "起始的物语", length: "film", tastes: ["视听氛围", "解谜推理"],
-      reason: "想用电影节奏看奇幻悬疑，可以选这套上下篇。", start: "总集篇先看前篇，再看后篇。这里的时长只算前篇。" },
+      reason: "想用电影节奏看奇幻悬疑，可以选这套上下篇。", start: "先看《起始的物语》，再接《永远的物语》，两部可代替 TV 版。时长只算前篇。" },
     { id: "shinobu", title: "鬼灭学园物语", length: "short", tastes: ["轻松幽默"],
       reason: "只想轻松看几分钟，可以试试平行世界的校园短篇。", start: "从情人节篇第 1 集起，共 4 集。正篇另从立志篇开始。" }
   ];
@@ -90,5 +90,16 @@ const picks = (() => {
   function fits(entry, time) {
     return Math.min(entry.count, Math.floor(time / entry.minutes));
   }
-  return { today, lengths, tastes, catalog, select, fits };
+
+  // 先抽角色，再抽该角色的入门路线。有两条路线的作品不会因此多一倍机会。
+  function random(entries, previous, roll = Math.random) {
+    if (!entries.length) return;
+    const ids = [...new Set(entries.map(entry => entry.id))];
+    const pool = ids.length > 1 ? ids.filter(id => id !== previous?.id) : ids;
+    const chooseOne = items => items[Math.floor(roll() * items.length)];
+    const id = chooseOne(pool);
+    const routes = entries.filter(entry => entry.id === id);
+    return chooseOne(routes.length > 1 ? routes.filter(route => route !== previous) : routes);
+  }
+  return { today, lengths, tastes, catalog, select, fits, random };
 })();

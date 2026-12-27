@@ -1,7 +1,9 @@
 // 顺序决定图鉴中的展位。年份和配音以所列动画的日语版为准。
+// 生日只录有出处的月日，寄语由本馆撰写。取色点按官方原图左上角为原点，详见 colors.md。
 const characters = [
   {
     id: "homura", themeColor: "#978FBF", colorSource: "https://madokamagicausa.com/chara/",
+    colorSample: { part: "虹膜", x: 389, y: 333, image: "https://madokamagicausa.com/assets/img/chara/main_homura_1.png" },
     name: "晓美焰", roman: "Akemi Homura", jp: "暁美ほむら",
     work: "魔法少女小圆", year: 2011, voice: "斋藤千和", genres: ["奇幻", "悬疑"],
     watch: [
@@ -20,6 +22,9 @@ const characters = [
   },
   {
     id: "kurisu", themeColor: "#9F1618", colorSource: "https://steinsgate.jp/phenogram/story/makise.html",
+    colorSample: { part: "领带", x: 196, y: 291, image: "https://steinsgate.jp/phenogram/story/images/story05-img-01.png" },
+    birthday: { month: 7, day: 25, publisher: "MAGES.", source: "https://prtimes.jp/main/html/rd/p/000000184.000046985.html",
+      wish: "实验先暂停。今天的蜡烛，等你许完愿再吹灭。" },
     name: "牧濑红莉栖", roman: "Makise Kurisu", jp: "牧瀬紅莉栖",
     work: "命运石之门", year: 2011, voice: "今井麻美", genres: ["科幻", "悬疑"],
     watch: [
@@ -37,6 +42,9 @@ const characters = [
   },
   {
     id: "yukino", themeColor: "#9AB7C7", colorSource: "https://www.tbs.co.jp/anime/oregairu/character/chara02.html",
+    colorSample: { part: "虹膜", x: 537, y: 369, image: "https://www.tbs.co.jp/anime/oregairu/character/img/chara_img_02.jpg" },
+    birthday: { month: 1, day: 3, publisher: "TBS", source: "https://www.tbs.co.jp/anime/oregairu/1st/chara/",
+      wish: "今天的委托只有一件。请部长坐下来，趁热喝杯红茶。" },
     name: "雪之下雪乃", roman: "Yukinoshita Yukino", jp: "雪ノ下雪乃",
     work: "我的青春恋爱物语果然有问题", year: 2013, voice: "早见沙织", genres: ["校园", "恋爱"],
     watch: [
@@ -53,6 +61,9 @@ const characters = [
   },
   {
     id: "kaguya", themeColor: "#AC0017", colorSource: "https://kaguyasama-anime.com/character/",
+    colorSample: { part: "虹膜", x: 271, y: 102, image: "https://kaguyasama-anime.com/assets/3rd/t/img/chara/img_chara01.png" },
+    birthday: { month: 1, day: 1, publisher: "动画官网", source: "https://kaguya.love/1st/character/",
+      wish: "新年的第一封邀请函，留给想一起走回家的人。" },
     name: "四宫辉夜", roman: "Shinomiya Kaguya", jp: "四宮かぐや",
     work: "辉夜大小姐想让我告白", year: 2019, voice: "古贺葵", genres: ["恋爱", "校园"],
     watch: [
@@ -70,6 +81,9 @@ const characters = [
   },
   {
     id: "kyoko", themeColor: "#E3DBE6", colorSource: "https://www.nbcuni.co.jp/rondorobe/anime/danganronpa/contents/hp0007/index00040000.html",
+    colorSample: { part: "头发", x: 160, y: 111, image: "https://www.nbcuni.co.jp/rondorobe/anime/danganronpa/core_sys/images/main/cont/character/chara04.png" },
+    birthday: { month: 10, day: 6, publisher: "Anime! Anime!", source: "https://animeanime.jp/article/2022/09/30/72414.html",
+      wish: "蛋糕藏在哪里，你大概已经知道了。拆礼物的惊喜还在。" },
     name: "雾切响子", roman: "Kirigiri Kyoko", jp: "霧切響子",
     work: "弹丸论破 希望的学园与绝望高中生", year: 2013, voice: "日笠阳子", genres: ["悬疑", "校园"],
     watch: [
@@ -87,6 +101,7 @@ const characters = [
   },
   {
     id: "ai", themeColor: "#825A49", colorSource: "https://www.ytv.co.jp/conan/character/haibara/",
+    colorSample: { part: "头发", x: 144, y: 63, image: "https://www.ytv.co.jp/conan/character/haibara/images/main_pprfvia7njn2d3do8wjj8l97anysnn.png" },
     name: "灰原哀", roman: "Haibara Ai", jp: "灰原哀",
     work: "名侦探柯南", year: 1996, voice: "林原惠美", genres: ["悬疑", "科幻"],
     watch: [
@@ -104,6 +119,9 @@ const characters = [
   },
   {
     id: "victorique", themeColor: "#E5D1AC", colorSource: "https://www.tv-tokyo.co.jp/anime/gosick/chara/",
+    colorSample: { part: "头发", x: 85, y: 65, image: "https://www.tv-tokyo.co.jp/anime/gosick/images/chara_01.png" },
+    birthday: { month: 12, day: 25, publisher: "Anime! Anime!", source: "https://animeanime.jp/article/2018/01/09/36445_2.html",
+      wish: "图书塔顶备好了点心，还有一道只写给你的谜题。" },
     name: "维多利加·德·布洛瓦", roman: "Victorique de Blois", jp: "ヴィクトリカ・ド・ブロワ",
     work: "GOSICK", year: 2011, voice: "悠木碧", genres: ["悬疑", "恋爱"],
     watch: [
@@ -120,6 +138,9 @@ const characters = [
   },
   {
     id: "elaina", themeColor: "#EEF0F3", colorSource: "https://majotabi.jp/",
+    colorSample: { part: "银发", x: 990, y: 258, image: "https://majotabi.jp/assets/character/c1.png?0701" },
+    birthday: { month: 10, day: 17, publisher: "ソレオス", source: "https://soreosu.com/news/619/",
+      wish: "旅行日记翻到新的一页，今天从一块刚出炉的面包写起。" },
     name: "伊蕾娜", roman: "Elaina", jp: "イレイナ",
     work: "魔女之旅", year: 2020, voice: "本渡枫", genres: ["奇幻"],
     watch: [
@@ -136,6 +157,9 @@ const characters = [
   },
   {
     id: "reina", themeColor: "#861C3F", colorSource: "https://tv2nd.anime-eupho.com/sp/character/reina/",
+    colorSample: { part: "制服领结", x: 157, y: 211, image: "https://tv2nd.anime-eupho.com/img/character/figure/reina01.png" },
+    birthday: { month: 5, day: 15, publisher: "动画官网", source: "https://tv2nd.anime-eupho.com/character/reina/",
+      wish: "今晚的生日歌，第一声交给山顶的小号。" },
     name: "高坂丽奈", roman: "Kosaka Reina", jp: "高坂麗奈",
     work: "吹响吧！上低音号", year: 2015, voice: "安济知佳", genres: ["校园"],
     watch: [
@@ -152,6 +176,7 @@ const characters = [
   },
   {
     id: "motoko", themeColor: "#877CFE", colorSource: "https://www.ghostintheshell-sac2045.jp/characters/season1.html",
+    colorSample: { part: "头发", x: 720, y: 302, image: "https://www.ghostintheshell-sac2045.jp/M8bxz6AT/wp-content/themes/sac2045_tpl_v7/assets/img/characters/0/main.jpg" },
     name: "草薙素子", roman: "Kusanagi Motoko", jp: "草薙素子",
     work: "攻壳机动队", year: 1995, voice: "田中敦子", genres: ["科幻", "悬疑"],
     watch: [
@@ -168,6 +193,9 @@ const characters = [
   },
   {
     id: "suzune", themeColor: "#A14047", colorSource: "https://you-zitsu.com/1st/character/",
+    colorSample: { part: "制服外套", x: 144, y: 254, image: "https://you-zitsu.com/1st/assets/character/2.png" },
+    birthday: { month: 2, day: 15, publisher: "动画官网", source: "https://you-zitsu.com/3rd/character.html",
+      wish: "把今天的计划表空出一格，给一顿慢慢吃的午饭。" },
     name: "堀北铃音", roman: "Horikita Suzune", jp: "堀北鈴音",
     work: "欢迎来到实力至上主义的教室", year: 2017, voice: "鬼头明里", genres: ["校园", "悬疑"],
     watch: [
@@ -184,6 +212,9 @@ const characters = [
   },
   {
     id: "shinobu", themeColor: "#8162B0", colorSource: "https://demonslayer-anime.com/infinitycastle/character/",
+    colorSample: { part: "发梢", x: 601, y: 210, image: "https://demonslayer-anime.com/infinitycastle/assets_1st/img/chara/img_chara_shinobu.jpg" },
+    birthday: { month: 2, day: 24, publisher: "动画官网", source: "https://kimetsu.com/anime/news/?id=69610",
+      wish: "蝶屋的茶已经沏好。这一次，换大家来照顾你。" },
     name: "蝴蝶忍", roman: "Kocho Shinobu", jp: "胡蝶しのぶ",
     work: "鬼灭之刃", year: 2019, voice: "早见沙织", genres: ["奇幻"],
     watch: [

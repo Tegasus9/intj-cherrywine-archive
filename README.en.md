@@ -50,12 +50,11 @@ Use the header to change language and the **Streaming** menu in a profile or the
 
 <!-- updates:start -->
 
-### 2026-12-27 17:05:13 · A longer quiz, match cards and two new ways to explore
+### 2026-12-27 18:18:31 · Birthdays, the color gallery and a random watch pick
 
-- Always picking the same position no longer guarantees Kurisu. Choose 12 or 24 questions, or continue from your quick results.
-- Save a card with a personal reading for any of your top three. Hide your percentage if you like. The QR code opens only the quiz.
-- Find a spoiler-free starting point among 16 routes. Filter by genre, length, time and mood for viewing tips and regional links.
-- Today’s pick pairs a character with an original message. It changes at local midnight. Open her profile even offline.
+- Browse nine birthdays by month and check their sources. On each birthday, the lobby features a portrait and a personal message.
+- Explore 12 colors, see exactly where each was sampled in the official artwork and copy or select its HEX code.
+- Pick a title at random from your list or finder results. See the runtime, why to try it and where to start. Pick again for a different title whenever there’s another match.
 
 <!-- updates:end -->
 
@@ -79,6 +78,10 @@ Preview and save either image as a 1080 × 1620 PNG, even offline. You can hide 
 
 Use **Anime finder** to filter by genre, starting length, available time and mood. Get spoiler-free suggestions, viewing order and regional links. Time covers one regular episode or a whole film, using the longer estimate for a range. If nothing matches, try relaxing a filter. **Today’s pick** features a character and an original message each day by your local calendar. Tap to open her profile. Both features work offline.
 
+- **What to watch?** picks a random title from the current list and opens its watch order. Search, filter by genre, browse Favorites or use **Surprise me** in Anime finder. **Pick another** avoids repeating the last title if alternatives exist. Back restores your filters and scroll position.
+- **Birthdays** lists confirmed dates and sources by month. On each birthday, the lobby features a portrait and a message from the archive, following your local calendar.
+- **Color gallery** arranges character colors from dark to light. Choose a swatch or use the arrow keys to see the [source image and pixel coordinates](colors.md). Tap the name or portrait for the profile. If clipboard access is blocked, copy the selected HEX code manually, even offline.
+
 Choose a spotlight portrait or swipe the banner on mobile. In Coming soon, portraits open profiles and trailer links open videos. The link icon by a title copies the current section, such as [Homura’s episodes](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en#profile/homura/episodes). Links include language and streaming region. Bookmarks and open spoilers stay private. Back takes you to the list you came from.
 
 Bookmarks stay in this browser. **Go to bookmark** or the shortcut in Favorites takes you to the episode number with the story still hidden.
@@ -95,7 +98,7 @@ Open [index.html](index.html) directly. Building requires Node.js with no extra 
 
 To refresh screenshots in all three languages, run [`node scripts/previews.mjs`](scripts/previews.mjs) with Playwright and Chromium installed. Add `--edge` to use a local Edge installation. The script captures the desktop and mobile home pages and a spoiler-free timeline with the browser offline.
 
-1. Add a unique ID to [characters.js](characters.js), a profile, personality source, genres from [gallery.js](gallery.js), watch links and endings as version, text and source URL.
+1. Add a unique ID to [characters.js](characters.js), a profile, personality source, genres from [gallery.js](gallery.js), watch links and endings as version, text and source URL. Keep `colorSample` in sync with [colors.md](colors.md). Include `birthday` only with a reliable source. Add a message and a starting route in [picks.js](picks.js).
 2. Under the same ID in [episodes.js](episodes.js), fill guides and chronological story groups. Each episode has a number, space-separated tags, heading, summary and optional source overriding the season source. Use Bilibili season or episode numbers, Crunchyroll video IDs or full URLs. For split episodes link the first part and set platformNumbers.
 3. Add a 4:5 portrait at `assets/id.webp`. Features need two lines and a 3:1 `hero-id.webp` with the subject on the right. Add regional destinations in [locale.js](locale.js) and Chinese keys with English and Japanese values in [translations.js](translations.js).
 4. Prepend updates in [updates.json](updates.json) with Beijing date and time to the second. Use `"audience": "developer"` for maintenance. Only the latest visitor entry appears here.

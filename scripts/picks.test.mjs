@@ -6,7 +6,7 @@ import guides from "../episodes.js";
 
 const load = name => runInNewContext(readFileSync(new URL("../" + name + ".js", import.meta.url), "utf8") + "\n" + name);
 const roster = load("characters");
-const {today, catalog, select, fits, lengths, tastes} = load("picks");
+const {today, catalog, select, fits, lengths, tastes, random} = load("picks");
 const entries = catalog(roster, guides);
 const translations = load("translations");
 
@@ -70,4 +70,40 @@ test("估算可看集数不超过入门季总数，时间充足时电影优先�
   assert.equal(fits(entries.find(e => e.id === "ai"), 60), 2);
   assert.equal(fits(entries.find(e => e.length === "short"), 30), 4);
   assert.equal(entries[0].title, "魔法少女小圆");
+});
+
+test("随机推荐先等概率选作品再选路线，所有入门路线均可达，不改动片单", () => {
+  const original = [...entries];
+  const ids = [...new Set(entries.map(e => e.id))];
+  const seen = new Set();
+  for (const [i, id] of ids.entries()) {
+    const routes = entries.filter(e => e.id === id);
+    for (let j = 0; j < routes.length; j++) {
+      const values = [(i + .5) / ids.length, (j + .5) / routes.length];
+      const entry = random(entries, undefined, () => values.shift());
+      assert.equal(entry, routes[j]);
+      seen.add(entry);
+    }
+  }
+  assert.equal(seen.size, entries.length);
+  assert.deepEqual([...entries], original);
+});
+
+test("换一部不连抽同一角色，保留选番条件，仅一部时可切换不同版本", () => {
+  const films = select(entries, {length: "film"});
+  const solo = entries.filter(e => e.id === "homura");
+  assert.equal(random([]), undefined);
+  assert.equal(random([solo[0]], solo[0]), solo[0]);
+  assert.equal(random(solo, solo[0]), solo[1]);
+  assert.equal(random(solo, solo[1]), solo[0]);
+  for (const candidates of [entries, films, select(entries, {time: 25, taste: "人物关系"})]) {
+    assert(new Set(candidates.map(e => e.id)).size > 1);
+    for (const previous of candidates) {
+      for (const value of [0, .5, 1 - Number.EPSILON]) {
+        const next = random(candidates, previous, () => value);
+        assert(candidates.includes(next));
+        assert.notEqual(previous.id, next.id);
+      }
+    }
+  }
 });

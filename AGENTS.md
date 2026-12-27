@@ -26,7 +26,8 @@
 | [index.html](index.html)、[gallery.css](gallery.css)、[gallery.js](gallery.js) | 页面结构、样式、搜索收藏、档案及剧透交互。首页同时是构建输入，保留日志标记和 `site-build`。 |
 | [vignettes.js](vignettes.js) | 按角色 ID 绘制档案肖像周围和底部的 SVG 纹样。由 CSS 调整手机布局和亮暗配色，图案记录在 [artwork.md](artwork.md)。 |
 | [resonance.js](resonance.js)、[souvenirs.js](souvenirs.js) | 12 题夜展与 24 题巡展共用前 12 题。每个选项绑定分值，六项分别取平均。答题、对照、纪念票和共鸣分享卡在本页完成，答案和昵称不持久化。 |
-| [picks.js](picks.js) | 今日寄语按设备本地日期轮换。选番助手用角色 ID 和原始片名关联片单，只展示无剧透的入门资料，按单集时长上限或整片分钟数筛选。 |
+| [picks.js](picks.js) | 今日寄语按设备本地日期轮换。选番助手用角色 ID 和原始片名关联片单，只展示无剧透的入门资料，按单集时长上限或整片分钟数筛选。「今天看什么？」从当前列表或选番结果中先随机选角色，再选路线。 |
+| [exhibits.js](exhibits.js) | 生日历和色彩馆共用档案肖像。生日特展与今日寄语共用本地换日定时器。生日有可靠来源才填 `birthday` 的月日、发布方、网址和馆方寄语，未知时省略该字段。 |
 | [characters.js](characters.js) | 角色资料、别名、作品、配音、特展、人格解读与出处、观看入口、分版本结局。稳定的 `id` 关联插画、时间线和收藏，避免改名。 |
 | [episodes.js](episodes.js) | `guides` 管片单，`stories` 管精选时间线，`storyTags` 管统一事件选项。文件内有字段顺序说明。 |
 | [translations.js](translations.js)、[locale.js](locale.js) | 中文原文对应英文和日文的词典，以及语言、地区、平台路由。动态界面也使用 `tr` 和 `choose`。 |
@@ -41,7 +42,7 @@
 
 ## 内容和剧透边界
 
-- 每位角色在 `characters.js` 中固定一个不重复的 `themeColor`（`#RRGGBB`）。从动画或游戏官方发布的原图取色，填写官方页面 `colorSource`，并在 [取色记录](colors.md) 标注原图、部位和坐标。不要从馆内 AI 插画取色。档案色块和特展主按钮使用原色 `--theme`，深底文字使用 `characterTheme` 自动提亮的 `--accent`。
+- 每位角色在 `characters.js` 中固定一个不重复的 `themeColor`（`#RRGGBB`）。从动画或游戏官方发布的原图取色，填写官方页面 `colorSource`，在 `colorSample` 和 [取色记录](colors.md) 同步标注原图、部位和坐标。不要从馆内 AI 插画取色。档案色块和特展主按钮使用原色 `--theme`，深底文字使用 `characterTheme` 自动提亮的 `--accent`。
 - 新角色使用唯一英文 ID，补全三语资料、检索别名、来源、观看顺序和时间线。肖像为 `assets/<id>.webp`，采用 4∶5 圆框肖像，按头部整体轮廓居中，保留下巴与圆框之间的空隙。在 artwork.md 和「关于本馆」同步标明出处及 AI 重绘情况。特展另加 `hero-<id>.webp`，建议 3∶1、人物居右，并配两行特展文案。
 - 用官网、发行目录、正版平台和分集资料交叉核对。标明日本首播或首发年、单集或整片时长，区分 TV、电影、OVA、特别篇、总集篇和独立路线。保留可选内容，避免重复计算季数。例如《命运石之门》本篇第 25 集是 OVA。
 - 剧情和结局默认收起。未展开的标题、事件、正文和出处不要提前写入页面 DOM。所有角色使用相同的事件菜单，筛选仅列匹配集数，遵守已选进度。单集只写截至该集的内容，结局按版本分开，站外链接提示剧透。

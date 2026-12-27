@@ -59,7 +59,7 @@ const about = $("#about");
 const journal = $("#journal");
 const sourceDialog = $("#sources");
 const finder = $("#finder");
-const infoDialogs = [about, journal, sourceDialog, $("#quiz"), $("#ticket"), finder];
+const infoDialogs = [about, journal, sourceDialog, $("#quiz"), $("#ticket"), finder, $("#birthdays"), $("#colors")];
 const query = $("#query");
 const sort = $("#sort-by");
 const storageKey = "intj-gallery.favorites.v1";
@@ -141,6 +141,12 @@ function syncHearts() {
     btn.setAttribute("aria-label", label);
     btn.title = label;
   });
+  // 浏览器前进也能重开一份已移出收藏的推荐，换片时只允许选择仍在收藏的路线。
+  const roll = profile.querySelector("#random-next");
+  if (roll && currentPage === "favorites") {
+    const current = recommendation(currentProfile);
+    roll.disabled = !randomPool.some(entry => entry !== current && favorites.has(entry.id));
+  }
 }
 
 function toggleFavorite(id) {
@@ -278,6 +284,10 @@ function renderCollection() {
   const terms = keyword.split(/\s+/).map(normalize);
   shown = scoped.filter(c => (genre === "全部" || c.genres.includes(genre))
     && terms.every(term => searchIndex.get(c.id).includes(term)));
+  $("#random-open").disabled = !starters.some(entry => shown.includes(entry.character));
+  $("#random-open").title = $("#random-open").disabled
+    ? tr("暂时没有符合条件的入门路线。")
+    : choose("从当前列表随机推荐一部", "Pick a title from this list", "この一覧からランダムに1作品を選ぶ");
   if (sort.value === "newest") shown.sort((a, b) => b.year - a.year);
   if (sort.value === "oldest") shown.sort((a, b) => a.year - b.year);
   if (sort.value === "name") shown.sort((a, b) => a.name.localeCompare(b.name, document.documentElement.lang));
@@ -440,7 +450,8 @@ function navigate() {
   if (currentPage !== page) showPage(page);
   if (route) {
     if (!profile.open || currentProfile !== route.character || $(".reader").dataset.panel !== route.panel) {
-      showProfile(route.character, shown.includes(route.character) ? shown : characters, route.panel);
+      const sequence = recommendation(route.character) ? randomRoster(route.character) : shown.includes(route.character) ? shown : characters;
+      showProfile(route.character, sequence, route.panel);
     }
   } else if (profile.open) {
     profile.close();
@@ -466,8 +477,9 @@ async function copyProfileLink() {
   }
 }
 
-function externalLink(url, text) {
-  return `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}${icon("link")}</a>`;
+function externalLink(url, text, label) {
+  const hint = label ? ` aria-label="${label}" title="${label}"` : "";
+  return `<a href="${url}" target="_blank" rel="noopener noreferrer"${hint}>${text}${icon("link")}</a>`;
 }
 
 function playLink(id, label, isEpisode = false, platform, title = "", character) {
@@ -485,6 +497,7 @@ function renderDaily() {
   const daily = $("#daily");
   const date = [now.getFullYear(), pad(now.getMonth() + 1), pad(now.getDate())].join("-");
   if (daily.querySelector("time")?.dateTime !== date) {
+    exhibits.refreshDay(now);
     daily.href = profileHash(c);
     daily.dataset.id = c.id;
     daily.style.cssText = characterTheme(c);
@@ -496,11 +509,39 @@ function renderDaily() {
   const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   dailyTimer = setTimeout(renderDaily, midnight - now);
 }
+exhibits.init();
 renderDaily();
 window.addEventListener("pageshow", renderDaily);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) renderDaily(); });
 
 const starters = picks.catalog(characters, guides);
+let randomPool = [], lastPick;
+function randomRoster(current) {
+  const roster = [...new Set(randomPool.map(entry => entry.character))];
+  return currentPage === "favorites" ? roster.filter(c => c === current || favorites.has(c.id)) : roster;
+}
+
+// 只在当前页面记住候选路线。切换作品沿用同一条历史记录，分享仍是公开的观看顺序。
+function recommendation(c) {
+  return randomPool.find(entry => entry.character === c && entry.title === history.state?.starter);
+}
+
+function recommend(entries, character) {
+  if (currentPage === "favorites") entries = entries.filter(entry => favorites.has(entry.id));
+  const pool = character ? entries.filter(entry => entry.character === character) : entries;
+  const entry = picks.random(pool, lastPick);
+  if (!entry) return;
+  randomPool = entries;
+  lastPick = entry;
+  const action = profile.open ? "replaceState" : "pushState";
+  history[action]({fromGallery: currentPage, starter: entry.title}, "", profileHash(entry.character, "guide"));
+  showProfile(entry.character, randomRoster(entry.character), "guide");
+}
+
+$("#random-open").onclick = () => {
+  recommend(shown.flatMap(c => starters.filter(entry => entry.character === c)));
+};
+
 const finderControls = [
   ["genre", "题材", filters.slice(1).map(g => [g, tr(g)])],
   ["length", "入门篇幅", Object.entries(picks.lengths).map(([key, label]) => [key, tr(label)])],
@@ -518,19 +559,24 @@ function starterLink({character, row: [title, , , , , id, platform]}) {
   return playLink(id, character.work + " · " + tr(title), false, platform, title, character);
 }
 
-function starterItem(entry, time) {
+function starterText(entry, time = 0) {
   const { character: c, reason, start, row: [title, info, year, duration] } = entry;
   const runtime = typeof duration === "number" ? choose("整片约 ", "~", "全編約") + duration + choose(" 分钟", " min total", "分") : tr(duration);
   const edition = title === c.originalWork ? tr(info) : tr(title) + " · " + tr(info);
-  const n = picks.fits(entry, time);
+  const n = time ? picks.fits(entry, time) : 0;
   const session = n > 1 ? choose(` · 这次约看 ${n} 集`, ` · Time for ~${n} episodes`, `・今回は約${n}話`) : "";
+  return `<small class="starter-meta">${year} · ${edition} · ${runtime}${session}</small>
+    <p>${tr(reason)}</p>
+    <p class="starter-order"><b>${tr("入门顺序")}</b> ${tr(start)}</p>`;
+}
+
+function starterItem(entry, time) {
+  const c = entry.character;
   return `<article style="${characterTheme(c)}">
     ${medallion(c)}
     <div class="starter-copy">
       <h3>${c.work}</h3>
-      <small>${year} · ${edition} · ${runtime}${session}</small>
-      <p>${tr(reason)}</p>
-      <p class="starter-order"><b>${tr("入门顺序")}</b> ${tr(start)}</p>
+      ${starterText(entry, time)}
       <div class="starter-links">
         <a href="${profileHash(c, "guide")}" data-id="${c.id}" data-section="guide" aria-haspopup="dialog">${tr("观看顺序")} ${icon("arrow")}</a>
         ${starterLink(entry)}
@@ -548,7 +594,9 @@ function renderFinder(linksOnly = false) {
     results.querySelectorAll(".play-link").forEach((link, i) => link.outerHTML = starterLink(entries[i]));
     return;
   }
-  $("#finder-count").textContent = tr("入门路线") + " · " + entries.length;
+  $("#finder-count").textContent = choose("入门路线", "Matches", "入門ルート") + " · " + entries.length;
+  $("#finder-random").disabled = !entries.length;
+  $("#finder-random").onclick = () => recommend(entries);
   results.scrollTop = 0;
   if (entries.length) {
     results.innerHTML = entries.map(entry => starterItem(entry, filters.time)).join("");
@@ -755,6 +803,8 @@ function renderTrailers(container, guide) {
 
 function showGuide(body, c) {
   const guide = guides[c.id];
+  const entry = recommendation(c);
+  const alternate = entry && entry.row !== guide.order[0];
   const rows = entries => `<ol class="guide-list">${entries.map(([title, info, year, duration, status, id, platform], i) => `
       <li><span class="sequence">${pad(i + 1)}</span>
         <div>
@@ -766,7 +816,11 @@ function showGuide(body, c) {
   const supplement = (label, entries) => entries?.length
     ? `<details class="supplement" data-section="${label}"><summary>${label} · ${entries.length}${choose(" 项","","件")}${icon("chevron")}</summary>${rows(entries)}</details>` : "";
   body.innerHTML = `
-    ${listHeading(tr("推荐观看顺序"), guide.order.length, guide)}
+    ${entry ? `<div class="random-pick" role="region" aria-label="${tr("今天看什么？")} · ${c.work}">
+      ${starterText(entry, finder.open ? $("#finder-time").value : 0)}
+      <div class="starter-links">${starterLink(entry)}<small>${tr("外部平台可能含剧透，播放受地区与会员限制。")}</small></div>
+    </div>` : ""}
+    ${listHeading(tr(alternate ? "常规观看顺序" : "推荐观看顺序"), guide.order.length, guide)}
     ${formatSummary(guide, false)}
     <p class="guide-note">${tr(guide.note)}</p>
     ${rows(guide.order)}
@@ -1020,6 +1074,7 @@ function showProfile(c, sequence, panel = "bio") {
   if (sequence) viewed = [...sequence];
   currentProfile = c;
   const motif = profileBackdrop(c.id);
+  const entry = recommendation(c);
   const copyLabel = choose("复制当前档案链接", "Copy link to this section", "この欄のリンクをコピー");
   profile.style.cssText = characterTheme(c);
   profile.innerHTML = `
@@ -1057,6 +1112,12 @@ function showProfile(c, sequence, panel = "bio") {
             <button data-panel="episodes">${tr("剧集时间线")}</button>
             <button data-panel="endings">${tr("故事结局")}</button>
           </div>
+          ${entry ? `<div class="random-head">
+            <strong>${icon("shuffle-icon")} ${tr("今天看什么？")}</strong>
+            ${viewed.length > 1 || randomPool.some(route => route.character === c && route !== entry)
+              ? `<button id="random-next">${tr(viewed.length > 1 ? "换一部" : "换条路线")} ${icon("arrow")}</button>`
+              : `<small>${tr("仅此一条路线")}</small>`}
+          </div>` : ""}
         </div>
         <div class="profile-body"></div>
       </section>
@@ -1068,6 +1129,11 @@ function showProfile(c, sequence, panel = "bio") {
     </div>
     <div class="profile-toast" role="status"></div>`;
   profile.querySelector(".copy-link").onclick = copyProfileLink;
+  const roll = profile.querySelector("#random-next");
+  if (roll) roll.onclick = () => {
+    recommend(randomPool);
+    $("#random-next")?.focus({preventScroll: true});
+  };
   const picker = profile.querySelector("#region");
   picker.value = region;
   picker.onchange = () => {
@@ -1097,6 +1163,7 @@ function step(delta) {
   if (profile.open) {
     if (viewed.length > 1) {
       const next = viewed[(viewed.indexOf(currentProfile) + delta + viewed.length) % viewed.length];
+      if (recommendation(currentProfile)) return recommend(randomPool, next);
       history.replaceState(history.state, "", profileHash(next));
       showProfile(next);
     }

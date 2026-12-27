@@ -123,12 +123,12 @@ nav [aria-current]::after {
   border-radius: 5px;
 }
 
-.feature, #track button, .card, .year-entry, #profile, #upcoming-list li, .source-entry {
+.feature, #track button, .card, .year-entry, #profile, #upcoming-list li, .source-entry, .exhibit-theme, #color-detail {
   --accent: var(--bright, #c9adff);
 }
 /* 特展 */
 /* 在角色容器上计算透明色，随当前角色切换。 */
-.feature, #track button, .card, .year-entry, #upcoming-list li, #profile, .source-entry {
+.feature, #track button, .card, .year-entry, #upcoming-list li, #profile, .source-entry, .exhibit-theme, #color-detail {
   --glow: color-mix(in srgb, var(--accent) 52%, transparent);
   --tint-line: color-mix(in srgb, var(--accent) 26%, transparent);
   --tint: color-mix(in srgb, var(--theme) 12%, transparent);
@@ -1638,7 +1638,7 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   --highlight: var(--accent);
   --line: #4b286c26;
 }
-[data-theme="light"] :is(.card, .year-entry, #profile, #upcoming-list li, .source-entry) {
+[data-theme="light"] :is(.card, .year-entry, #profile, #upcoming-list li, .source-entry, .exhibit-theme, #color-detail) {
   --accent: var(--deep, #75496c);
 }
 [data-theme="light"] .topbar { background: #fcfbfaf5; }
@@ -1663,7 +1663,7 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 [data-theme="light"] dialog::backdrop { background: #31204166; }
 
 /* 大厅推荐、夜展问答与观展纪念票 */
-#feature[hidden] + .discoveries { display: none; }
+#feature[hidden] ~ :is(.discoveries, #birthday-show) { display: none; }
 .discoveries, #quiz, #ticket, #finder {
   --veil: color-mix(in srgb, var(--accent) 7%, transparent);
   --quiet: var(--secondary, #c4c0d1);
@@ -2006,4 +2006,283 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 @media (max-height: 600px) {
   #finder[open] { display: block; }
   #finder-results { overflow: visible; }
+}
+
+/* 图鉴上方的三个入口，检索和收藏时也能从当前列表抽选。 */
+.archive { padding-top: 16px; }
+.explore, .explore button, #finder-random, .random-head, #random-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.explore { justify-content: center; gap: clamp(16px, 3vw, 48px); margin-bottom: 20px; }
+.explore::before, .explore::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+.explore::after { transform: rotate(180deg); }
+.explore button { justify-content: center; color: var(--secondary, #cdc6dd); min-height: 42px; }
+.explore .icon { color: var(--accent); width: 20px; height: 20px; }
+.explore button:hover, #random-open { color: var(--accent); }
+#random-open { font-weight: 600; padding: 6px 20px; border-radius: 24px; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+#random-open:enabled:hover { background: color-mix(in srgb, var(--accent) 17%, transparent); }
+#random-open:disabled, #finder-random:disabled, #random-next:disabled { opacity: .5; cursor: default; text-decoration: none; }
+#finder-random { margin-left: auto; margin-right: 10px; min-height: 34px; font-weight: 600; }
+.finder-count { padding-top: 8px; padding-bottom: 4px; }
+.random-head {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  color: var(--accent);
+  padding-bottom: 9px;
+  font-size: 14px;
+}
+.random-head strong .icon { margin-right: 5px; }
+#random-next { padding: 5px 13px; border: 1px solid var(--tint-line); border-radius: 20px; background: var(--tint); }
+#random-next:enabled:hover { border-color: var(--glow); background: var(--tint-hover); }
+.random-pick {
+  border-left: 3px solid var(--theme);
+  padding: 11px 16px;
+  margin: 3px 0 18px;
+  background: linear-gradient(105deg, var(--tint), transparent);
+}
+.random-pick .starter-meta { display: block; color: var(--accent); font-size: 13px; margin-bottom: 5px; }
+.random-pick p { line-height: 1.7; text-align: start; }
+.random-pick .starter-links { gap: 1px 12px; }
+.random-pick .play-link {
+  min-height: 36px;
+  padding: 3px 10px;
+  border: 1px solid var(--tint-line);
+  border-radius: 8px;
+  background: var(--page);
+}
+.random-pick .play-link:hover { border-color: var(--glow); }
+.random-pick .starter-links small { flex: 1 1 190px; font-size: 11px; color: var(--faint); }
+
+/* 生日特展与色彩馆共用肖像环和角色纹样。 */
+.exhibit-scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 20px var(--inset) 24px;
+  overscroll-behavior: contain;
+}
+.exhibit-portrait {
+  display: grid;
+  place-items: center;
+  flex: none;
+  position: relative;
+  isolation: isolate;
+  width: 140px;
+  aspect-ratio: 1;
+  --ring-gap: 5px;
+}
+.exhibit-portrait .motif-top { width: 100%; mask-image: none; opacity: .6; }
+.exhibit-portrait .medallion { width: 60%; outline-color: var(--accent); }
+.exhibit-portrait:hover img, .birthday-feature:hover img, .birthday-row a:hover img { transform: scale(1.04); }
+.exhibit-note, #birthday-unknown { color: var(--faint); font-size: 12px; line-height: 1.6; }
+.exhibit-note { margin-top: 15px; }
+.birthday-feature {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 6px clamp(16px, 4vw, 62px);
+  background: linear-gradient(115deg, var(--tint-hover), var(--tint) 45%, transparent);
+  border: 1px solid var(--tint-line);
+  border-radius: 15px;
+}
+#birthday-show .birthday-feature { margin-top: 16px; }
+.birthday-feature:hover { border-color: var(--glow); }
+.birthday-copy { display: grid; gap: 3px; }
+.birthday-copy small { color: var(--accent); font-size: 13px; letter-spacing: .05em; }
+.birthday-copy strong { font: 600 clamp(21px, 2vw, 29px)/1.45 var(--serif); }
+.birthday-copy > span { color: var(--secondary, #cdc6dd); }
+.exhibit-link { flex: none; color: var(--accent); margin-left: auto; font-size: 14px; }
+.exhibit-link .icon { margin-left: 6px; }
+/* 顶部固定，切换月份和不同长度的译名时控件不随弹窗高度跳动。 */
+#birthdays { margin-top: max(6dvh, 50dvh - 385px); }
+#colors { margin-top: max(6dvh, 50dvh - 310px); }
+#birthday-focus { display: grid; gap: 5px; }
+#birthday-focus > span { color: var(--accent); font-size: 13px; }
+#birthday-focus > strong { font: 600 21px/1.45 var(--serif); }
+#birthday-focus time { color: var(--accent); font-family: Georgia, serif; margin-right: 6px; }
+#birthday-focus strong a:hover { color: var(--accent); }
+#birthday-focus strong .icon { color: var(--accent); width: 17px; }
+#birthday-focus .birthday-feature { padding: 8px 14px; gap: 12px; }
+#birthday-focus .birthday-copy strong { font-size: 21px; }
+#birthday-focus .birthday-copy > span { font-size: 14px; }
+#birthday-focus .exhibit-portrait { width: 98px; }
+#birthday-months {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 3px;
+  margin: 15px 0 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+#birthday-months button {
+  position: relative;
+  color: var(--faint);
+  border-radius: 8px;
+  font-size: 13px;
+  min-height: 40px;
+}
+#birthday-months .has-dates { color: var(--ink); }
+#birthday-months .has-dates::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+#birthday-months button:hover { background: var(--wash); }
+#birthday-months [aria-pressed="true"] { background: var(--wash); color: var(--accent); box-shadow: inset 0 0 0 1px var(--edge); }
+#birthday-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; }
+#birthday-list section:only-child, #birthday-list > p { grid-column: 1 / -1; }
+#birthday-list h3 { font-size: 14px; margin: 14px 0 4px; gap: 10px; color: var(--accent); }
+#birthday-list h3::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+#birthday-list > p { margin: 20px 0; }
+.birthday-row, .birthday-row a { display: flex; align-items: center; }
+.birthday-row { justify-content: space-between; gap: 6px; min-height: 56px; }
+.birthday-row a:first-child { flex: 1; gap: 12px; min-height: 50px; }
+.birthday-row .medallion { flex: none; width: 34px; outline-offset: 2px; }
+.birthday-row time { color: var(--accent); font: 15px Georgia, serif; white-space: nowrap; }
+.birthday-row strong { font-size: 14px; line-height: 1.45; font-weight: 500; }
+.birthday-row a:last-child { flex: none; min-height: 38px; color: var(--faint); font-size: 12px; gap: 4px; }
+.birthday-copy strong, .birthday-row strong, .color-copy h3 { text-wrap: balance; }
+.birthday-row .icon { width: 13px; color: var(--accent); }
+.birthday-row a:hover, .sample-links a:hover, .color-copy a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+#birthday-unknown:not(:empty) { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+#birthday-unknown + p { margin-top: 6px; }
+
+/* 保留原色，选中标记随亮度调整前景。 */
+#spectrum { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; padding: 4px; }
+#spectrum button {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: flex-start;
+  padding-block: 16px 33px;
+  background: var(--theme);
+  color: var(--theme-ink);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+#spectrum .medallion { width: 76%; max-width: 40px; box-shadow: 0 0 0 1px #fffd; }
+#spectrum button .icon { position: absolute; bottom: 9px; width: 14px; height: 14px; opacity: 0; }
+#spectrum button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+#spectrum button[aria-pressed="true"] .icon { opacity: 1; }
+#spectrum button:hover .medallion, #spectrum button:focus-visible .medallion { box-shadow: 0 0 0 3px var(--theme-ink); }
+#color-detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border-radius: 14px;
+  margin-top: 20px;
+  padding: 22px 26px;
+  background: radial-gradient(ellipse at 8% 50%, var(--tint-hover), transparent 85%), var(--wash);
+}
+#color-detail .exhibit-portrait { width: 41%; --ring-gap: 8px; }
+.color-copy { flex: 1; min-width: 0; }
+.color-copy h3 { margin: 0; font: 600 24px/1.4 var(--serif); color: var(--ink); }
+.color-copy h3 .icon { width: 20px; color: var(--accent); }
+.color-copy p { font-size: 13px; line-height: 1.6; margin: 3px 0 15px; }
+.color-value, #copy-color, .sample-links, .sample-links a { display: flex; align-items: center; gap: 7px; }
+.color-value { flex-wrap: wrap; }
+.color-value::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: var(--theme); box-shadow: 0 0 0 1px var(--glow); }
+.color-value input {
+  width: 8ch;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: 600 21px/1.5 Consolas, monospace;
+  user-select: all;
+}
+#copy-color { min-height: 38px; padding: 6px 12px; font-size: 13px; color: var(--accent); border: 1px solid var(--glow); border-radius: 9px; }
+#copy-color:hover { background: var(--tint); }
+#copy-status { display: block; min-height: 24px; color: var(--accent); font-size: 12px; }
+.sample-point { border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; }
+.sample-point code { white-space: nowrap; }
+.sample-links { gap: 22px; flex-wrap: wrap; }
+.sample-links a { min-height: 36px; color: var(--accent); font-size: 13px; }
+.sample-links .icon { width: 14px; }
+@media (max-width: 760px) {
+  #birthday-list { grid-template-columns: minmax(0, 1fr); }
+  #birthday-months { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  #birthday-months button:first-child { grid-row: span 2; }
+  #spectrum { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  #spectrum button { padding-block: 9px 20px; }
+  #spectrum button .icon { bottom: 4px; height: 12px; }
+  #color-detail { padding: 18px 14px; gap: 8px; }
+  #color-detail .exhibit-portrait { width: 35%; }
+  .color-value input { font-size: 18px; }
+}
+@media (max-width: 680px) {
+  #birthdays { margin-top: 4dvh; }
+  #colors { margin-top: max(4dvh, 50dvh - 350px); }
+  .archive { padding-top: 9px; }
+  .explore { margin-bottom: 14px; gap: 8px; }
+  .explore::before, .explore::after { display: none; }
+  .explore button { flex: 1; font-size: 13px; gap: 5px; }
+  #random-open { flex: 1.15; padding: 6px 4px; }
+  .explore .icon { width: 17px; height: 17px; }
+  .finder-count { column-gap: 5px; flex-wrap: wrap; padding-block: 4px; }
+  .finder-count, .finder-count button { font-size: 12px; }
+  #finder-random { margin-right: 6px; gap: 4px; }
+  .random-head { padding-block: 5px; font-size: 13px; }
+  #random-next { min-height: 36px; }
+  .random-pick { padding: 9px 10px; }
+  .random-pick .starter-meta { font-size: 12px; }
+  .reader:has(.random-head) .disclosure { scroll-margin-top: 192px; }
+  .exhibit-scroll { padding: 14px var(--inset) 18px; }
+  .birthday-feature, #birthday-focus .birthday-feature { padding: 10px; gap: 8px; }
+  .birthday-feature .exhibit-portrait, #birthday-focus .exhibit-portrait { width: 24%; --ring-gap: 2px; }
+  .birthday-feature .birthday-copy strong, #birthday-focus .birthday-copy strong { font-size: 17px; }
+  .birthday-feature .birthday-copy > span, #birthday-focus .birthday-copy > span { font-size: 13px; }
+  .birthday-copy small { font-size: 12px; }
+  .exhibit-link { font-size: 0; }
+  .exhibit-link .icon { width: 16px; height: 16px; margin: 0; }
+  #birthday-focus > strong { font-size: 18px; }
+  #birthday-months { margin-top: 10px; }
+  .birthday-row a:first-child { gap: 9px; }
+  .birthday-row .medallion { width: 30px; }
+  .birthday-row a:last-child { font-size: 11px; }
+  #color-detail { flex-direction: column; text-align: center; margin-top: 12px; padding-block: 12px; }
+  #color-detail .exhibit-portrait { width: clamp(100px, 18dvh, 154px); --ring-gap: 4px; }
+  .color-copy h3, .color-value, .sample-links { justify-content: center; }
+  .color-copy h3 { font-size: 20px; }
+  html:lang(ja) .color-copy h3 { font-size: min(5vw, 20px); letter-spacing: 0; }
+  html:lang(ja) .birthday-copy strong { font-size: min(4.1vw, 17px); }
+  .color-copy p { margin-bottom: 9px; text-align: center; }
+  .sample-point { padding-top: 8px; }
+  .sample-links { gap: 0 18px; }
+  #copy-status { min-height: 19px; }
+}
+@media (max-width: 480px) {
+  .explore { gap: 0; }
+  .explore button { flex-direction: column; min-height: 58px; text-wrap: balance; line-height: 1.35; }
+  #random-open { border-radius: 13px; }
+  #birthdays, #colors { --inset: 15px; }
+  #birthday-months button { font-size: 12px; }
+  .birthday-row strong { font-size: 13px; }
+  #spectrum .medallion { max-width: 31px; }
+  .color-value::before { width: 19px; height: 19px; }
+}
+@media (max-width: 365px) {
+  .explore button { font-size: 12px; }
+  #finder-random .icon, .random-head .icon, .exhibit-link { display: none; }
+  #finder-random { margin-right: 1px; }
+  #copy-color { padding-inline: 7px; }
+  .color-value { gap: 4px; }
+  .color-value input { width: 7.3ch; }
+  .birthday-row a:first-child { gap: 7px; }
+  .birthday-row a:last-child { max-width: 80px; }
+}
+@media (max-height: 530px) {
+  .reader:has(.random-head) .identity { position: static; }
 }

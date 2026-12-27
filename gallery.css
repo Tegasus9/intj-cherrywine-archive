@@ -322,10 +322,13 @@ h1 {
   box-shadow: 0 8px 30px #170f230d;
   transition: transform .25s, border-color .25s, box-shadow .25s;
 }
-.card:is(:hover, :focus-within) {
-  transform: translateY(-4px);
-  border-color: var(--tint-line);
-  box-shadow: 0 15px 35px #170f2320;
+/* 关闭档案后焦点会回到卡片，上浮只跟随实际悬停。 */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--tint-line);
+    box-shadow: 0 15px 35px #170f2320;
+  }
 }
 .card::before {
   content: "";
@@ -1552,7 +1555,7 @@ html:lang(en) .profile-body p { text-align: left; }
   dialog[open]::backdrop, .reader, .profile-body > *, .revelation { animation: appear .2s ease-out; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card:is(:hover, :focus-within) { transform: none; }
+  .card:hover { transform: none; }
   *, *::before, *::after { transition: none !important; }
 }
 

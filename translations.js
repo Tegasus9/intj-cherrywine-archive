@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "修复角色卡片上浮后不回落的问题": ["Fixed character cards staying raised","キャラクターカードが浮いたままになる不具合を修正"],
+  "关闭档案或点击收藏后，移开鼠标即可让卡片回到原位。键盘操作保留焦点描边，触屏轻点不再触发上浮。": ["Cards settle back when the pointer leaves, even after closing a profile or clicking the heart. Keyboard focus keeps its outline, and tapping a card no longer lifts it.","プロフィールを閉じたりハートを押したりした後も、マウスを離すとカードが元の位置に戻ります。キーボード操作ではフォーカス枠を残し、タップではカードが浮かないようにしました。"],
   "调整图鉴和收藏页的角色卡片": ["Updated character cards in the gallery and Favorites","図鑑とお気に入りのキャラクターカードを調整"],
   "卡片增加柔和阴影，悬停或键盘聚焦时轻微上浮。手机端放大头像，缩小卡片间距。": ["Cards now have a soft shadow and lift slightly on hover or keyboard focus. Phones show larger portraits with less space between cards.","カードに柔らかな影を付け、マウスを重ねたときやキーボードでフォーカスしたときに少し浮き上がるようにしました。スマートフォンでは顔写真を大きくし、カードの間隔を狭めました。"],
   "为角色卡片添加主题色顶线和细边框": ["Thin borders and color accents for character cards","キャラクターカードに細い枠線とテーマカラーの上線を追加"],

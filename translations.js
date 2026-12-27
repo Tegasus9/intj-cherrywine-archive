@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "居中大厅的「今天看什么？」按钮": ["Centered the lobby’s “What to watch?” button","展示室の「今日は何を見る？」ボタンを中央に配置"],
+  "两侧入口等宽排列，切换语言时中间按钮保持居中。中文和日文按钮收紧了全角问号右侧的留白。": ["Equal space on either side keeps the button centered in all three languages. The Chinese and Japanese labels now have less space after the question mark.","左右の枠を同じ幅にし、言語を切り替えてもボタンが中央に並ぶようにしました。中国語と日本語では全角の疑問符の右側の余白を詰めました。"],
   "调整年表和收藏页的快捷入口": ["Shortcuts on By year and Favorites","作品年表とお気に入りのショートカットを調整"],
   "作品年表隐藏大厅的三个入口。我的收藏只保留「今天看什么？」，按钮移至收藏数量旁。": ["The three lobby shortcuts are hidden on By year. Favorites keeps only “What to watch?” next to the count.","作品年表では展示室の3つのショートカットを非表示にしました。お気に入りでは「今日は何を見る？」だけを残し、件数の横に移動しました。"],
   "角色生日历、角色色彩馆和「今天看什么？」": ["Birthdays, the color gallery and a random watch pick","誕生日カレンダー、カラーパレットと「今日は何を見る？」"],

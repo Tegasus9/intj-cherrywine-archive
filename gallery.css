@@ -2016,17 +2016,20 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   gap: 8px;
 }
 .explore { justify-content: center; gap: clamp(16px, 3vw, 48px); margin-bottom: 20px; }
-.explore::before, .explore::after {
+.explore-side { display: flex; flex: 1; align-items: center; gap: inherit; }
+.explore-side:first-child::before, .explore-side:last-child::after {
   content: "";
   flex: 1;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--line));
 }
-.explore::after { transform: rotate(180deg); }
+.explore-side:last-child::after { transform: rotate(180deg); }
 .explore button { justify-content: center; color: var(--secondary, #cdc6dd); min-height: 42px; }
 .explore .icon { color: var(--accent); width: 20px; height: 20px; }
 .explore button:hover, #random-open { color: var(--accent); }
 #random-open { font-weight: 600; padding: 6px 20px; border-radius: 24px; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+/* 全角问号右侧的字面留白会让整组图文看起来偏左。 */
+#random-open:is(:lang(zh), :lang(ja)) span { margin-inline-end: -.4em; }
 .section-heading #random-open {
   display: inline-flex;
   align-items: center;
@@ -2251,7 +2254,7 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   #colors { margin-top: max(4dvh, 50dvh - 350px); }
   .archive:has(.explore:not([hidden])) { padding-top: 9px; }
   .explore { margin-bottom: 14px; gap: 8px; }
-  .explore::before, .explore::after { display: none; }
+  .explore-side::before, .explore-side::after { display: none; }
   .explore button { flex: 1; font-size: 13px; gap: 5px; }
   #random-open { flex: 1.15; padding: 6px 4px; }
   .explore .icon { width: 17px; height: 17px; }

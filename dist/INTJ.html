@@ -2135,17 +2135,20 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   gap: 8px;
 }
 .explore { justify-content: center; gap: clamp(16px, 3vw, 48px); margin-bottom: 20px; }
-.explore::before, .explore::after {
+.explore-side { display: flex; flex: 1; align-items: center; gap: inherit; }
+.explore-side:first-child::before, .explore-side:last-child::after {
   content: "";
   flex: 1;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--line));
 }
-.explore::after { transform: rotate(180deg); }
+.explore-side:last-child::after { transform: rotate(180deg); }
 .explore button { justify-content: center; color: var(--secondary, #cdc6dd); min-height: 42px; }
 .explore .icon { color: var(--accent); width: 20px; height: 20px; }
 .explore button:hover, #random-open { color: var(--accent); }
 #random-open { font-weight: 600; padding: 6px 20px; border-radius: 24px; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+/* 全角问号右侧的字面留白会让整组图文看起来偏左。 */
+#random-open:is(:lang(zh), :lang(ja)) span { margin-inline-end: -.4em; }
 .section-heading #random-open {
   display: inline-flex;
   align-items: center;
@@ -2370,7 +2373,7 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   #colors { margin-top: max(4dvh, 50dvh - 350px); }
   .archive:has(.explore:not([hidden])) { padding-top: 9px; }
   .explore { margin-bottom: 14px; gap: 8px; }
-  .explore::before, .explore::after { display: none; }
+  .explore-side::before, .explore-side::after { display: none; }
   .explore button { flex: 1; font-size: 13px; gap: 5px; }
   #random-open { flex: 1.15; padding: 6px 4px; }
   .explore .icon { width: 17px; height: 17px; }
@@ -3229,9 +3232,13 @@ Public License instead of this License.  But first, please read
 
     <section class="wrap archive" aria-labelledby="gallery-title">
       <div class="explore">
-        <button id="birthdays-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#calendar-icon"/></svg>角色生日历</button>
-        <button id="random-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#shuffle-icon"/></svg>今天看什么？</button>
-        <button id="colors-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#palette-icon"/></svg>角色色彩馆</button>
+        <div class="explore-side">
+          <button id="birthdays-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#calendar-icon"/></svg>角色生日历</button>
+        </div>
+        <button id="random-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#shuffle-icon"/></svg><span>今天看什么？</span></button>
+        <div class="explore-side">
+          <button id="colors-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#palette-icon"/></svg>角色色彩馆</button>
+        </div>
       </div>
       <div class="toolbar">
         <div class="section-heading">
@@ -3502,7 +3509,13 @@ Public License instead of this License.  But first, please read
     </div>
     <div id="developer-log" class="journal-list" hidden>
       <details open>
-        <summary><time datetime="2026-12-27">2026.12.27</time><span>1 条更新</span></summary>
+        <summary><time datetime="2026-12-27">2026.12.27</time><span>2 条更新</span></summary>
+        <article>
+          <h3>居中大厅的「今天看什么？」按钮<time datetime="2026-12-27T20:00:43+08:00">20:00:43</time></h3>
+          <ul>
+            <li>两侧入口等宽排列，切换语言时中间按钮保持居中。中文和日文按钮收紧了全角问号右侧的留白。</li>
+          </ul>
+        </article>
         <article>
           <h3>调整年表和收藏页的快捷入口<time datetime="2026-12-27T19:56:02+08:00">19:56:02</time></h3>
           <ul>
@@ -4425,6 +4438,8 @@ const stories = {
 
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "居中大厅的「今天看什么？」按钮": ["Centered the lobby’s “What to watch?” button","展示室の「今日は何を見る？」ボタンを中央に配置"],
+  "两侧入口等宽排列，切换语言时中间按钮保持居中。中文和日文按钮收紧了全角问号右侧的留白。": ["Equal space on either side keeps the button centered in all three languages. The Chinese and Japanese labels now have less space after the question mark.","左右の枠を同じ幅にし、言語を切り替えてもボタンが中央に並ぶようにしました。中国語と日本語では全角の疑問符の右側の余白を詰めました。"],
   "调整年表和收藏页的快捷入口": ["Shortcuts on By year and Favorites","作品年表とお気に入りのショートカットを調整"],
   "作品年表隐藏大厅的三个入口。我的收藏只保留「今天看什么？」，按钮移至收藏数量旁。": ["The three lobby shortcuts are hidden on By year. Favorites keeps only “What to watch?” next to the count.","作品年表では展示室の3つのショートカットを非表示にしました。お気に入りでは「今日は何を見る？」だけを残し、件数の横に移動しました。"],
   "角色生日历、角色色彩馆和「今天看什么？」": ["Birthdays, the color gallery and a random watch pick","誕生日カレンダー、カラーパレットと「今日は何を見る？」"],
@@ -6802,7 +6817,7 @@ function showPage(page) {
   $(".explore").hidden = currentPage !== "home";
   const randomButton = $("#random-open");
   if (currentPage === "favorites") $("#count").after(randomButton);
-  else $("#colors-open").before(randomButton);
+  else $(".explore-side").after(randomButton);
   for (const opt of sort.options) opt.hidden = timeline && ["curated", "name"].includes(opt.value);
   sort.value = timeline ? "oldest" : "curated";
   query.setAttribute("aria-label", currentPage === "upcoming" ? tr("搜索预告、角色或作品") : currentPage === "favorites" ? tr("搜索我的收藏") : tr("搜索角色或作品"));

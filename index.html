@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <script id="site-build" type="application/json">{"version":"7952b9d3ee0a","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"fa9cc90e5f68","hero-homura":"96506f844ba2","hero-kurisu":"bff3ad83350a","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
+  <script id="site-build" type="application/json">{"version":"77cb66e59f47","images":{"ai":"152a9275b4a8","elaina":"ea1381e1e9c3","hero-ai":"fa9cc90e5f68","hero-homura":"96506f844ba2","hero-kurisu":"bff3ad83350a","homura":"378121321a87","kaguya":"62cccd711222","kurisu":"9fb1b0113ee7","kyoko":"ad363d504dd0","motoko":"f8da33570d65","reina":"6e84869a080d","shinobu":"87ef059444c6","suzune":"0200dad790e9","victorique":"50631c2b4de6","yukino":"2f918f36ad03"}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0b13">
   <script>
@@ -23,17 +23,17 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/hero-homura.webp?v=96506f844ba2">
-  <link rel="stylesheet" href="gallery.css?v=aba95ab65588">
+  <link rel="stylesheet" href="gallery.css?v=a33db199800a">
   <script defer src="characters.js?v=c31663af8dbb"></script>
   <script defer src="episodes.js?v=61a55c59ed84"></script>
-  <script defer src="translations.js?v=728a0dc5a120"></script>
+  <script defer src="translations.js?v=2b542e9ba2e0"></script>
   <script defer src="locale.js?v=3b5bb9241323"></script>
   <script defer src="vignettes.js?v=8e50dec84a7d"></script>
   <script defer src="resonance.js?v=06d510a1b54f"></script>
   <script defer src="picks.js?v=b3c75b400e16"></script>
   <script defer src="exhibits.js?v=ca06c6789ef2"></script>
   <script defer src="ticket-codes.js?v=246517c96883"></script>
-  <script defer src="gallery.js?v=cea3127a69b9"></script>
+  <script defer src="gallery.js?v=e3dd1d6f0e8a"></script>
   <script defer src="souvenirs.js?v=ae18ef5517d5"></script>
 </head>
 <body>
@@ -157,9 +157,13 @@
 
     <section class="wrap archive" aria-labelledby="gallery-title">
       <div class="explore">
-        <button id="birthdays-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#calendar-icon"/></svg>角色生日历</button>
-        <button id="random-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#shuffle-icon"/></svg>今天看什么？</button>
-        <button id="colors-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#palette-icon"/></svg>角色色彩馆</button>
+        <div class="explore-side">
+          <button id="birthdays-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#calendar-icon"/></svg>角色生日历</button>
+        </div>
+        <button id="random-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#shuffle-icon"/></svg><span>今天看什么？</span></button>
+        <div class="explore-side">
+          <button id="colors-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#palette-icon"/></svg>角色色彩馆</button>
+        </div>
       </div>
       <div class="toolbar">
         <div class="section-heading">
@@ -430,7 +434,13 @@
     </div>
     <div id="developer-log" class="journal-list" hidden>
       <details open>
-        <summary><time datetime="2026-12-27">2026.12.27</time><span>1 条更新</span></summary>
+        <summary><time datetime="2026-12-27">2026.12.27</time><span>2 条更新</span></summary>
+        <article>
+          <h3>居中大厅的「今天看什么？」按钮<time datetime="2026-12-27T20:00:43+08:00">20:00:43</time></h3>
+          <ul>
+            <li>两侧入口等宽排列，切换语言时中间按钮保持居中。中文和日文按钮收紧了全角问号右侧的留白。</li>
+          </ul>
+        </article>
         <article>
           <h3>调整年表和收藏页的快捷入口<time datetime="2026-12-27T19:56:02+08:00">19:56:02</time></h3>
           <ul>

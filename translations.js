@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "日文版角色名统一链接至 Pixiv 百科": ["All Japanese character names now link to the Pixiv Encyclopedia","日本語版のキャラクター名からピクシブ百科事典へ"],
+  "在日文版档案中点击角色名，即可打开对应的 Pixiv 百科词条。站外页面可能含剧透。": ["Select a character’s name in a Japanese profile to open their Pixiv Encyclopedia entry. It may contain spoilers.","日本語版の人物紹介でキャラクター名を押すと、ピクシブ百科事典の該当記事が開きます。リンク先はネタバレにご注意ください。"],
   "角色名链接新增萌娘百科、MyAnimeList 和 Niconico 大百科": ["Character links now include Moegirlpedia, MyAnimeList and Nico Nico Pedia","人物紹介に萌娘百科、MyAnimeList、ニコニコ大百科へのリンクを追加"],
   "中文版点击角色名可直达萌娘百科。英文和日文版优先打开维基百科独立词条，缺少时分别打开 MyAnimeList 和 Niconico 大百科。站外页面可能含剧透。": ["Select a character’s name in Chinese to open Moegirlpedia. If a character has no dedicated Wikipedia article in English or Japanese, the link opens MyAnimeList in English or Nico Nico Pedia in Japanese. External pages may contain spoilers.","日本語版でキャラクター名を押すと、ウィキペディアに単独記事があればその記事が、なければニコニコ大百科が開きます。英語版では単独記事がない場合に MyAnimeList を開き、中国語版では萌娘百科を開きます。リンク先はネタバレにご注意ください。"],
   "点击角色名查看人物资料": ["Explore a character by selecting their name","キャラクター名から人物情報へ"],

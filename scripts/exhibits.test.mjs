@@ -42,6 +42,7 @@ test("角色名按语言选择独立词条，作品与声优仍使用维基百�
       assert.equal(new URL(url).protocol, "https:");
       assert(!urls.has(url), c.id);
       urls.add(url);
+      if (lang === "ja") assert.equal(decodeURI(url), "https://dic.pixiv.net/a/" + c.jp, c.id);
       if (lang === "zh" && c.characterPages?.moegirl) assert.equal(new URL(url).hostname, "zh.moegirl.org.cn", c.id);
       if (lang === "en" && c.characterPages?.myAnimeList) assert.match(c.characterPages.myAnimeList, /^\d+\/[\w-]+$/);
       for (const field of ["work", "voice"]) {
@@ -54,17 +55,16 @@ test("角色名按语言选择独立词条，作品与声优仍使用维基百�
 test("缺少角色独立词条时按各语言的资料源顺序取下一项", () => {
   const c = {
     wikipedia: {name: ["中", "EN", "日"]}, bangumi: {character: 1},
-    characterPages: {moegirl: "中", myAnimeList: "1/Name", anilist: 2, niconico: "日"}
+    jp: "日本語名", characterPages: {moegirl: "中", myAnimeList: "1/Name", anilist: 2}
   };
   const sites = () => ["zh", "en", "ja"].map(lang => profileSource(c, "name", lang).site);
-  assert.deepEqual(sites(), ["萌娘百科", "Wikipedia", "ウィキペディア"]);
+  assert.deepEqual(sites(), ["萌娘百科", "Wikipedia", "ピクシブ百科事典"]);
   delete c.characterPages.moegirl;
   assert.equal(profileSource(c, "name", "zh").site, "维基百科");
   c.wikipedia.name.fill(null);
-  assert.deepEqual(sites(), ["Bangumi", "MyAnimeList", "ニコニコ大百科"]);
+  assert.deepEqual(sites(), ["Bangumi", "MyAnimeList", "ピクシブ百科事典"]);
   delete c.characterPages.myAnimeList;
-  delete c.characterPages.niconico;
-  assert.deepEqual(sites(), ["Bangumi", "AniList", "Bangumi"]);
+  assert.deepEqual(sites(), ["Bangumi", "AniList", "ピクシブ百科事典"]);
 });
 
 test("生日按月日排序，有可核对的来源与三语寄语，未确认的不填日期", () => {

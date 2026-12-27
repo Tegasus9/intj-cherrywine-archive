@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "调整年表和收藏页的快捷入口": ["Shortcuts on By year and Favorites","作品年表とお気に入りのショートカットを調整"],
+  "作品年表隐藏大厅的三个入口。我的收藏只保留「今天看什么？」，按钮移至收藏数量旁。": ["The three lobby shortcuts are hidden on By year. Favorites keeps only “What to watch?” next to the count.","作品年表では展示室の3つのショートカットを非表示にしました。お気に入りでは「今日は何を見る？」だけを残し、件数の横に移動しました。"],
   "角色生日历、角色色彩馆和「今天看什么？」": ["Birthdays, the color gallery and a random watch pick","誕生日カレンダー、カラーパレットと「今日は何を見る？」"],
   "按月查阅 9 位角色的生日和出处。生日当天，大厅会展出她的肖像和专属寄语。": ["Browse nine birthdays by month and check their sources. On each birthday, the lobby features a portrait and a personal message.","出典を確認できた9人の誕生日を月別に掲載。当日は展示室に肖像とお祝いのメッセージが登場します。"],
   "点选 12 种主题色，查看官方原图的取色部位和像素坐标。色号可以直接复制，也能手动选取。": ["Explore 12 colors, see exactly where each was sampled in the official artwork and copy or select its HEX code.","12色のテーマカラーから選ぶと、公式画像の採色箇所と座標を確認できます。カラーコードはボタンでも手動でもコピーできます。"],

@@ -2008,8 +2008,8 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   #finder-results { overflow: visible; }
 }
 
-/* 图鉴上方的三个入口，检索和收藏时也能从当前列表抽选。 */
-.archive { padding-top: 16px; }
+/* 图鉴上方展示三个入口，收藏页只在标题旁保留随机推荐。 */
+.archive:has(.explore:not([hidden])) { padding-top: 16px; }
 .explore, .explore button, #finder-random, .random-head, #random-next {
   display: flex;
   align-items: center;
@@ -2027,6 +2027,30 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 .explore .icon { color: var(--accent); width: 20px; height: 20px; }
 .explore button:hover, #random-open { color: var(--accent); }
 #random-open { font-weight: 600; padding: 6px 20px; border-radius: 24px; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.section-heading #random-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  font-size: 14px;
+  white-space: nowrap;
+  flex: none;
+}
+@media (max-width: 1150px) {
+  .toolbar:has(#random-open) { flex-wrap: wrap; }
+  .toolbar:has(#random-open) #genres { order: 3; width: 100%; }
+}
+@media (max-width: 540px) {
+  .section-heading #random-open { padding: 7px 9px; font-size: 12px; gap: 4px; }
+  .toolbar:has(#random-open) .sorting { min-height: 34px; }
+  .toolbar:has(#random-open) #sort-label { display: none; }
+}
+@media (max-width: 380px) {
+  .toolbar:has(#random-open), .section-heading:has(#random-open) { column-gap: 5px; }
+  .section-heading:has(#random-open) #count::before { margin-right: 4px; }
+  html:lang(en) .section-heading:has(#random-open) #gallery-title { font-size: 5.6vw; }
+  .section-heading #random-open .icon { display: none; }
+}
 #random-open:enabled:hover { background: color-mix(in srgb, var(--accent) 17%, transparent); }
 #random-open:disabled, #finder-random:disabled, #random-next:disabled { opacity: .5; cursor: default; text-decoration: none; }
 #finder-random { margin-left: auto; margin-right: 10px; min-height: 34px; font-weight: 600; }
@@ -2225,7 +2249,7 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 @media (max-width: 680px) {
   #birthdays { margin-top: 4dvh; }
   #colors { margin-top: max(4dvh, 50dvh - 350px); }
-  .archive { padding-top: 9px; }
+  .archive:has(.explore:not([hidden])) { padding-top: 9px; }
   .explore { margin-bottom: 14px; gap: 8px; }
   .explore::before, .explore::after { display: none; }
   .explore button { flex: 1; font-size: 13px; gap: 5px; }

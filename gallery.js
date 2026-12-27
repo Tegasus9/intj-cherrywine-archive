@@ -382,6 +382,10 @@ function showPage(page) {
   });
   for (const el of [profile, ...infoDialogs]) if (el.open) el.close();
   const timeline = currentPage === "years";
+  $(".explore").hidden = currentPage !== "home";
+  const randomButton = $("#random-open");
+  if (currentPage === "favorites") $("#count").after(randomButton);
+  else $("#colors-open").before(randomButton);
   for (const opt of sort.options) opt.hidden = timeline && ["curated", "name"].includes(opt.value);
   sort.value = timeline ? "oldest" : "curated";
   query.setAttribute("aria-label", currentPage === "upcoming" ? tr("搜索预告、角色或作品") : currentPage === "favorites" ? tr("搜索我的收藏") : tr("搜索角色或作品"));

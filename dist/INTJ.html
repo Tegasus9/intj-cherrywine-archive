@@ -2127,8 +2127,8 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   #finder-results { overflow: visible; }
 }
 
-/* 图鉴上方的三个入口，检索和收藏时也能从当前列表抽选。 */
-.archive { padding-top: 16px; }
+/* 图鉴上方展示三个入口，收藏页只在标题旁保留随机推荐。 */
+.archive:has(.explore:not([hidden])) { padding-top: 16px; }
 .explore, .explore button, #finder-random, .random-head, #random-next {
   display: flex;
   align-items: center;
@@ -2146,6 +2146,30 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 .explore .icon { color: var(--accent); width: 20px; height: 20px; }
 .explore button:hover, #random-open { color: var(--accent); }
 #random-open { font-weight: 600; padding: 6px 20px; border-radius: 24px; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.section-heading #random-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  font-size: 14px;
+  white-space: nowrap;
+  flex: none;
+}
+@media (max-width: 1150px) {
+  .toolbar:has(#random-open) { flex-wrap: wrap; }
+  .toolbar:has(#random-open) #genres { order: 3; width: 100%; }
+}
+@media (max-width: 540px) {
+  .section-heading #random-open { padding: 7px 9px; font-size: 12px; gap: 4px; }
+  .toolbar:has(#random-open) .sorting { min-height: 34px; }
+  .toolbar:has(#random-open) #sort-label { display: none; }
+}
+@media (max-width: 380px) {
+  .toolbar:has(#random-open), .section-heading:has(#random-open) { column-gap: 5px; }
+  .section-heading:has(#random-open) #count::before { margin-right: 4px; }
+  html:lang(en) .section-heading:has(#random-open) #gallery-title { font-size: 5.6vw; }
+  .section-heading #random-open .icon { display: none; }
+}
 #random-open:enabled:hover { background: color-mix(in srgb, var(--accent) 17%, transparent); }
 #random-open:disabled, #finder-random:disabled, #random-next:disabled { opacity: .5; cursor: default; text-decoration: none; }
 #finder-random { margin-left: auto; margin-right: 10px; min-height: 34px; font-weight: 600; }
@@ -2344,7 +2368,7 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 @media (max-width: 680px) {
   #birthdays { margin-top: 4dvh; }
   #colors { margin-top: max(4dvh, 50dvh - 350px); }
-  .archive { padding-top: 9px; }
+  .archive:has(.explore:not([hidden])) { padding-top: 9px; }
   .explore { margin-bottom: 14px; gap: 8px; }
   .explore::before, .explore::after { display: none; }
   .explore button { flex: 1; font-size: 13px; gap: 5px; }
@@ -3478,6 +3502,15 @@ Public License instead of this License.  But first, please read
     </div>
     <div id="developer-log" class="journal-list" hidden>
       <details open>
+        <summary><time datetime="2026-12-27">2026.12.27</time><span>1 条更新</span></summary>
+        <article>
+          <h3>调整年表和收藏页的快捷入口<time datetime="2026-12-27T19:56:02+08:00">19:56:02</time></h3>
+          <ul>
+            <li>作品年表隐藏大厅的三个入口。我的收藏只保留「今天看什么？」，按钮移至收藏数量旁。</li>
+          </ul>
+        </article>
+      </details>
+      <details>
         <summary><time datetime="2026-12-26">2026.12.26</time><span>3 条更新</span></summary>
         <article>
           <h3>刷新三语展示图<time datetime="2026-12-26T19:48:34+08:00">19:48:34</time></h3>
@@ -4392,6 +4425,8 @@ const stories = {
 
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "调整年表和收藏页的快捷入口": ["Shortcuts on By year and Favorites","作品年表とお気に入りのショートカットを調整"],
+  "作品年表隐藏大厅的三个入口。我的收藏只保留「今天看什么？」，按钮移至收藏数量旁。": ["The three lobby shortcuts are hidden on By year. Favorites keeps only “What to watch?” next to the count.","作品年表では展示室の3つのショートカットを非表示にしました。お気に入りでは「今日は何を見る？」だけを残し、件数の横に移動しました。"],
   "角色生日历、角色色彩馆和「今天看什么？」": ["Birthdays, the color gallery and a random watch pick","誕生日カレンダー、カラーパレットと「今日は何を見る？」"],
   "按月查阅 9 位角色的生日和出处。生日当天，大厅会展出她的肖像和专属寄语。": ["Browse nine birthdays by month and check their sources. On each birthday, the lobby features a portrait and a personal message.","出典を確認できた9人の誕生日を月別に掲載。当日は展示室に肖像とお祝いのメッセージが登場します。"],
   "点选 12 种主题色，查看官方原图的取色部位和像素坐标。色号可以直接复制，也能手动选取。": ["Explore 12 colors, see exactly where each was sampled in the official artwork and copy or select its HEX code.","12色のテーマカラーから選ぶと、公式画像の採色箇所と座標を確認できます。カラーコードはボタンでも手動でもコピーできます。"],
@@ -6764,6 +6799,10 @@ function showPage(page) {
   });
   for (const el of [profile, ...infoDialogs]) if (el.open) el.close();
   const timeline = currentPage === "years";
+  $(".explore").hidden = currentPage !== "home";
+  const randomButton = $("#random-open");
+  if (currentPage === "favorites") $("#count").after(randomButton);
+  else $("#colors-open").before(randomButton);
   for (const opt of sort.options) opt.hidden = timeline && ["curated", "name"].includes(opt.value);
   sort.value = timeline ? "oldest" : "curated";
   query.setAttribute("aria-label", currentPage === "upcoming" ? tr("搜索预告、角色或作品") : currentPage === "favorites" ? tr("搜索我的收藏") : tr("搜索角色或作品"));

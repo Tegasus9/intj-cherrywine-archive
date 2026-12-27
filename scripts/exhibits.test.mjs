@@ -15,15 +15,19 @@ function translated(key) {
 
 test("角色档案有三语维基百科词条和 Bangumi 编号，同一位声优共用档案", () => {
   const voices = new Map();
+  const characters = new Set();
   for (const {id, voice, bangumi, wikipedia} of roster) {
-    for (const key of ["work", "voice"]) {
+    for (const key of ["name", "work", "voice"]) {
       const titles = wikipedia[key];
       assert.equal(titles.length, 3, id + " " + key);
-      assert(titles.every(title => title.trim() && !/[?#]/.test(title)), id + " " + key);
+      assert(titles.every(title => (key === "name" && title === null) ||
+        (typeof title === "string" && title.trim() && !/[?#]/.test(title))), id + " " + key);
     }
-    for (const key of ["subject", "person"]) {
+    for (const key of ["subject", "person", "character"]) {
       assert(Number.isSafeInteger(bangumi[key]) && bangumi[key] > 0, id + " " + key);
     }
+    assert(!characters.has(bangumi.character), id);
+    characters.add(bangumi.character);
     const profile = [bangumi.person, ...wikipedia.voice];
     if (voices.has(voice)) assert.deepEqual(profile, voices.get(voice), voice);
     voices.set(voice, profile);

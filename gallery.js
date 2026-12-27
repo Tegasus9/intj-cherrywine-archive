@@ -491,9 +491,12 @@ function referenceLink(url, text, source) {
   return externalLink(url, text, `${text} · ${source} · ${notice}`);
 }
 
-function wikipediaLink(c, field) {
-  const title = choose(...c.wikipedia[field]).replaceAll(" ", "_");
-  return referenceLink(`https://${lang}.wikipedia.org/wiki/${encodeURI(title)}`, c[field],
+function profileReference(c, field) {
+  const title = choose(...c.wikipedia[field]);
+  if (field === "name" && !title) {
+    return referenceLink(`https://bgm.tv/character/${c.bangumi.character}`, c.name, "Bangumi");
+  }
+  return referenceLink(`https://${lang}.wikipedia.org/wiki/${encodeURI(title.replaceAll(" ", "_"))}`, c[field],
     choose("维基百科", "Wikipedia", "ウィキペディア"));
 }
 
@@ -1096,6 +1099,7 @@ function showProfile(c, sequence, panel = "bio") {
   const motif = profileBackdrop(c.id);
   const entry = recommendation(c);
   const copyLabel = choose("复制当前档案链接", "Copy link to this section", "この欄のリンクをコピー");
+  const nameLink = profileReference(c, "name");
   profile.style.cssText = characterTheme(c);
   profile.innerHTML = `
     <button class="round dismiss" aria-label="${tr("关闭档案")}" autofocus>${icon("close")}</button>
@@ -1104,7 +1108,7 @@ function showProfile(c, sequence, panel = "bio") {
         ${motif.base}
         ${heartButton(c)}
         <div class="profile-frame">${motif.top}${medallion(c)}</div>
-        <h2 id="profile-title" class="${c.name.length > 6 ? "long" : ""}">${c.name}</h2>
+        <h2 id="profile-title" class="${c.name.length > 6 ? "long" : ""}">${nameLink}</h2>
         <div class="roman" lang="${lang === "en" ? "ja" : "en"}">${lang === "en" ? c.jp : c.roman}</div>
         <div class="identity-meta">
           <span class="theme-color">${tr("主题色")} <code>${c.themeColor}</code></span>
@@ -1115,13 +1119,13 @@ function showProfile(c, sequence, panel = "bio") {
       <section class="details">
         <div class="identity">
           <div class="work">
-            <div class="work-title">${icon("film")}${wikipediaLink(c, "work")}
+            <div class="work-title">${icon("film")}${profileReference(c, "work")}
               <button class="copy-link" title="${copyLabel}" aria-label="${copyLabel}">${icon("chain")}</button>
             </div>
             <div class="facts">
-              <span class="mobile-name">${c.name}</span>
+              <span class="mobile-name">${nameLink}</span>
               <span>${c.year}${choose(c.id === "motoko" ? " 年上映" : " 年开播", "", "年公開")}</span>
-              <span class="cast">${choose("日语配音　","Voice (JP) · ","声　")}${wikipediaLink(c, "voice")}</span>
+              <span class="cast">${choose("日语配音　","Voice (JP) · ","声　")}${profileReference(c, "voice")}</span>
             </div>
           </div>
           ${regionControl("region")}

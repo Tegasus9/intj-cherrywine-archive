@@ -1,5 +1,6 @@
 // 顺序决定图鉴中的展位。年份和配音以所列动画的日语版为准。
-// wikipedia 的作品、声优词条按中、英、日排列。bangumi 的 subject 和 person 对应动画及其日语声优。
+// wikipedia 按中、英、日排列。角色没有独立词条时填 null，改用 bangumi.character。
+// bangumi 的 subject 和 person 对应所列动画及其日语声优。
 // 生日只录有出处的月日，寄语由本馆撰写。取色点按官方原图左上角为原点，详见 colors.md。
 const characters = [
   {
@@ -8,10 +9,11 @@ const characters = [
     name: "晓美焰", roman: "Akemi Homura", jp: "暁美ほむら",
     work: "魔法少女小圆", year: 2011, voice: "斋藤千和", genres: ["奇幻", "悬疑"],
     wikipedia: {
+      name: ["晓美焰", "Homura Akemi", "暁美ほむら"],
       work: ["魔法少女小圓", "Puella Magi Madoka Magica", "魔法少女まどか☆マギカ"],
       voice: ["斋藤千和", "Chiwa Saitō", "斎藤千和"]
     },
-    bangumi: { subject: 9717, person: 4249 },
+    bangumi: { subject: 9717, person: 4249, character: 10440 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss2539"],
       ["Netflix", "https://www.netflix.com/title/70302572"]
@@ -34,10 +36,11 @@ const characters = [
     name: "牧濑红莉栖", roman: "Makise Kurisu", jp: "牧瀬紅莉栖",
     work: "命运石之门", year: 2011, voice: "今井麻美", genres: ["科幻", "悬疑"],
     wikipedia: {
+      name: [null, null, null],
       work: ["命運石之門", "Steins;Gate (TV series)", "STEINS;GATE (アニメ)"],
       voice: ["今井麻美", "Asami Imai", "今井麻美"]
     },
-    bangumi: { subject: 10380, person: 4061 },
+    bangumi: { subject: 10380, person: 4061, character: 12393 },
     watch: [
       ["Crunchyroll", "https://www.crunchyroll.com/series/GYWE7W5GY/steinsgate"],
       ["Netflix", "https://www.netflix.com/title/80005874"]
@@ -59,10 +62,11 @@ const characters = [
     name: "雪之下雪乃", roman: "Yukinoshita Yukino", jp: "雪ノ下雪乃",
     work: "我的青春恋爱物语果然有问题", year: 2013, voice: "早见沙织", genres: ["校园", "恋爱"],
     wikipedia: {
+      name: ["雪之下雪乃", null, null],
       work: ["果然我的青春戀愛喜劇搞錯了。 (動畫)", "My Youth Romantic Comedy Is Wrong, as I Expected", "やはり俺の青春ラブコメはまちがっている。 (アニメ)"],
       voice: ["早見沙織", "Saori Hayami", "早見沙織"]
     },
-    bangumi: { subject: 54433, person: 4895 },
+    bangumi: { subject: 54433, person: 4895, character: 19040 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss1539"],
       ["Netflix", "https://www.netflix.com/title/81465193"]
@@ -83,10 +87,11 @@ const characters = [
     name: "四宫辉夜", roman: "Shinomiya Kaguya", jp: "四宮かぐや",
     work: "辉夜大小姐想让我告白", year: 2019, voice: "古贺葵", genres: ["恋爱", "校园"],
     wikipedia: {
+      name: [null, "Kaguya Shinomiya", null],
       work: ["輝夜姬想讓人告白～天才們的戀愛頭腦戰～", "Kaguya-sama: Love Is War", "かぐや様は告らせたい〜天才たちの恋愛頭脳戦〜"],
       voice: ["古賀葵", "Aoi Koga", "古賀葵"]
     },
-    bangumi: { subject: 248175, person: 19606 },
+    bangumi: { subject: 248175, person: 19606, character: 66899 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss26274"],
       ["Netflix", "https://www.netflix.com/title/81061754"]
@@ -108,10 +113,11 @@ const characters = [
     name: "雾切响子", roman: "Kirigiri Kyoko", jp: "霧切響子",
     work: "弹丸论破 希望的学园与绝望高中生", year: 2013, voice: "日笠阳子", genres: ["悬疑", "校园"],
     wikipedia: {
+      name: [null, null, null],
       work: ["槍彈辯駁 希望學園與絕望高中生", "Danganronpa: The Animation", "ダンガンロンパ 希望の学園と絶望の高校生"],
       voice: ["日笠陽子", "Yoko Hikasa", "日笠陽子"]
     },
-    bangumi: { subject: 56093, person: 5119 },
+    bangumi: { subject: 56093, person: 5119, character: 12887 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep605596"],
       ["Netflix", "https://www.netflix.com/title/80145301"]
@@ -131,10 +137,11 @@ const characters = [
     name: "灰原哀", roman: "Haibara Ai", jp: "灰原哀",
     work: "名侦探柯南", year: 1996, voice: "林原惠美", genres: ["悬疑", "科幻"],
     wikipedia: {
+      name: ["灰原哀", null, "灰原哀"],
       work: ["名偵探柯南 (動畫)", "Case Closed (TV series)", "名探偵コナン (アニメ)"],
       voice: ["林原惠", "Megumi Hayashibara", "林原めぐみ"]
     },
-    bangumi: { subject: 899, person: 3919 },
+    bangumi: { subject: 899, person: 3919, character: 7043 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss33378"],
       ["Netflix", "https://www.netflix.com/title/80090370"]
@@ -156,10 +163,11 @@ const characters = [
     name: "维多利加·德·布洛瓦", roman: "Victorique de Blois", jp: "ヴィクトリカ・ド・ブロワ",
     work: "GOSICK", year: 2011, voice: "悠木碧", genres: ["悬疑", "恋爱"],
     wikipedia: {
+      name: [null, null, null],
       work: ["GOSICK", "Gosick", "GOSICK -ゴシック-"],
       voice: ["悠木碧", "Aoi Yūki", "悠木碧"]
     },
-    bangumi: { subject: 9781, person: 5076 },
+    bangumi: { subject: 9781, person: 5076, character: 10564 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss856"],
       ["Netflix", "https://www.netflix.com/title/80209888"]
@@ -180,10 +188,11 @@ const characters = [
     name: "伊蕾娜", roman: "Elaina", jp: "イレイナ",
     work: "魔女之旅", year: 2020, voice: "本渡枫", genres: ["奇幻"],
     wikipedia: {
+      name: [null, null, null],
       work: ["魔女之旅", "Wandering Witch: The Journey of Elaina", "魔女の旅々"],
       voice: ["本渡楓", "Kaede Hondo", "本渡楓"]
     },
-    bangumi: { subject: 292970, person: 19560 },
+    bangumi: { subject: 292970, person: 19560, character: 72355 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss34412"],
       ["Netflix", "https://www.netflix.com/title/81333300"]
@@ -204,10 +213,11 @@ const characters = [
     name: "高坂丽奈", roman: "Kosaka Reina", jp: "高坂麗奈",
     work: "吹响吧！上低音号", year: 2015, voice: "安济知佳", genres: ["校园"],
     wikipedia: {
+      name: [null, null, null],
       work: ["吹響吧！上低音號", "Sound! Euphonium", "響け!ユーフォニアム (アニメ)"],
       voice: ["安濟知佳", "Chika Anzai", "安済知佳"]
     },
-    bangumi: { subject: 115908, person: 11485 },
+    bangumi: { subject: 115908, person: 11485, character: 29285 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep28919"],
       ["Netflix", "https://www.netflix.com/title/81681760"]
@@ -226,10 +236,11 @@ const characters = [
     name: "草薙素子", roman: "Kusanagi Motoko", jp: "草薙素子",
     work: "攻壳机动队", year: 1995, voice: "田中敦子", genres: ["科幻", "悬疑"],
     wikipedia: {
+      name: ["草薙素子", "Motoko Kusanagi", "草薙素子"],
       work: ["攻殼機動隊 (1995年電影)", "Ghost in the Shell (1995 film)", "GHOST IN THE SHELL / 攻殻機動隊"],
       voice: ["田中敦子", "Atsuko Tanaka", "田中敦子 (声優)"]
     },
-    bangumi: { subject: 237, person: 3873 },
+    bangumi: { subject: 237, person: 3873, character: 84 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep81216"],
       ["Netflix", "https://www.netflix.com/title/540533"]
@@ -250,10 +261,11 @@ const characters = [
     name: "堀北铃音", roman: "Horikita Suzune", jp: "堀北鈴音",
     work: "欢迎来到实力至上主义的教室", year: 2017, voice: "鬼头明里", genres: ["校园", "悬疑"],
     wikipedia: {
+      name: ["堀北鈴音", null, "堀北鈴音"],
       work: ["歡迎來到實力至上主義的教室", "Classroom of the Elite", "ようこそ実力至上主義の教室へ"],
       voice: ["鬼頭明里", "Akari Kitō", "鬼頭明里"]
     },
-    bangumi: { subject: 214272, person: 19339 },
+    bangumi: { subject: 214272, person: 19339, character: 53767 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep113353"],
       ["Netflix", "https://www.netflix.com/title/80193178"]
@@ -274,10 +286,11 @@ const characters = [
     name: "蝴蝶忍", roman: "Kocho Shinobu", jp: "胡蝶しのぶ",
     work: "鬼灭之刃", year: 2019, voice: "早见沙织", genres: ["奇幻"],
     wikipedia: {
+      name: [null, null, null],
       work: ["鬼滅之刃 (動畫)", "Demon Slayer: Kimetsu no Yaiba (TV series)", "鬼滅の刃 (アニメ)"],
       voice: ["早見沙織", "Saori Hayami", "早見沙織"]
     },
-    bangumi: { subject: 245665, person: 4895 },
+    bangumi: { subject: 245665, person: 4895, character: 57310 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss26801"],
       ["Netflix", "https://www.netflix.com/title/81091393"]

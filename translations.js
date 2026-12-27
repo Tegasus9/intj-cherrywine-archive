@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "点击角色名查看人物资料": ["Explore a character by selecting their name","キャラクター名から人物情報へ"],
+  "点击档案中的角色名，优先打开当前语言的维基百科独立词条。没有独立词条时，直接打开 Bangumi 角色档案。站外页面可能含剧透。": ["Select a character’s name in their profile to open their Wikipedia article in your language. If there’s no dedicated article, the link opens their Bangumi profile. External pages may contain spoilers.","人物紹介でキャラクター名を押すと、表示言語のウィキペディア記事が開きます。単独記事がない場合は Bangumi のキャラクター情報が開きます。リンク先はネタバレにご注意ください。"],
   "从角色档案查阅作品和声优资料": ["Explore anime and voice actors from a character profile","人物紹介から作品と声優の情報へ"],
   "点击作品名或日语配音姓名，打开当前语言的维基百科词条。「角色简介」旁还可查阅 Bangumi 的作品和声优档案。站外页面可能含剧透。": ["Select the title or Japanese voice actor’s name to open Wikipedia in the current language. The links beside Biography open the anime and voice actor profiles on Bangumi. These pages may contain spoilers.","作品名や声優名を押すと、表示言語に合わせてウィキペディアが開きます。「人物紹介」の横からは Bangumi の作品情報と声優プロフィールを開けます。リンク先はネタバレにご注意ください。"],
   "居中大厅的「今天看什么？」按钮": ["Centered the lobby’s “What to watch?” button","展示室の「今日は何を見る？」ボタンを中央に配置"],

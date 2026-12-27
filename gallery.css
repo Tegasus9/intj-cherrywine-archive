@@ -707,12 +707,21 @@ dialog::backdrop { background: #05040cbc; backdrop-filter: blur(12px); }
 #profile-title {
   position: relative;
   padding-top: 36px;
+  padding-inline: .7em;
   margin: 0;
   font-size: clamp(23px, 11cqw, 36px);
   letter-spacing: .08em;
   text-wrap: balance;
 }
 #profile-title::before { box-shadow: 0 0 0 4px var(--paper); }
+#profile-title a .icon {
+  width: .6em;
+  height: .6em;
+  margin-inline: .08em -.68em;
+  vertical-align: .28em;
+  color: var(--accent);
+}
+#profile-title a:is(:hover, :focus-visible) { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
 @media (min-width: 681px) {
   #profile-title.long { font-size: min(9cqw, 29px); letter-spacing: .02em; }
   html:lang(ja) #profile-title.long { font-size: min(8cqw, 26px); }

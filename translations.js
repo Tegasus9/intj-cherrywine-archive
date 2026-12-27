@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "修复开关角色档案时的横向抖动": ["Fixed a horizontal shift when opening or closing profiles","プロフィールの開閉時に画面が横にずれる不具合を修正"],
+  "弹窗打开时保留右侧滚动条的占位，图鉴和收藏页的卡片不再左右移动。": ["The page reserves space for the scrollbar while a dialog is open, keeping cards in the gallery and Favorites in place.","ダイアログを開いても右側のスクロールバーの幅を確保し、図鑑とお気に入りのカードが左右にずれないようにしました。"],
   "修复角色卡片上浮后不回落的问题": ["Fixed character cards staying raised","キャラクターカードが浮いたままになる不具合を修正"],
   "关闭档案或点击收藏后，移开鼠标即可让卡片回到原位。键盘操作保留焦点描边，触屏轻点不再触发上浮。": ["Cards settle back when the pointer leaves, even after closing a profile or clicking the heart. Keyboard focus keeps its outline, and tapping a card no longer lifts it.","プロフィールを閉じたりハートを押したりした後も、マウスを離すとカードが元の位置に戻ります。キーボード操作ではフォーカス枠を残し、タップではカードが浮かないようにしました。"],
   "调整图鉴和收藏页的角色卡片": ["Updated character cards in the gallery and Favorites","図鑑とお気に入りのキャラクターカードを調整"],

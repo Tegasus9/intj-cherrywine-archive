@@ -7,6 +7,8 @@
 
 :root {
   color-scheme: dark;
+  /* 弹窗锁定背景滚动时保留滚动条占位，避免居中内容横移。 */
+  scrollbar-gutter: stable;
   --bg: #0c0b13;
   --ink: #f8f6ff;
   --accent: #c9adff;

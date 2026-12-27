@@ -13,7 +13,10 @@ const characters = [
       work: ["魔法少女小圓", "Puella Magi Madoka Magica", "魔法少女まどか☆マギカ"],
       voice: ["斋藤千和", "Chiwa Saitō", "斎藤千和"]
     },
-    characterPages: { moegirl: "晓美焰" },
+    characterPages: {
+      moegirl: "晓美焰",
+      englishWiki: { site: "Puella Magi Wiki", url: "https://wiki.puella-magi.net/Homura_Akemi" }
+    },
     bangumi: { subject: 9717, person: 4249, character: 10440 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss2539"],
@@ -41,7 +44,10 @@ const characters = [
       work: ["命運石之門", "Steins;Gate (TV series)", "STEINS;GATE (アニメ)"],
       voice: ["今井麻美", "Asami Imai", "今井麻美"]
     },
-    characterPages: { moegirl: "牧濑红莉栖", myAnimeList: "34470/Kurisu_Makise" },
+    characterPages: {
+      moegirl: "牧濑红莉栖", myAnimeList: "34470/Kurisu_Makise",
+      englishWiki: { site: "Steins;Gate Wiki", url: "https://steins-gate.fandom.com/wiki/Kurisu_Makise" }
+    },
     bangumi: { subject: 10380, person: 4061, character: 12393 },
     watch: [
       ["Crunchyroll", "https://www.crunchyroll.com/series/GYWE7W5GY/steinsgate"],
@@ -68,7 +74,10 @@ const characters = [
       work: ["果然我的青春戀愛喜劇搞錯了。 (動畫)", "My Youth Romantic Comedy Is Wrong, as I Expected", "やはり俺の青春ラブコメはまちがっている。 (アニメ)"],
       voice: ["早見沙織", "Saori Hayami", "早見沙織"]
     },
-    characterPages: { moegirl: "雪之下雪乃", myAnimeList: "67067/Yukino_Yukinoshita" },
+    characterPages: {
+      moegirl: "雪之下雪乃", myAnimeList: "67067/Yukino_Yukinoshita",
+      englishWiki: { site: "OreGairu Wiki", url: "https://oregairu.fandom.com/wiki/Yukino_Yukinoshita" }
+    },
     bangumi: { subject: 54433, person: 4895, character: 19040 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss1539"],
@@ -94,7 +103,10 @@ const characters = [
       work: ["輝夜姬想讓人告白～天才們的戀愛頭腦戰～", "Kaguya-sama: Love Is War", "かぐや様は告らせたい〜天才たちの恋愛頭脳戦〜"],
       voice: ["古賀葵", "Aoi Koga", "古賀葵"]
     },
-    characterPages: { moegirl: "四宫辉夜" },
+    characterPages: {
+      moegirl: "四宫辉夜",
+      englishWiki: { site: "Kaguya-sama wa Kokurasetai Wikia", url: "https://kaguyasama-wa-kokurasetai.fandom.com/wiki/Kaguya_Shinomiya" }
+    },
     bangumi: { subject: 248175, person: 19606, character: 66899 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss26274"],
@@ -121,7 +133,10 @@ const characters = [
       work: ["槍彈辯駁 希望學園與絕望高中生", "Danganronpa: The Animation", "ダンガンロンパ 希望の学園と絶望の高校生"],
       voice: ["日笠陽子", "Yoko Hikasa", "日笠陽子"]
     },
-    characterPages: { moegirl: "雾切响子", myAnimeList: "63845/Kyouko_Kirigiri" },
+    characterPages: {
+      moegirl: "雾切响子", myAnimeList: "63845/Kyouko_Kirigiri",
+      englishWiki: { site: "Danganronpa Wiki", url: "https://danganronpa.fandom.com/wiki/Kyoko_Kirigiri" }
+    },
     bangumi: { subject: 56093, person: 5119, character: 12887 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep605596"],
@@ -146,7 +161,10 @@ const characters = [
       work: ["名偵探柯南 (動畫)", "Case Closed (TV series)", "名探偵コナン (アニメ)"],
       voice: ["林原惠", "Megumi Hayashibara", "林原めぐみ"]
     },
-    characterPages: { moegirl: "灰原哀", myAnimeList: "1743/Ai_Haibara" },
+    characterPages: {
+      moegirl: "灰原哀", myAnimeList: "1743/Ai_Haibara",
+      englishWiki: { site: "Detective Conan Wiki", url: "https://www.detectiveconanworld.com/wiki/Ai_Haibara" }
+    },
     bangumi: { subject: 899, person: 3919, character: 7043 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss33378"],
@@ -173,7 +191,10 @@ const characters = [
       work: ["GOSICK", "Gosick", "GOSICK -ゴシック-"],
       voice: ["悠木碧", "Aoi Yūki", "悠木碧"]
     },
-    characterPages: { moegirl: "维多利加·德·布洛瓦", myAnimeList: "20170/Victorique_de_Blois" },
+    characterPages: {
+      moegirl: "维多利加·德·布洛瓦", myAnimeList: "20170/Victorique_de_Blois",
+      englishWiki: { site: "Gosick Wiki", url: "https://gosick.fandom.com/wiki/Victorique_de_Blois" }
+    },
     bangumi: { subject: 9781, person: 5076, character: 10564 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss856"],
@@ -199,7 +220,10 @@ const characters = [
       work: ["魔女之旅", "Wandering Witch: The Journey of Elaina", "魔女の旅々"],
       voice: ["本渡楓", "Kaede Hondo", "本渡楓"]
     },
-    characterPages: { moegirl: "伊蕾娜", myAnimeList: "151335/Elaina" },
+    characterPages: {
+      moegirl: "伊蕾娜", myAnimeList: "151335/Elaina",
+      englishWiki: { site: "Wandering Witch Wiki", url: "https://wandering-witch.fandom.com/wiki/Elaina" }
+    },
     bangumi: { subject: 292970, person: 19560, character: 72355 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss34412"],
@@ -225,7 +249,10 @@ const characters = [
       work: ["吹響吧！上低音號", "Sound! Euphonium", "響け!ユーフォニアム (アニメ)"],
       voice: ["安濟知佳", "Chika Anzai", "安済知佳"]
     },
-    characterPages: { moegirl: "高坂丽奈", myAnimeList: "120017/Reina_Kousaka" },
+    characterPages: {
+      moegirl: "高坂丽奈", myAnimeList: "120017/Reina_Kousaka",
+      englishWiki: { site: "Hibike! Euphonium Wiki", url: "https://hibike-euphonium.fandom.com/wiki/Reina_Kousaka" }
+    },
     bangumi: { subject: 115908, person: 11485, character: 29285 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep28919"],
@@ -249,7 +276,10 @@ const characters = [
       work: ["攻殼機動隊 (1995年電影)", "Ghost in the Shell (1995 film)", "GHOST IN THE SHELL / 攻殻機動隊"],
       voice: ["田中敦子", "Atsuko Tanaka", "田中敦子 (声優)"]
     },
-    characterPages: { moegirl: "草薙素子" },
+    characterPages: {
+      moegirl: "草薙素子",
+      englishWiki: { site: "Ghost in the Shell Wiki", url: "https://ghostintheshell.fandom.com/wiki/Motoko_Kusanagi" }
+    },
     bangumi: { subject: 237, person: 3873, character: 84 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep81216"],
@@ -275,7 +305,10 @@ const characters = [
       work: ["歡迎來到實力至上主義的教室", "Classroom of the Elite", "ようこそ実力至上主義の教室へ"],
       voice: ["鬼頭明里", "Akari Kitō", "鬼頭明里"]
     },
-    characterPages: { moegirl: "堀北铃音", myAnimeList: "128910/Suzune_Horikita" },
+    characterPages: {
+      moegirl: "堀北铃音", myAnimeList: "128910/Suzune_Horikita",
+      englishWiki: { site: "You-Zitsu Wiki", url: "https://you-zitsu.fandom.com/wiki/Suzune_Horikita" }
+    },
     bangumi: { subject: 214272, person: 19339, character: 53767 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep113353"],
@@ -301,7 +334,10 @@ const characters = [
       work: ["鬼滅之刃 (動畫)", "Demon Slayer: Kimetsu no Yaiba (TV series)", "鬼滅の刃 (アニメ)"],
       voice: ["早見沙織", "Saori Hayami", "早見沙織"]
     },
-    characterPages: { moegirl: "胡蝶忍", myAnimeList: "146736/Shinobu_Kochou" },
+    characterPages: {
+      moegirl: "胡蝶忍", myAnimeList: "146736/Shinobu_Kochou",
+      englishWiki: { site: "Kimetsu no Yaiba Wiki", url: "https://kimetsu-no-yaiba.fandom.com/wiki/Shinobu_Kocho" }
+    },
     bangumi: { subject: 245665, person: 4895, character: 57310 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss26801"],
@@ -320,7 +356,8 @@ const characters = [
 
 // 按已核对的条目选站，离线浏览时无需请求站外服务。
 function profileSource(c, field, language) {
-  const { moegirl, myAnimeList, anilist } = c.characterPages ?? {};
+  const { moegirl, englishWiki, myAnimeList, anilist } = c.characterPages ?? {};
+  if (field === "name" && language === "en" && englishWiki) return englishWiki;
   if (field === "name" && language === "ja") {
     return { site: "ピクシブ百科事典", url: "https://dic.pixiv.net/a/" + encodeURIComponent(c.jp) };
   }

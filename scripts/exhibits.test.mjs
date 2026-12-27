@@ -52,6 +52,18 @@ test("角色名按语言选择独立词条，作品与声优仍使用维基百�
   }
 });
 
+test("已配置作品专属 Wiki 的英文角色名直接使用相应站名和人物页", () => {
+  for (const c of roster) {
+    const wiki = c.characterPages?.englishWiki;
+    if (!wiki) continue;
+    assert.deepEqual(profileSource(c, "name", "en"), wiki, c.id);
+    assert(wiki.site.trim(), c.id);
+    const {hostname, pathname} = new URL(wiki.url);
+    assert.notEqual(pathname, "/", c.id);
+    if (hostname.endsWith(".fandom.com")) assert.match(pathname, /^\/wiki\/[^/]+$/, c.id);
+  }
+});
+
 test("缺少角色独立词条时按各语言的资料源顺序取下一项", () => {
   const c = {
     wikipedia: {name: ["中", "EN", "日"]}, bangumi: {character: 1},

@@ -50,9 +50,9 @@ Use the header to change language and the **Streaming** menu in a profile or the
 
 <!-- updates:start -->
 
-### 2026-12-27 21:20:22 · All Japanese character names now link to the Pixiv Encyclopedia
+### 2026-12-27 21:39:19 · English profiles now link to fan wikis for each series
 
-- Select a character’s name in a Japanese profile to open their Pixiv Encyclopedia entry. It may contain spoilers.
+- Select a character’s name in an English profile to explore their personality, relationships and history. Homura Akemi links to Puella Magi Wiki and Ai Haibara to Detective Conan Wiki. The other ten names open character articles on Fandom. External pages may contain spoilers.
 
 <!-- updates:end -->
 
@@ -80,7 +80,7 @@ Use **Anime finder** to filter by genre, starting length, available time and moo
 - **Birthdays** lists confirmed dates and sources by month. On each birthday, the lobby features a portrait and a message from the archive, following your local calendar.
 - **Color gallery** arranges character colors from dark to light. Choose a swatch or use the arrow keys to see the [source image and pixel coordinates](colors.md). Tap the name or portrait for the profile. If clipboard access is blocked, copy the selected HEX code manually, even offline.
 
-Choose a spotlight portrait or swipe the banner on mobile. In Coming soon, portraits open profiles and trailer links open videos. Select a character’s name for their profile. English uses Wikipedia, then MyAnimeList or AniList. Chinese uses Moegirlpedia, then Wikipedia or Bangumi. Japanese links open the Pixiv Encyclopedia. Select the title or Japanese voice actor’s name to open Wikipedia in the current language. The links beside Biography open the anime and voice actor profiles on Bangumi. These pages may contain spoilers. The chain icon beside the title copies the current section, such as [Homura’s episodes](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en#profile/homura/episodes). Links include language and streaming region. Bookmarks and open spoilers stay private. Back takes you to the list you came from.
+Choose a spotlight portrait or swipe the banner on mobile. In Coming soon, portraits open profiles and trailer links open videos. Select a character’s name for their profile. English links open a dedicated character article on the series’ own fan wiki, either independent or hosted on Fandom. Chinese uses Moegirlpedia, then Wikipedia or Bangumi. Japanese links open the Pixiv Encyclopedia. Select the title or Japanese voice actor’s name to open Wikipedia in the current language. The links beside Biography open the anime and voice actor profiles on Bangumi. These pages may contain spoilers. The chain icon beside the title copies the current section, such as [Homura’s episodes](https://tegasus9.github.io/intj-cherrywine-archive/?lang=en#profile/homura/episodes). Links include language and streaming region. Bookmarks and open spoilers stay private. Back takes you to the list you came from.
 
 Bookmarks stay in this browser. **Go to bookmark** or the shortcut in Favorites takes you to the episode number with the story still hidden.
 

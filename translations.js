@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "英文版角色名直达作品专属 Wiki": ["English profiles now link to fan wikis for each series","英語版のキャラクター名から作品別の Wiki へ"],
+  "点击英文版档案中的角色名，查看人物性格、关系和经历。晓美焰和灰原哀分别链接到 Puella Magi Wiki 和 Detective Conan Wiki，其余 10 位链接到各自作品的 Fandom 角色页。站外页面可能含剧透。": ["Select a character’s name in an English profile to explore their personality, relationships and history. Homura Akemi links to Puella Magi Wiki and Ai Haibara to Detective Conan Wiki. The other ten names open character articles on Fandom. External pages may contain spoilers.","英語版の人物紹介でキャラクター名を押すと、性格や人間関係、これまでの歩みを読めます。暁美ほむらは Puella Magi Wiki、灰原哀は Detective Conan Wiki、ほかの10人は各作品の Fandom 記事にリンクしています。リンク先はネタバレにご注意ください。"],
   "日文版角色名统一链接至 Pixiv 百科": ["All Japanese character names now link to the Pixiv Encyclopedia","日本語版のキャラクター名からピクシブ百科事典へ"],
   "在日文版档案中点击角色名，即可打开对应的 Pixiv 百科词条。站外页面可能含剧透。": ["Select a character’s name in a Japanese profile to open their Pixiv Encyclopedia entry. It may contain spoilers.","日本語版の人物紹介でキャラクター名を押すと、ピクシブ百科事典の該当記事が開きます。リンク先はネタバレにご注意ください。"],
   "角色名链接新增萌娘百科、MyAnimeList 和 Niconico 大百科": ["Character links now include Moegirlpedia, MyAnimeList and Nico Nico Pedia","人物紹介に萌娘百科、MyAnimeList、ニコニコ大百科へのリンクを追加"],

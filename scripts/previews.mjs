@@ -36,7 +36,7 @@ async function captureGallery(lang) {
     assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
     assert.equal(await page.locator("#track button[aria-pressed=true]").count(), 1);
     // 按各语言的首排卡片高度裁切，底部留白小于行距，避免露出下一排顶线。
-    for (const [name, width, margin] of [["preview", 1440, 26], ["mobile", 390, 14]]) {
+    for (const [name, width, margin] of [["preview", 1440, 26], ["mobile", 390, 10]]) {
       await page.setViewportSize({width, height: 1050});
       await ready(page);
       if (name === "preview") {

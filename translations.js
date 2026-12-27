@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "调整图鉴和收藏页的角色卡片": ["Updated character cards in the gallery and Favorites","図鑑とお気に入りのキャラクターカードを調整"],
+  "卡片增加柔和阴影，悬停或键盘聚焦时轻微上浮。手机端放大头像，缩小卡片间距。": ["Cards now have a soft shadow and lift slightly on hover or keyboard focus. Phones show larger portraits with less space between cards.","カードに柔らかな影を付け、マウスを重ねたときやキーボードでフォーカスしたときに少し浮き上がるようにしました。スマートフォンでは顔写真を大きくし、カードの間隔を狭めました。"],
   "为角色卡片添加主题色顶线和细边框": ["Thin borders and color accents for character cards","キャラクターカードに細い枠線とテーマカラーの上線を追加"],
   "图鉴和收藏页的卡片顶部沿用各角色的主题色，收藏按钮移到边框内。": ["Cards in the gallery and Favorites now have a top line in each character’s theme color. The heart button sits inside the border.","図鑑とお気に入りのカードの上端に、各キャラクターのテーマカラーのラインを入れました。ハートボタンは枠の内側に移動しました。"],
   "英文版角色名直达作品专属 Wiki": ["English profiles now link to fan wikis for each series","英語版のキャラクター名から作品別の Wiki へ"],

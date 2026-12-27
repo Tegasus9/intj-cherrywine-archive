@@ -419,28 +419,48 @@ h1 {
   --space: clamp(16px, 1.8vw, 28px);
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  gap: clamp(22px, 2.3vw, 36px) var(--space);
+  gap: clamp(20px, 2.3vw, 36px) var(--space);
+}
+@media (min-width: 681px) {
+  /* 仅卡片区居中铺至 91vw，最大 1390px，保留上方筛选栏的宽度。 */
+  .wall:has(> .card) { margin-inline: calc(50% - min(45.5vw, 695px)); }
 }
 .card {
+  --bg: #100e19;
+  --surface: #1b1826;
+  --ink: #f4effa;
+  --secondary: #c3b9d0;
+  --faint: #aaa0b9;
+  --line: #d8c4ff24;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--card-line, #383247);
+  padding: clamp(16px, 1.8vw, 26px) 8px 24px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 5px;
-  background:
-    linear-gradient(color-mix(in srgb, var(--theme) 75%, transparent) 0 0) top / 100% 2px no-repeat,
-    var(--panel, #1b1825);
-  transition: border-color .2s;
+  box-shadow: 0 8px 30px #170f230d;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
 }
-.card:is(:hover, :focus-within) { border-color: var(--glow); }
+.card:is(:hover, :focus-within) {
+  transform: translateY(-4px);
+  border-color: var(--tint-line);
+  box-shadow: 0 15px 35px #170f2320;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--theme);
+  opacity: .75;
+}
 .portrait {
   --ring-gap: 5px;
   container-type: inline-size;
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: center;
-  padding: 35px 14px 24px;
+  padding-top: 10px;
   width: 100%;
   text-align: center;
   overflow-wrap: anywhere;
@@ -455,6 +475,7 @@ h1 {
   overflow: hidden;
   transition: outline-color .25s, box-shadow .3s;
 }
+.card .medallion { width: min(70%, 220px); }
 .portrait:is(:hover, :focus-visible) .medallion { box-shadow: 0 0 32px var(--tint-line); }
 .medallion img {
   /* 4:5 原图的内圆直径约占图宽的 63%，圆心在图高的 38% 处。 */
@@ -485,10 +506,10 @@ h1 {
   background: var(--accent);
   box-shadow: 0 0 0 3px var(--bg);
 }
-.caption strong { display: block; font-size: clamp(21px, 1.75vw, 28px); line-height: 1.5; letter-spacing: .08em; }
-.caption strong.long { font-size: clamp(17px, 7cqw, 23px); letter-spacing: .02em; }
-.caption span { display: block; color: var(--secondary, #c5bfd4); font-size: 14px; margin-top: 4px; letter-spacing: .04em; text-wrap: balance; }
-.card .heart { position: absolute; top: 12px; right: 13px; }
+.caption strong { display: block; font-size: clamp(20px, 1.85vw, 28px); line-height: 1.5; letter-spacing: .08em; }
+.caption strong.long { letter-spacing: .02em; }
+.caption span { display: block; padding-inline: 8px; color: var(--secondary); font-size: 14px; margin-top: 4px; letter-spacing: .04em; text-wrap: balance; }
+.card .heart { position: absolute; top: 12px; right: 13px; z-index: 1; }
 :is(.card, .year-entry) .heart {
   height: 36px;
   border: none;
@@ -675,14 +696,12 @@ h1 {
   margin: 5px 0 9px;
   text-wrap: balance;
 }
-.card:has(.saved-episode) .portrait { padding-bottom: 0; }
 .saved-episode {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  margin: 4px auto 12px;
-  max-width: calc(100% - 20px);
+  margin: 4px auto 0;
   width: fit-content;
   min-height: 36px;
   color: var(--accent);
@@ -1468,6 +1487,7 @@ html:lang(en) .profile-body p { text-align: left; }
   .hero-copy .work { margin-top: 17px; }
   .hero-inner { min-height: 390px; }
   .wall { --columns: 3; }
+  .card { padding: 18px 6px 21px; }
   .section-heading { gap: 10px; }
   .section-heading h2 { font-size: 25px; }
   #genres { gap: 2px; }
@@ -1489,14 +1509,15 @@ html:lang(en) .profile-body p { text-align: left; }
   .hero-copy { max-width: 56%; }
   .hero-copy p { text-wrap: balance; }
   .hero-copy p br { display: none; }
-  .caption strong.long { font-size: 16px; }
   .reader { grid-template-columns: 37% minmax(0, 1fr); }
   .identity { gap: 10px; }
 }
 @media (max-width: 680px) {
   .wrap { width: 92%; }
-  .wall { --columns: 2; --space: 14px; row-gap: 18px; }
-  .portrait { --ring-gap: 4px; padding: 28px 8px 16px; }
+  .wall { --columns: 2; --space: 12px; row-gap: 12px; }
+  .card { padding: 16px 3px 20px; }
+  .card .medallion { width: 75%; }
+  .portrait { --ring-gap: 4px; }
   .medallion { width: 74%; }
   .feature { border-radius: 14px; }
   .hero-art {
@@ -1536,11 +1557,10 @@ html:lang(en) .profile-body p { text-align: left; }
   #genres { justify-content: space-between; gap: 0; }
   #genres button { padding: 5px 7px; font-size: 13px; }
   .sorting { font-size: 13px; }
-  .caption { padding-top: 20px; }
   .caption::before { width: 7px; height: 7px; }
-  .caption strong { font-size: 20px; letter-spacing: .02em; }
+  .caption strong { font-size: 19px; letter-spacing: .02em; }
   .caption span { font-size: 12px; margin-top: 2px; letter-spacing: 0; }
-  .card .heart { top: 2px; right: 1px; }
+  .card .heart { top: 3px; right: 3px; }
   .card .heart .icon { width: 16px; height: 16px; }
   footer { font-size: 12px; padding: 21px 0; }
   #profile { width: min(94%, 490px); }
@@ -1623,8 +1643,8 @@ html:lang(en) .profile-body p { text-align: left; }
   .brand span { font-size: 19px; letter-spacing: .055em; }
   .brand small { font-size: 10px; letter-spacing: .08em; margin-top: 4px; }
   .brand img { width: 35px; margin-right: 7px; }
-  .caption strong { font-size: 19px; }
-  .caption strong.long { font-size: clamp(14px, 9cqw, 17px); }
+  .caption { padding-top: 18px; }
+  .caption strong { font-size: 17px; }
   .caption span { font-size: 11px; }
   .identity, .profile-body { padding-inline: 16px; }
 }
@@ -1651,6 +1671,7 @@ html:lang(en) .profile-body p { text-align: left; }
   dialog[open]::backdrop, .reader, .profile-body > *, .revelation { animation: appear .2s ease-out; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .card:is(:hover, :focus-within) { transform: none; }
   *, *::before, *::after { transition: none !important; }
 }
 
@@ -1795,7 +1816,14 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
 [data-theme="light"] :is(.card, .year-entry, #profile, #upcoming-list li, .source-entry, .exhibit-theme, #color-detail) {
   --accent: var(--deep, #75496c);
 }
-[data-theme="light"] .card { --card-line: var(--line); }
+[data-theme="light"] .card {
+  --bg: #f7f3ef;
+  --surface: #fffdfb;
+  --ink: #292132;
+  --secondary: #665c70;
+  --faint: #73667b;
+  --line: #6448732b;
+}
 [data-theme="light"] .topbar { background: #fcfbfaf5; }
 [data-theme="light"] .motif { opacity: .26; }
 [data-theme="light"] .brand img { filter: saturate(1.35) brightness(.84); }
@@ -3575,6 +3603,15 @@ Public License instead of this License.  But first, please read
     </div>
     <div id="developer-log" class="journal-list" hidden>
       <details open>
+        <summary><time datetime="2026-12-28">2026.12.28</time><span>1 条更新</span></summary>
+        <article>
+          <h3>调整图鉴和收藏页的角色卡片<time datetime="2026-12-28T00:09:26+08:00">00:09:26</time></h3>
+          <ul>
+            <li>卡片增加柔和阴影，悬停或键盘聚焦时轻微上浮。手机端放大头像，缩小卡片间距。</li>
+          </ul>
+        </article>
+      </details>
+      <details>
         <summary><time datetime="2026-12-27">2026.12.27</time><span>3 条更新</span></summary>
         <article>
           <h3>为角色卡片添加主题色顶线和细边框<time datetime="2026-12-27T23:51:05+08:00">23:51:05</time></h3>
@@ -4657,6 +4694,8 @@ const stories = {
 
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "调整图鉴和收藏页的角色卡片": ["Updated character cards in the gallery and Favorites","図鑑とお気に入りのキャラクターカードを調整"],
+  "卡片增加柔和阴影，悬停或键盘聚焦时轻微上浮。手机端放大头像，缩小卡片间距。": ["Cards now have a soft shadow and lift slightly on hover or keyboard focus. Phones show larger portraits with less space between cards.","カードに柔らかな影を付け、マウスを重ねたときやキーボードでフォーカスしたときに少し浮き上がるようにしました。スマートフォンでは顔写真を大きくし、カードの間隔を狭めました。"],
   "为角色卡片添加主题色顶线和细边框": ["Thin borders and color accents for character cards","キャラクターカードに細い枠線とテーマカラーの上線を追加"],
   "图鉴和收藏页的卡片顶部沿用各角色的主题色，收藏按钮移到边框内。": ["Cards in the gallery and Favorites now have a top line in each character’s theme color. The heart button sits inside the border.","図鑑とお気に入りのカードの上端に、各キャラクターのテーマカラーのラインを入れました。ハートボタンは枠の内側に移動しました。"],
   "英文版角色名直达作品专属 Wiki": ["English profiles now link to fan wikis for each series","英語版のキャラクター名から作品別の Wiki へ"],

@@ -1833,6 +1833,31 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   text-align: left;
   outline: none;
 }
+.quiz-welcome { max-width: 440px; margin: 0 auto; text-align: center; }
+.quiz-emblem, #quiz-privacy strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  gap: 8px;
+}
+.quiz-emblem { gap: 16px; margin-bottom: 12px; }
+.quiz-emblem .compass { width: 56px; }
+.quiz-emblem::before, .quiz-emblem::after {
+  content: "";
+  width: 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+  opacity: .5;
+}
+.quiz-emblem::after { transform: scaleX(-1); }
+.quiz-welcome #quiz-title { text-align: center; margin: 0; }
+#quiz .quiz-welcome p { text-align: center; text-wrap: balance; margin-top: 7px; }
+#quiz #quiz-intro { font-size: 15px; }
+#quiz .quiz-welcome p:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+#quiz-privacy { margin: 23px 0; padding: 17px 20px; background: var(--veil); border-radius: 12px; }
+#quiz-start { min-width: min(100%, 206px); gap: 16px; font-size: 16px; }
+.quiz-welcome small { display: block; margin-top: 10px; color: var(--faint); }
 .quiz-kicker, .quiz-bottom, .quiz-options button, .match-notes, .legend, .match-actions {
   display: flex;
   align-items: center;
@@ -2822,7 +2847,13 @@ Public License instead of this License.  But first, please read
     <!-- updates:start -->
     <div id="visitor-log" class="journal-list">
       <details open>
-        <summary><time datetime="2026-12-27">2026.12.27</time><span>1 条更新</span></summary>
+        <summary><time datetime="2026-12-27">2026.12.27</time><span>2 条更新</span></summary>
+        <article>
+          <h3>灵魂共鸣测试新增答题前说明<time datetime="2026-12-27T16:30:11+08:00">16:30:11</time></h3>
+          <ul>
+            <li>答题前可以先了解答案和结果如何处理。点击「开始测评」进入第一题，中途关闭后仍可在当前页面继续。</li>
+          </ul>
+        </article>
         <article>
           <h3>灵魂共鸣测试与观展纪念票<time datetime="2026-12-27T16:02:05+08:00">16:02:05</time></h3>
           <ul>
@@ -3871,6 +3902,13 @@ const stories = {
 
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "凭直觉做出 12 个选择，看看你和哪三位角色最合拍。": ["Go with your instincts on 12 questions to meet your three closest matches.","直感で12の質問に答えて、あなたと気が合う3人を見つけましょう。"],
+  "请放心作答": ["Your answers stay private","安心してお答えください"],
+  "本馆不收集你的答案或测评结果。匹配在浏览器内完成，刷新页面就会清空本次记录。": ["We don’t collect your answers or results. Your browser calculates your matches and clears the quiz when you refresh the page.","当館は回答や結果を収集しません。相性の計算はブラウザ内で行い、再読み込みすると回答と結果は消えます。"],
+  "开始测评": ["Start quiz","テストを始める"],
+  "本测评仅供娱乐": ["Just for fun","お楽しみ用のテストです"],
+  "灵魂共鸣测试新增答题前说明": ["A privacy note before the quiz","心の共鳴テストに開始前のご案内を追加"],
+  "答题前可以先了解答案和结果如何处理。点击「开始测评」进入第一题，中途关闭后仍可在当前页面继续。": ["See how your answers and results are handled before you start. Select “Start quiz” for the first question. If you close the quiz, you can resume on the same page.","回答や結果の扱いを確認してから「テストを始める」で最初の質問へ進めます。途中で閉じても同じページで再開できます。"],
   "答题领票": ["Quiz & ticket","回答して発券"],
   "票面显示共鸣度": ["Show match on ticket","共鳴度を印刷する"],
   "你比她更喜欢给临时的灵感留点余地。": ["You leave more room for inspiration than she does.","彼女よりも、思いつきを生かす余地を残すタイプです。"],
@@ -6438,6 +6476,25 @@ checkVersion();
     $("#quiz-title").focus({preventScroll: true});
   }
 
+  function welcome() {
+    display(`
+      <div class="quiz-welcome">
+        <div class="quiz-emblem" aria-hidden="true">${$("#quiz-open .compass").outerHTML}</div>
+        <h2 id="quiz-title" tabindex="-1" aria-describedby="quiz-intro quiz-privacy">${tr("灵魂共鸣测试")}</h2>
+        <p id="quiz-intro">${tr("凭直觉做出 12 个选择，看看你和哪三位角色最合拍。")}</p>
+        <div id="quiz-privacy">
+          <strong>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+            ${tr("请放心作答")}
+          </strong>
+          <p>${tr("本馆不收集你的答案或测评结果。匹配在浏览器内完成，刷新页面就会清空本次记录。")}</p>
+        </div>
+        <button class="souvenir-primary" id="quiz-start">${tr("开始测评")}${icon("arrow")}</button>
+        <small>${tr("本测评仅供娱乐")}</small>
+      </div>`);
+    $("#quiz-start").onclick = () => ask(0);
+  }
+
   function ask(i) {
     const [title, ...options] = scenes[i];
     display(`
@@ -6506,11 +6563,11 @@ checkVersion();
     }
     tabs.forEach((tab, i) => tab.onclick = () => select(i));
     select(0);
-    $("#quiz-reset").onclick = () => { answers.length = 0; matches = []; ask(0); };
+    $("#quiz-reset").onclick = () => { answers.length = 0; matches = []; welcome(); };
   }
 
   // 关闭后可从大厅继续。刷新时丢弃答题数据，不写入网址、书签或本地存储。
-  $("#quiz-open").onclick = () => quiz.childElementCount ? quiz.showModal() : ask(0);
+  $("#quiz-open").onclick = () => quiz.childElementCount ? quiz.showModal() : welcome();
   profile.addEventListener("click", e => {
     if (!e.target.closest("#profile-ticket")) return;
     const result = quiz.open && matches.find(item => item.character === currentProfile);

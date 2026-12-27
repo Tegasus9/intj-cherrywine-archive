@@ -17,6 +17,25 @@
     $("#quiz-title").focus({preventScroll: true});
   }
 
+  function welcome() {
+    display(`
+      <div class="quiz-welcome">
+        <div class="quiz-emblem" aria-hidden="true">${$("#quiz-open .compass").outerHTML}</div>
+        <h2 id="quiz-title" tabindex="-1" aria-describedby="quiz-intro quiz-privacy">${tr("灵魂共鸣测试")}</h2>
+        <p id="quiz-intro">${tr("凭直觉做出 12 个选择，看看你和哪三位角色最合拍。")}</p>
+        <div id="quiz-privacy">
+          <strong>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+            ${tr("请放心作答")}
+          </strong>
+          <p>${tr("本馆不收集你的答案或测评结果。匹配在浏览器内完成，刷新页面就会清空本次记录。")}</p>
+        </div>
+        <button class="souvenir-primary" id="quiz-start">${tr("开始测评")}${icon("arrow")}</button>
+        <small>${tr("本测评仅供娱乐")}</small>
+      </div>`);
+    $("#quiz-start").onclick = () => ask(0);
+  }
+
   function ask(i) {
     const [title, ...options] = scenes[i];
     display(`
@@ -85,11 +104,11 @@
     }
     tabs.forEach((tab, i) => tab.onclick = () => select(i));
     select(0);
-    $("#quiz-reset").onclick = () => { answers.length = 0; matches = []; ask(0); };
+    $("#quiz-reset").onclick = () => { answers.length = 0; matches = []; welcome(); };
   }
 
   // 关闭后可从大厅继续。刷新时丢弃答题数据，不写入网址、书签或本地存储。
-  $("#quiz-open").onclick = () => quiz.childElementCount ? quiz.showModal() : ask(0);
+  $("#quiz-open").onclick = () => quiz.childElementCount ? quiz.showModal() : welcome();
   profile.addEventListener("click", e => {
     if (!e.target.closest("#profile-ticket")) return;
     const result = quiz.open && matches.find(item => item.character === currentProfile);

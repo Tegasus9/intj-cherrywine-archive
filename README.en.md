@@ -50,10 +50,9 @@ Use the header to change language and the **Streaming** menu inside a profile to
 
 <!-- updates:start -->
 
-### 2026-12-27 16:02:05 · Character matches and souvenir tickets
+### 2026-12-27 16:30:11 · A privacy note before the quiz
 
-- Make 12 choices on opening night, meet your three closest matches and compare six traits. Just for fun.
-- Get a ticket from the quiz or a profile. Scan the code to open the character’s online profile. Save a high-resolution PNG with an optional nickname and, for quiz tickets, an optional match percentage.
+- See how your answers and results are handled before you start. Select “Start quiz” for the first question. If you close the quiz, you can resume on the same page.
 
 <!-- updates:end -->
 

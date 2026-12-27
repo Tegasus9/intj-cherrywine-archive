@@ -1,5 +1,12 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "凭直觉做出 12 个选择，看看你和哪三位角色最合拍。": ["Go with your instincts on 12 questions to meet your three closest matches.","直感で12の質問に答えて、あなたと気が合う3人を見つけましょう。"],
+  "请放心作答": ["Your answers stay private","安心してお答えください"],
+  "本馆不收集你的答案或测评结果。匹配在浏览器内完成，刷新页面就会清空本次记录。": ["We don’t collect your answers or results. Your browser calculates your matches and clears the quiz when you refresh the page.","当館は回答や結果を収集しません。相性の計算はブラウザ内で行い、再読み込みすると回答と結果は消えます。"],
+  "开始测评": ["Start quiz","テストを始める"],
+  "本测评仅供娱乐": ["Just for fun","お楽しみ用のテストです"],
+  "灵魂共鸣测试新增答题前说明": ["A privacy note before the quiz","心の共鳴テストに開始前のご案内を追加"],
+  "答题前可以先了解答案和结果如何处理。点击「开始测评」进入第一题，中途关闭后仍可在当前页面继续。": ["See how your answers and results are handled before you start. Select “Start quiz” for the first question. If you close the quiz, you can resume on the same page.","回答や結果の扱いを確認してから「テストを始める」で最初の質問へ進めます。途中で閉じても同じページで再開できます。"],
   "答题领票": ["Quiz & ticket","回答して発券"],
   "票面显示共鸣度": ["Show match on ticket","共鳴度を印刷する"],
   "你比她更喜欢给临时的灵感留点余地。": ["You leave more room for inspiration than she does.","彼女よりも、思いつきを生かす余地を残すタイプです。"],

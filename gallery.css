@@ -1714,6 +1714,31 @@ html:lang(en) { --serif: Georgia, "Times New Roman", serif; }
   text-align: left;
   outline: none;
 }
+.quiz-welcome { max-width: 440px; margin: 0 auto; text-align: center; }
+.quiz-emblem, #quiz-privacy strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  gap: 8px;
+}
+.quiz-emblem { gap: 16px; margin-bottom: 12px; }
+.quiz-emblem .compass { width: 56px; }
+.quiz-emblem::before, .quiz-emblem::after {
+  content: "";
+  width: 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+  opacity: .5;
+}
+.quiz-emblem::after { transform: scaleX(-1); }
+.quiz-welcome #quiz-title { text-align: center; margin: 0; }
+#quiz .quiz-welcome p { text-align: center; text-wrap: balance; margin-top: 7px; }
+#quiz #quiz-intro { font-size: 15px; }
+#quiz .quiz-welcome p:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+#quiz-privacy { margin: 23px 0; padding: 17px 20px; background: var(--veil); border-radius: 12px; }
+#quiz-start { min-width: min(100%, 206px); gap: 16px; font-size: 16px; }
+.quiz-welcome small { display: block; margin-top: 10px; color: var(--faint); }
 .quiz-kicker, .quiz-bottom, .quiz-options button, .match-notes, .legend, .match-actions {
   display: flex;
   align-items: center;

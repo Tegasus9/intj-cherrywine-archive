@@ -1,5 +1,5 @@
 // 顺序决定图鉴中的展位。年份和配音以所列动画的日语版为准。
-// wikipedia 按中、英、日排列。角色没有独立词条时填 null，改用 bangumi.character。
+// wikipedia 按中、英、日排列，角色没有独立词条时填 null。characterPages 单独保留各站的实际条目名。
 // bangumi 的 subject 和 person 对应所列动画及其日语声优。
 // 生日只录有出处的月日，寄语由本馆撰写。取色点按官方原图左上角为原点，详见 colors.md。
 const characters = [
@@ -13,6 +13,7 @@ const characters = [
       work: ["魔法少女小圓", "Puella Magi Madoka Magica", "魔法少女まどか☆マギカ"],
       voice: ["斋藤千和", "Chiwa Saitō", "斎藤千和"]
     },
+    characterPages: { moegirl: "晓美焰" },
     bangumi: { subject: 9717, person: 4249, character: 10440 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss2539"],
@@ -40,6 +41,7 @@ const characters = [
       work: ["命運石之門", "Steins;Gate (TV series)", "STEINS;GATE (アニメ)"],
       voice: ["今井麻美", "Asami Imai", "今井麻美"]
     },
+    characterPages: { moegirl: "牧濑红莉栖", myAnimeList: "34470/Kurisu_Makise", niconico: "牧瀬紅莉栖" },
     bangumi: { subject: 10380, person: 4061, character: 12393 },
     watch: [
       ["Crunchyroll", "https://www.crunchyroll.com/series/GYWE7W5GY/steinsgate"],
@@ -66,6 +68,7 @@ const characters = [
       work: ["果然我的青春戀愛喜劇搞錯了。 (動畫)", "My Youth Romantic Comedy Is Wrong, as I Expected", "やはり俺の青春ラブコメはまちがっている。 (アニメ)"],
       voice: ["早見沙織", "Saori Hayami", "早見沙織"]
     },
+    characterPages: { moegirl: "雪之下雪乃", myAnimeList: "67067/Yukino_Yukinoshita", niconico: "雪ノ下雪乃" },
     bangumi: { subject: 54433, person: 4895, character: 19040 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss1539"],
@@ -91,6 +94,7 @@ const characters = [
       work: ["輝夜姬想讓人告白～天才們的戀愛頭腦戰～", "Kaguya-sama: Love Is War", "かぐや様は告らせたい〜天才たちの恋愛頭脳戦〜"],
       voice: ["古賀葵", "Aoi Koga", "古賀葵"]
     },
+    characterPages: { moegirl: "四宫辉夜", niconico: "四宮かぐや" },
     bangumi: { subject: 248175, person: 19606, character: 66899 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss26274"],
@@ -117,6 +121,7 @@ const characters = [
       work: ["槍彈辯駁 希望學園與絕望高中生", "Danganronpa: The Animation", "ダンガンロンパ 希望の学園と絶望の高校生"],
       voice: ["日笠陽子", "Yoko Hikasa", "日笠陽子"]
     },
+    characterPages: { moegirl: "雾切响子", myAnimeList: "63845/Kyouko_Kirigiri", niconico: "霧切響子" },
     bangumi: { subject: 56093, person: 5119, character: 12887 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep605596"],
@@ -141,6 +146,7 @@ const characters = [
       work: ["名偵探柯南 (動畫)", "Case Closed (TV series)", "名探偵コナン (アニメ)"],
       voice: ["林原惠", "Megumi Hayashibara", "林原めぐみ"]
     },
+    characterPages: { moegirl: "灰原哀", myAnimeList: "1743/Ai_Haibara" },
     bangumi: { subject: 899, person: 3919, character: 7043 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss33378"],
@@ -167,6 +173,7 @@ const characters = [
       work: ["GOSICK", "Gosick", "GOSICK -ゴシック-"],
       voice: ["悠木碧", "Aoi Yūki", "悠木碧"]
     },
+    characterPages: { moegirl: "维多利加·德·布洛瓦", myAnimeList: "20170/Victorique_de_Blois", niconico: "ヴィクトリカ・ド・ブロワ" },
     bangumi: { subject: 9781, person: 5076, character: 10564 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss856"],
@@ -192,6 +199,7 @@ const characters = [
       work: ["魔女之旅", "Wandering Witch: The Journey of Elaina", "魔女の旅々"],
       voice: ["本渡楓", "Kaede Hondo", "本渡楓"]
     },
+    characterPages: { moegirl: "伊蕾娜", myAnimeList: "151335/Elaina", niconico: "イレイナ" },
     bangumi: { subject: 292970, person: 19560, character: 72355 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss34412"],
@@ -217,6 +225,7 @@ const characters = [
       work: ["吹響吧！上低音號", "Sound! Euphonium", "響け!ユーフォニアム (アニメ)"],
       voice: ["安濟知佳", "Chika Anzai", "安済知佳"]
     },
+    characterPages: { moegirl: "高坂丽奈", myAnimeList: "120017/Reina_Kousaka", niconico: "高坂麗奈" },
     bangumi: { subject: 115908, person: 11485, character: 29285 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep28919"],
@@ -240,6 +249,7 @@ const characters = [
       work: ["攻殼機動隊 (1995年電影)", "Ghost in the Shell (1995 film)", "GHOST IN THE SHELL / 攻殻機動隊"],
       voice: ["田中敦子", "Atsuko Tanaka", "田中敦子 (声優)"]
     },
+    characterPages: { moegirl: "草薙素子" },
     bangumi: { subject: 237, person: 3873, character: 84 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep81216"],
@@ -265,6 +275,7 @@ const characters = [
       work: ["歡迎來到實力至上主義的教室", "Classroom of the Elite", "ようこそ実力至上主義の教室へ"],
       voice: ["鬼頭明里", "Akari Kitō", "鬼頭明里"]
     },
+    characterPages: { moegirl: "堀北铃音", myAnimeList: "128910/Suzune_Horikita" },
     bangumi: { subject: 214272, person: 19339, character: 53767 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ep113353"],
@@ -290,6 +301,7 @@ const characters = [
       work: ["鬼滅之刃 (動畫)", "Demon Slayer: Kimetsu no Yaiba (TV series)", "鬼滅の刃 (アニメ)"],
       voice: ["早見沙織", "Saori Hayami", "早見沙織"]
     },
+    characterPages: { moegirl: "胡蝶忍", myAnimeList: "146736/Shinobu_Kochou", niconico: "胡蝶しのぶ" },
     bangumi: { subject: 245665, person: 4895, character: 57310 },
     watch: [
       ["哔哩哔哩", "https://www.bilibili.com/bangumi/play/ss26801"],
@@ -305,3 +317,27 @@ const characters = [
     ]
   }
 ];
+
+// 按已核对的条目选站，离线浏览时无需请求站外服务。
+function profileSource(c, field, language) {
+  const { moegirl, myAnimeList, anilist, niconico } = c.characterPages ?? {};
+  if (field === "name" && language === "zh" && moegirl) {
+    return { site: "萌娘百科", url: "https://zh.moegirl.org.cn/" + encodeURIComponent(moegirl) };
+  }
+  const index = { zh: 0, en: 1, ja: 2 }[language];
+  const title = c.wikipedia[field][index];
+  if (title) {
+    const site = ["维基百科", "Wikipedia", "ウィキペディア"][index];
+    return { site, url: `https://${language}.wikipedia.org/wiki/${encodeURI(title.replaceAll(" ", "_"))}` };
+  }
+  if (field !== "name") return null;
+  if (language === "en") {
+    if (myAnimeList) return { site: "MyAnimeList", url: "https://myanimelist.net/character/" + myAnimeList };
+    if (anilist) return { site: "AniList", url: "https://anilist.co/character/" + anilist };
+    return null;
+  }
+  if (language === "ja" && niconico) {
+    return { site: "ニコニコ大百科", url: "https://dic.nicovideo.jp/a/" + encodeURIComponent(niconico) };
+  }
+  return { site: "Bangumi", url: "https://bgm.tv/character/" + c.bangumi.character };
+}

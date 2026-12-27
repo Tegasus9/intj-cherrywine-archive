@@ -492,12 +492,8 @@ function referenceLink(url, text, source) {
 }
 
 function profileReference(c, field) {
-  const title = choose(...c.wikipedia[field]);
-  if (field === "name" && !title) {
-    return referenceLink(`https://bgm.tv/character/${c.bangumi.character}`, c.name, "Bangumi");
-  }
-  return referenceLink(`https://${lang}.wikipedia.org/wiki/${encodeURI(title.replaceAll(" ", "_"))}`, c[field],
-    choose("维基百科", "Wikipedia", "ウィキペディア"));
+  const source = profileSource(c, field, lang);
+  return source ? referenceLink(source.url, c[field], source.site) : c[field];
 }
 
 function playLink(id, label, isEpisode = false, platform, title = "", character) {

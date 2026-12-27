@@ -1,5 +1,7 @@
 // 中文原文对应 [English, 日本語]。修改原文时同步更新键名。
 const translations = {
+  "角色名链接新增萌娘百科、MyAnimeList 和 Niconico 大百科": ["Character links now include Moegirlpedia, MyAnimeList and Nico Nico Pedia","人物紹介に萌娘百科、MyAnimeList、ニコニコ大百科へのリンクを追加"],
+  "中文版点击角色名可直达萌娘百科。英文和日文版优先打开维基百科独立词条，缺少时分别打开 MyAnimeList 和 Niconico 大百科。站外页面可能含剧透。": ["Select a character’s name in Chinese to open Moegirlpedia. If a character has no dedicated Wikipedia article in English or Japanese, the link opens MyAnimeList in English or Nico Nico Pedia in Japanese. External pages may contain spoilers.","日本語版でキャラクター名を押すと、ウィキペディアに単独記事があればその記事が、なければニコニコ大百科が開きます。英語版では単独記事がない場合に MyAnimeList を開き、中国語版では萌娘百科を開きます。リンク先はネタバレにご注意ください。"],
   "点击角色名查看人物资料": ["Explore a character by selecting their name","キャラクター名から人物情報へ"],
   "点击档案中的角色名，优先打开当前语言的维基百科独立词条。没有独立词条时，直接打开 Bangumi 角色档案。站外页面可能含剧透。": ["Select a character’s name in their profile to open their Wikipedia article in your language. If there’s no dedicated article, the link opens their Bangumi profile. External pages may contain spoilers.","人物紹介でキャラクター名を押すと、表示言語のウィキペディア記事が開きます。単独記事がない場合は Bangumi のキャラクター情報が開きます。リンク先はネタバレにご注意ください。"],
   "从角色档案查阅作品和声优资料": ["Explore anime and voice actors from a character profile","人物紹介から作品と声優の情報へ"],

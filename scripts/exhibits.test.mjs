@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 
 const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const load = name => runInNewContext(read(name + ".js") + "\n" + name);
-const roster = load("characters");
+const {roster, profileSource} = runInNewContext(read("characters.js") + "\n({roster: characters, profileSource})");
 const {calendar} = load("exhibits");
 const translations = load("translations");
 
@@ -32,6 +32,39 @@ test("角色档案有三语维基百科词条和 Bangumi 编号，同一位声�
     if (voices.has(voice)) assert.deepEqual(profile, voices.get(voice), voice);
     voices.set(voice, profile);
   }
+});
+
+test("角色名按语言选择独立词条，作品与声优仍使用维基百科", () => {
+  for (const lang of ["zh", "en", "ja"]) {
+    const urls = new Set();
+    for (const c of roster) {
+      const {url} = profileSource(c, "name", lang);
+      assert.equal(new URL(url).protocol, "https:");
+      assert(!urls.has(url), c.id);
+      urls.add(url);
+      if (lang === "zh" && c.characterPages?.moegirl) assert.equal(new URL(url).hostname, "zh.moegirl.org.cn", c.id);
+      if (lang === "en" && c.characterPages?.myAnimeList) assert.match(c.characterPages.myAnimeList, /^\d+\/[\w-]+$/);
+      for (const field of ["work", "voice"]) {
+        assert.equal(new URL(profileSource(c, field, lang).url).hostname, lang + ".wikipedia.org");
+      }
+    }
+  }
+});
+
+test("缺少角色独立词条时按各语言的资料源顺序取下一项", () => {
+  const c = {
+    wikipedia: {name: ["中", "EN", "日"]}, bangumi: {character: 1},
+    characterPages: {moegirl: "中", myAnimeList: "1/Name", anilist: 2, niconico: "日"}
+  };
+  const sites = () => ["zh", "en", "ja"].map(lang => profileSource(c, "name", lang).site);
+  assert.deepEqual(sites(), ["萌娘百科", "Wikipedia", "ウィキペディア"]);
+  delete c.characterPages.moegirl;
+  assert.equal(profileSource(c, "name", "zh").site, "维基百科");
+  c.wikipedia.name.fill(null);
+  assert.deepEqual(sites(), ["Bangumi", "MyAnimeList", "ニコニコ大百科"]);
+  delete c.characterPages.myAnimeList;
+  delete c.characterPages.niconico;
+  assert.deepEqual(sites(), ["Bangumi", "AniList", "Bangumi"]);
 });
 
 test("生日按月日排序，有可核对的来源与三语寄语，未确认的不填日期", () => {

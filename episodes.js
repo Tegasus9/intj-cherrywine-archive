@@ -35,7 +35,7 @@ const releaseData = {
     "status": "已定档",
     "source": "https://www.conan-movie.jp/2027/news/261204.html",
     "added": "2026-12-04",
-    "changed": "2026-12-04",
+    "changed": "2026-12-28",
     "movie": 30,
     "videoDate": "2026-12-04",
     "title": "名侦探柯南 · 两位名侦探"
